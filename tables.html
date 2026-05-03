@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Tables – A11y Demo</title>
+  <meta name="description" content="Table headers, captions, scope, complex tables, and sortable column patterns.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <style>
+    th[aria-sort] { cursor: pointer; user-select: none; }
+    th[aria-sort]:hover { background: var(--color-surface-2); }
+    th[aria-sort]::after { content: ' ↕'; color: var(--color-text-muted); font-size: 0.8rem; }
+    th[aria-sort="ascending"]::after { content: ' ↑'; color: var(--color-primary); }
+    th[aria-sort="descending"]::after { content: ' ↓'; color: var(--color-primary); }
+    .row-selected td { background: #dbeafe; }
+    [data-theme="dark"] .row-selected td { background: #1e3a5f; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo"><span>A11y</span> Demo</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="keyboard.html">Keyboard</a>
+        <a href="screen-reader.html">Screen Reader</a>
+        <a href="forms.html">Forms</a>
+        <a href="images.html">Images</a>
+        <a href="color-contrast.html">Color</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="dynamic.html">Dynamic</a>
+        <a href="tables.html" aria-current="page">Tables</a>
+        <a href="multimedia.html">Multimedia</a>
+      </nav>
+      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-hero">
+      <h1>Accessible Tables</h1>
+      <p>Tables present relational data. Proper use of <code>&lt;th&gt;</code>, <code>scope</code>, <code>&lt;caption&gt;</code>, and ARIA patterns ensures screen readers can convey the relationships between data cells and headers.</p>
+    </div>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Accessible Tables</span></li>
+      </ol>
+    </nav>
+
+    <section class="section" aria-labelledby="simple-table-heading">
+      <h2 class="section-title" id="simple-table-heading">Simple Table with Caption</h2>
+      <p>Always include a <code>&lt;caption&gt;</code> that describes the table's content. Use <code>scope="col"</code> on column headers and <code>scope="row"</code> on row headers.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Monthly web traffic by device type — Q1 2025</caption>
+          <thead>
+            <tr>
+              <th scope="col">Month</th>
+              <th scope="col">Desktop</th>
+              <th scope="col">Mobile</th>
+              <th scope="col">Tablet</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">January</th><td>42,300</td><td>61,200</td><td>8,400</td><td>111,900</td></tr>
+            <tr><th scope="row">February</th><td>39,800</td><td>58,900</td><td>7,200</td><td>105,900</td></tr>
+            <tr><th scope="row">March</th><td>47,100</td><td>67,400</td><td>9,100</td><td>123,600</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total</th>
+              <td>129,200</td>
+              <td>187,500</td>
+              <td>24,700</td>
+              <td><strong>341,400</strong></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sortable-heading">
+      <h2 class="section-title" id="sortable-heading">Sortable Table</h2>
+      <p>Use <code>aria-sort</code> on sortable column headers. Valid values: <code>none</code>, <code>ascending</code>, <code>descending</code>, <code>other</code>. Announce sort changes with a live region.</p>
+      <div aria-live="polite" aria-atomic="true" class="visually-hidden" id="sort-announce"></div>
+      <div class="table-wrap">
+        <table id="sort-table">
+          <caption>Top programming languages by popularity</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none" tabindex="0" data-col="0">Language</th>
+              <th scope="col" aria-sort="none" tabindex="0" data-col="1">Rating (%)</th>
+              <th scope="col" aria-sort="none" tabindex="0" data-col="2">Change</th>
+            </tr>
+          </thead>
+          <tbody id="sort-tbody">
+            <tr><td>Python</td><td>27.8</td><td>+1.4%</td></tr>
+            <tr><td>JavaScript</td><td>19.2</td><td>-0.3%</td></tr>
+            <tr><td>Java</td><td>16.5</td><td>-0.8%</td></tr>
+            <tr><td>TypeScript</td><td>9.1</td><td>+2.1%</td></tr>
+            <tr><td>Rust</td><td>4.3</td><td>+0.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="complex-table-heading">
+      <h2 class="section-title" id="complex-table-heading">Complex Table with Column Groups</h2>
+      <p>For tables with multiple levels of headers, use <code>id</code> and <code>headers</code> attributes to explicitly associate data cells with their headers.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Quarterly revenue by region and product line (thousands USD)</caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2" id="h-region">Region</th>
+              <th scope="colgroup" colspan="2" id="h-q1">Q1</th>
+              <th scope="colgroup" colspan="2" id="h-q2">Q2</th>
+            </tr>
+            <tr>
+              <th scope="col" id="h-q1-sw">Software</th>
+              <th scope="col" id="h-q1-hw">Hardware</th>
+              <th scope="col" id="h-q2-sw">Software</th>
+              <th scope="col" id="h-q2-hw">Hardware</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" id="h-na">North America</th>
+              <td headers="h-region h-q1 h-q1-sw h-na">$1,240</td>
+              <td headers="h-region h-q1 h-q1-hw h-na">$890</td>
+              <td headers="h-region h-q2 h-q2-sw h-na">$1,380</td>
+              <td headers="h-region h-q2 h-q2-hw h-na">$920</td>
+            </tr>
+            <tr>
+              <th scope="row" id="h-eu">Europe</th>
+              <td headers="h-region h-q1 h-q1-sw h-eu">$980</td>
+              <td headers="h-region h-q1 h-q1-hw h-eu">$640</td>
+              <td headers="h-region h-q2 h-q2-sw h-eu">$1,050</td>
+              <td headers="h-region h-q2 h-q2-hw h-eu">$710</td>
+            </tr>
+            <tr>
+              <th scope="row" id="h-apac">APAC</th>
+              <td headers="h-region h-q1 h-q1-sw h-apac">$760</td>
+              <td headers="h-region h-q1 h-q1-hw h-apac">$520</td>
+              <td headers="h-region h-q2 h-q2-sw h-apac">$830</td>
+              <td headers="h-region h-q2 h-q2-hw h-apac">$580</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="data-grid-heading">
+      <h2 class="section-title" id="data-grid-heading">Selectable Rows (Grid Pattern)</h2>
+      <p>When table rows are selectable, use <code>role="grid"</code>, <code>role="row"</code>, <code>role="gridcell"</code>, and <code>aria-selected</code>. Support keyboard selection with Space.</p>
+      <div class="table-wrap">
+        <table role="grid" aria-label="User list — click or press Space to select rows" aria-rowcount="4">
+          <thead>
+            <tr role="row">
+              <th scope="col" role="columnheader">Name</th>
+              <th scope="col" role="columnheader">Email</th>
+              <th scope="col" role="columnheader">Role</th>
+              <th scope="col" role="columnheader">Status</th>
+            </tr>
+          </thead>
+          <tbody id="grid-tbody">
+            <tr role="row" aria-selected="false" tabindex="0" class="grid-row">
+              <td role="gridcell">Alice Chen</td><td role="gridcell">alice@example.com</td><td role="gridcell">Admin</td><td role="gridcell"><span class="badge badge-success">Active</span></td>
+            </tr>
+            <tr role="row" aria-selected="false" tabindex="-1" class="grid-row">
+              <td role="gridcell">Bob Smith</td><td role="gridcell">bob@example.com</td><td role="gridcell">Editor</td><td role="gridcell"><span class="badge badge-success">Active</span></td>
+            </tr>
+            <tr role="row" aria-selected="false" tabindex="-1" class="grid-row">
+              <td role="gridcell">Carol Jones</td><td role="gridcell">carol@example.com</td><td role="gridcell">Viewer</td><td role="gridcell"><span class="badge badge-warning">Pending</span></td>
+            </tr>
+            <tr role="row" aria-selected="false" tabindex="-1" class="grid-row">
+              <td role="gridcell">David Kim</td><td role="gridcell">david@example.com</td><td role="gridcell">Editor</td><td role="gridcell"><span class="badge badge-accent">Inactive</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>A11y Demo — <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script>
+    // Sortable table
+    const sortTable = document.getElementById('sort-table');
+    if (sortTable) {
+      const headers = sortTable.querySelectorAll('th[aria-sort]');
+      headers.forEach(th => {
+        const activate = () => {
+          const col = parseInt(th.dataset.col);
+          const dir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+          headers.forEach(h => h.setAttribute('aria-sort', 'none'));
+          th.setAttribute('aria-sort', dir);
+          const tbody = document.getElementById('sort-tbody');
+          const rows = Array.from(tbody.querySelectorAll('tr'));
+          rows.sort((a, b) => {
+            const av = a.cells[col].textContent.replace(/[%$,+]/g,'');
+            const bv = b.cells[col].textContent.replace(/[%$,+]/g,'');
+            const an = parseFloat(av), bn = parseFloat(bv);
+            const cmp = isNaN(an) ? av.localeCompare(bv) : an - bn;
+            return dir === 'ascending' ? cmp : -cmp;
+          });
+          rows.forEach(r => tbody.appendChild(r));
+          document.getElementById('sort-announce').textContent = th.textContent.trim() + ' sorted ' + dir;
+        };
+        th.addEventListener('click', activate);
+        th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+      });
+    }
+    // Grid row selection
+    const gridRows = document.querySelectorAll('.grid-row');
+    gridRows.forEach((row, i) => {
+      const activate = () => {
+        const selected = row.getAttribute('aria-selected') === 'true';
+        row.setAttribute('aria-selected', String(!selected));
+        row.classList.toggle('row-selected', !selected);
+      };
+      row.addEventListener('click', activate);
+      row.addEventListener('keydown', e => {
+        if (e.key === ' ') { e.preventDefault(); activate(); }
+        if (e.key === 'ArrowDown' && i < gridRows.length - 1) { gridRows[i+1].focus(); }
+        if (e.key === 'ArrowUp' && i > 0) { gridRows[i-1].focus(); }
+      });
+    });
+  </script>
+</body>
+</html>

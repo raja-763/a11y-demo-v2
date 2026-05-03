@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Images &amp; Alt Text – A11y Demo</title>
+  <meta name="description" content="Informative, decorative, functional, and complex image accessibility patterns.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <style>
+    .img-placeholder {
+      background: linear-gradient(135deg, var(--color-surface-2), var(--color-surface));
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+    }
+    .img-placeholder .icon { font-size: 3rem; margin-bottom: 0.5rem; }
+    .img-type-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:1.5rem; }
+    .img-type-card { background: var(--color-surface); border-radius: var(--radius); padding: 1.25rem; border: 1px solid var(--color-surface-2); }
+    .img-type-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo"><span>A11y</span> Demo</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="keyboard.html">Keyboard</a>
+        <a href="screen-reader.html">Screen Reader</a>
+        <a href="forms.html">Forms</a>
+        <a href="images.html" aria-current="page">Images</a>
+        <a href="color-contrast.html">Color</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="dynamic.html">Dynamic</a>
+        <a href="tables.html">Tables</a>
+        <a href="multimedia.html">Multimedia</a>
+      </nav>
+      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-hero">
+      <h1>Images &amp; Alt Text</h1>
+      <p>Every image needs an accessibility decision: is it informative, decorative, functional, or complex? The answer determines the right alt text strategy.</p>
+    </div>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Images &amp; Alt Text</span></li>
+      </ol>
+    </nav>
+
+    <section class="section" aria-labelledby="types-heading">
+      <h2 class="section-title" id="types-heading">Image Types &amp; Alt Text Rules</h2>
+      <div class="img-type-grid">
+        <div class="img-type-card">
+          <span class="badge badge-primary mb-1">Informative</span>
+          <h3>Informative Images</h3>
+          <div class="img-placeholder mt-1" aria-hidden="true"><span class="icon">🐕</span><span>Golden Retriever sitting on grass</span></div>
+          <p class="text-muted" style="font-size:.875rem;margin-top:.75rem;">Describe the content and its purpose.</p>
+          <div class="code-block mt-1">&lt;img src="dog.jpg" alt="Golden Retriever sitting on green grass in sunlight"&gt;</div>
+        </div>
+        <div class="img-type-card">
+          <span class="badge badge-success mb-1">Decorative</span>
+          <h3>Decorative Images</h3>
+          <div class="img-placeholder mt-1" aria-hidden="true"><span class="icon">〰</span><span>Decorative wavy divider</span></div>
+          <p class="text-muted" style="font-size:.875rem;margin-top:.75rem;">Use empty alt and role="presentation".</p>
+          <div class="code-block mt-1">&lt;img src="divider.svg" alt="" role="presentation"&gt;</div>
+        </div>
+        <div class="img-type-card">
+          <span class="badge badge-warning mb-1">Functional</span>
+          <h3>Functional Images</h3>
+          <div class="img-placeholder mt-1" aria-hidden="true"><span class="icon">🔍</span><span>Magnifying glass (search button)</span></div>
+          <p class="text-muted" style="font-size:.875rem;margin-top:.75rem;">Alt text describes the action, not the image.</p>
+          <div class="code-block mt-1">&lt;button&gt;&lt;img src="search.svg" alt="Search"&gt;&lt;/button&gt;</div>
+        </div>
+        <div class="img-type-card">
+          <span class="badge badge-accent mb-1">Complex</span>
+          <h3>Complex Images</h3>
+          <div class="img-placeholder mt-1" aria-hidden="true"><span class="icon">📊</span><span>Bar chart comparing sales</span></div>
+          <p class="text-muted" style="font-size:.875rem;margin-top:.75rem;">Short alt + long description nearby or via aria-describedby.</p>
+          <div class="code-block mt-1">&lt;img src="chart.png" alt="Q1-Q4 sales comparison" aria-describedby="chart-desc"&gt;
+&lt;p id="chart-desc"&gt;Q1: $40k, Q2: $55k...&lt;/p&gt;</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="responsive-img-heading">
+      <h2 class="section-title" id="responsive-img-heading">Responsive Images</h2>
+      <div class="demo-box">
+        <h3>Using srcset with alt text</h3>
+        <p class="text-muted mb-2">Responsive images still need a single, appropriate alt description. The alt text doesn't change with screen size.</p>
+        <div class="code-block">
+&lt;img
+  src="hero-800.jpg"
+  srcset="hero-400.jpg 400w, hero-800.jpg 800w, hero-1200.jpg 1200w"
+  sizes="(max-width: 600px) 100vw, 800px"
+  alt="Aerial view of a mountain range at sunrise"
+  loading="lazy"
+&gt;
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="svg-heading">
+      <h2 class="section-title" id="svg-heading">SVG Accessibility</h2>
+      <div class="demo-box">
+        <h3>Accessible inline SVG</h3>
+        <div class="flex-gap mt-1">
+          <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="svg-title svg-desc" focusable="false">
+            <title id="svg-title">Warning sign</title>
+            <desc id="svg-desc">Yellow triangle with an exclamation mark indicating caution</desc>
+            <polygon points="32,4 60,58 4,58" fill="#f5c518" stroke="#c8960c" stroke-width="3"/>
+            <text x="32" y="50" text-anchor="middle" font-size="28" font-weight="bold" fill="#333">!</text>
+          </svg>
+          <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="svg-check-title" focusable="false">
+            <title id="svg-check-title">Success checkmark</title>
+            <circle cx="32" cy="32" r="28" fill="#1a7f37"/>
+            <polyline points="18,32 28,44 48,22" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="code-block mt-2">
+&lt;svg role="img" aria-labelledby="svg-title svg-desc" focusable="false"&gt;
+  &lt;title id="svg-title"&gt;Warning sign&lt;/title&gt;
+  &lt;desc id="svg-desc"&gt;Yellow triangle with exclamation mark&lt;/desc&gt;
+  ...
+&lt;/svg&gt;
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="css-bg-heading">
+      <h2 class="section-title" id="css-bg-heading">CSS Background Images</h2>
+      <div class="alert alert-warning" role="note">
+        CSS background images are invisible to screen readers. If an image conveys information, use an <code>&lt;img&gt;</code> element with alt text instead.
+      </div>
+      <div class="demo-box mt-2">
+        <h3>When to use CSS backgrounds</h3>
+        <ul style="padding-left:1.5rem;line-height:2;">
+          <li>Purely decorative images (patterns, gradients, textures)</li>
+          <li>Responsive hero backgrounds that don't convey meaning</li>
+          <li>Replaced by <code>&lt;img&gt;</code> when the image is content</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="writing-alt-heading">
+      <h2 class="section-title" id="writing-alt-heading">Writing Good Alt Text</h2>
+      <div class="demo-box">
+        <h3>Tips for writing effective alt text</h3>
+        <ul style="padding-left:1.5rem;line-height:2.2;">
+          <li>Be concise but descriptive — typically under 125 characters.</li>
+          <li>Don't start with "Image of" or "Photo of" — screen readers already say "image".</li>
+          <li>Describe what's relevant to the context, not every detail.</li>
+          <li>For linked images, describe the destination: <code>alt="Amazon homepage"</code>.</li>
+          <li>Include text shown in the image if it conveys meaning.</li>
+          <li>For graphs/charts, include key data points in the alt or long description.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>A11y Demo — <a href="index.html">Back to Home</a></p>
+  </footer>
+</body>
+</html>

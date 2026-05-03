@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multimedia Accessibility – A11y Demo</title>
+  <meta name="description" content="Captions, transcripts, audio descriptions, and accessible media player patterns.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <style>
+    .media-player {
+      background: #1a1a1a;
+      border-radius: var(--radius);
+      padding: 0;
+      overflow: hidden;
+      max-width: 600px;
+    }
+    .video-area {
+      background: #000;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-size: 1rem;
+      position: relative;
+    }
+    .video-placeholder-text { text-align: center; }
+    .player-controls {
+      background: #222;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .player-btn {
+      background: none;
+      border: 2px solid #555;
+      border-radius: 4px;
+      color: #fff;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.15s;
+    }
+    .player-btn:hover { background: #333; }
+    .player-btn:focus-visible { outline: 3px solid #6ab0ff; outline-offset: 2px; }
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: #444;
+      border-radius: 3px;
+      cursor: pointer;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #6ab0ff;
+      border-radius: 3px;
+      width: 35%;
+    }
+    .volume-slider {
+      width: 70px;
+      accent-color: #6ab0ff;
+    }
+    .caption-box {
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 0.9rem;
+      min-height: 40px;
+      border-top: 1px solid #333;
+    }
+    .transcript-box {
+      background: var(--color-surface);
+      border: 2px solid var(--color-surface-2);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      max-height: 300px;
+      overflow-y: auto;
+      line-height: 1.8;
+      font-size: 0.9rem;
+    }
+    .transcript-box p { margin-bottom: 1rem; }
+    .transcript-ts {
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: 0.8rem;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo"><span>A11y</span> Demo</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="keyboard.html">Keyboard</a>
+        <a href="screen-reader.html">Screen Reader</a>
+        <a href="forms.html">Forms</a>
+        <a href="images.html">Images</a>
+        <a href="color-contrast.html">Color</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="dynamic.html">Dynamic</a>
+        <a href="tables.html">Tables</a>
+        <a href="multimedia.html" aria-current="page">Multimedia</a>
+      </nav>
+      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-hero">
+      <h1>Multimedia Accessibility</h1>
+      <p>Videos, audio, and animations must be accessible to users who are deaf, hard of hearing, blind, or have cognitive disabilities. WCAG requires captions, transcripts, and audio descriptions.</p>
+    </div>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Multimedia</span></li>
+      </ol>
+    </nav>
+
+    <section class="section" aria-labelledby="wcag-media-heading">
+      <h2 class="section-title" id="wcag-media-heading">WCAG Requirements for Media</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>WCAG 2.1 media requirements by content type and level</caption>
+          <thead>
+            <tr>
+              <th scope="col">Media Type</th>
+              <th scope="col">Level A</th>
+              <th scope="col">Level AA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Pre-recorded video with audio</th><td>Captions</td><td>Audio description</td></tr>
+            <tr><th scope="row">Pre-recorded audio only</th><td>Transcript</td><td>Transcript</td></tr>
+            <tr><th scope="row">Pre-recorded video only (no audio)</th><td>Audio description or transcript</td><td>Audio description</td></tr>
+            <tr><th scope="row">Live video with audio</th><td>Captions (live)</td><td>Captions (live)</td></tr>
+            <tr><th scope="row">Animation (decorative)</th><td>Pause/stop control if 5+ sec</td><td>Same</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="player-heading">
+      <h2 class="section-title" id="player-heading">Accessible Media Player</h2>
+      <p>All media player controls must be keyboard accessible, have visible labels, and the player must not auto-play (or provide an easy way to stop). This is a prototype player demo.</p>
+      <div class="demo-box">
+        <figure>
+          <figcaption id="video-caption-label" class="form-label mb-1">Introduction to Web Accessibility (demo player)</figcaption>
+          <div class="media-player" aria-label="Video: Introduction to Web Accessibility">
+            <div class="video-area" aria-hidden="true">
+              <div class="video-placeholder-text">
+                <div style="font-size:3rem;">▶</div>
+                <div style="margin-top:8px; font-size:0.9rem;">Video placeholder</div>
+              </div>
+            </div>
+            <div class="caption-box" aria-live="polite" id="caption-display" role="status">
+              [Captions appear here]
+            </div>
+            <div class="player-controls">
+              <button class="player-btn" id="play-btn" aria-label="Play video" aria-pressed="false">▶ Play</button>
+              <button class="player-btn" aria-label="Rewind 10 seconds">⏪ 10s</button>
+              <div class="progress-track" role="slider" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" tabindex="0">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+              <button class="player-btn" aria-label="Fast forward 10 seconds">10s ⏩</button>
+              <button class="player-btn" id="mute-btn" aria-label="Mute audio" aria-pressed="false">🔊</button>
+              <label for="volume" class="visually-hidden">Volume</label>
+              <input type="range" id="volume" class="volume-slider" min="0" max="100" value="80" aria-label="Volume">
+              <button class="player-btn" id="cc-btn" aria-label="Toggle captions" aria-pressed="true">CC</button>
+              <button class="player-btn" aria-label="Enter fullscreen">⛶</button>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="transcript-heading">
+      <h2 class="section-title" id="transcript-heading">Interactive Transcript</h2>
+      <p>Transcripts make audio and video content accessible to deaf users, users in quiet environments, and those who prefer reading. Interactive transcripts highlight the current section as the video plays.</p>
+      <div class="demo-box">
+        <h3>Sample transcript with timestamps</h3>
+        <div class="transcript-box" aria-label="Video transcript">
+          <p><span class="transcript-ts">0:00</span>Welcome to this introduction on web accessibility, also known as a11y.</p>
+          <p><span class="transcript-ts">0:08</span>Web accessibility means that websites, tools, and technologies are designed and developed so that people with disabilities can use them.</p>
+          <p><span class="transcript-ts">0:18</span>More specifically, people can perceive, understand, navigate, and interact with the web — and contribute to it.</p>
+          <p><span class="transcript-ts">0:28</span>Disabilities can be visual, auditory, physical, speech, cognitive, or neurological.</p>
+          <p><span class="transcript-ts">0:38</span>The Web Content Accessibility Guidelines — WCAG — provide a shared standard for web accessibility.</p>
+          <p><span class="transcript-ts">0:48</span>WCAG 2.1 is the current standard, organized around four principles: Perceivable, Operable, Understandable, and Robust — often abbreviated as POUR.</p>
+          <p><span class="transcript-ts">1:00</span>[End of excerpt]</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="autoplay-heading">
+      <h2 class="section-title" id="autoplay-heading">Auto-play &amp; Animation</h2>
+      <div class="alert alert-warning" role="note">
+        <strong>WCAG 2.2.2 – Pause, Stop, Hide:</strong> Any moving, blinking, or scrolling content that starts automatically and lasts more than 5 seconds must have a mechanism to pause, stop, or hide it.
+      </div>
+      <div class="demo-box mt-2">
+        <h3>Auto-play checklist</h3>
+        <ul style="padding-left:1.5rem;line-height:2.2;">
+          <li>Never auto-play audio — it clashes with screen readers.</li>
+          <li>If video auto-plays, it must be muted and have a visible stop/pause control.</li>
+          <li>Use <code>prefers-reduced-motion</code> to disable animations for users who request it.</li>
+          <li>Carousels and sliders should have pause controls and not advance faster than users can read.</li>
+        </ul>
+        <div class="code-block mt-2">
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="audio-desc-heading">
+      <h2 class="section-title" id="audio-desc-heading">Audio Descriptions</h2>
+      <p>Audio descriptions narrate visual information for blind users. They describe what is happening on screen during pauses in the dialogue — actions, scene changes, and on-screen text.</p>
+      <div class="demo-box">
+        <h3>Adding audio description tracks</h3>
+        <div class="code-block">
+&lt;video controls&gt;
+  &lt;source src="movie.mp4" type="video/mp4"&gt;
+  &lt;!-- Captions for deaf/HoH users --&gt;
+  &lt;track kind="captions" src="captions-en.vtt" srclang="en" label="English" default&gt;
+  &lt;!-- Audio descriptions for blind users --&gt;
+  &lt;track kind="descriptions" src="descriptions-en.vtt" srclang="en" label="English AD"&gt;
+&lt;/video&gt;
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>A11y Demo — <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script>
+    const playBtn = document.getElementById('play-btn');
+    const muteBtn = document.getElementById('mute-btn');
+    const ccBtn = document.getElementById('cc-btn');
+    const captionDisplay = document.getElementById('caption-display');
+    const captions = [
+      'Welcome to this introduction on web accessibility.',
+      'Web accessibility means that everyone can use the web.',
+      'Disabilities can be visual, auditory, physical, or cognitive.',
+      'WCAG provides the shared standard — follow POUR principles.',
+    ];
+    let playing = false, captionsOn = true, captionIdx = 0, interval;
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        playing = !playing;
+        playBtn.setAttribute('aria-pressed', String(playing));
+        playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+        playBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+        if (playing) {
+          interval = setInterval(() => {
+            if (captionsOn) captionDisplay.textContent = captions[captionIdx % captions.length];
+            captionIdx++;
+          }, 2500);
+        } else {
+          clearInterval(interval);
+        }
+      });
+    }
+    if (muteBtn) {
+      muteBtn.addEventListener('click', () => {
+        const muted = muteBtn.getAttribute('aria-pressed') === 'true';
+        muteBtn.setAttribute('aria-pressed', String(!muted));
+        muteBtn.textContent = muted ? '🔊' : '🔇';
+        muteBtn.setAttribute('aria-label', muted ? 'Mute audio' : 'Unmute audio');
+      });
+    }
+    if (ccBtn) {
+      ccBtn.addEventListener('click', () => {
+        captionsOn = !captionsOn;
+        ccBtn.setAttribute('aria-pressed', String(captionsOn));
+        if (!captionsOn) captionDisplay.textContent = '[Captions off]';
+      });
+    }
+  </script>
+</body>
+</html>

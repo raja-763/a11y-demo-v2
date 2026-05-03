@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color &amp; Contrast – A11y Demo</title>
+  <meta name="description" content="WCAG contrast ratios, color-only communication, and focus indicator color requirements.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <style>
+    .contrast-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1rem; }
+    .contrast-sample {
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+      font-weight: 700;
+    }
+    .ratio-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 6px;
+    }
+    .pass { background: #dcfce7; color: #14532d; }
+    .fail { background: #fee2e2; color: #7f1d1d; }
+    .color-meaning-demo {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--color-border);
+      background: var(--color-surface);
+    }
+    .dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+    .dot-green { background: #16a34a; }
+    .dot-red { background: #dc2626; }
+    .dot-amber { background: #d97706; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo"><span>A11y</span> Demo</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="keyboard.html">Keyboard</a>
+        <a href="screen-reader.html">Screen Reader</a>
+        <a href="forms.html">Forms</a>
+        <a href="images.html">Images</a>
+        <a href="color-contrast.html" aria-current="page">Color</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="dynamic.html">Dynamic</a>
+        <a href="tables.html">Tables</a>
+        <a href="multimedia.html">Multimedia</a>
+      </nav>
+      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-hero">
+      <h1>Color &amp; Contrast</h1>
+      <p>About 1 in 12 men and 1 in 200 women have color vision deficiency. Never use color as the only way to convey information — and always meet minimum contrast ratios.</p>
+    </div>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Color &amp; Contrast</span></li>
+      </ol>
+    </nav>
+
+    <section class="section" aria-labelledby="ratios-heading">
+      <h2 class="section-title" id="ratios-heading">WCAG Contrast Requirements</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>WCAG 2.1 contrast ratio requirements by level and text size</caption>
+          <thead>
+            <tr>
+              <th scope="col">Text Type</th>
+              <th scope="col">Level AA (minimum)</th>
+              <th scope="col">Level AAA (enhanced)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Normal text (under 18pt / 14pt bold)</td><td>4.5:1</td><td>7:1</td></tr>
+            <tr><td>Large text (18pt+ / 14pt+ bold)</td><td>3:1</td><td>4.5:1</td></tr>
+            <tr><td>UI components &amp; graphical objects</td><td>3:1</td><td>—</td></tr>
+            <tr><td>Decorative text / disabled state</td><td>No requirement</td><td>No requirement</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="samples-heading">
+      <h2 class="section-title" id="samples-heading">Contrast Samples</h2>
+      <div class="contrast-grid">
+        <div class="contrast-sample" style="background:#0057b8; color:#ffffff;">
+          White on Blue
+          <div><span class="ratio-badge pass">8.6:1 — PASS AA</span></div>
+        </div>
+        <div class="contrast-sample" style="background:#1a1a1a; color:#ffffff;">
+          White on Dark
+          <div><span class="ratio-badge pass">19.6:1 — PASS AAA</span></div>
+        </div>
+        <div class="contrast-sample" style="background:#d63800; color:#ffffff;">
+          White on Red
+          <div><span class="ratio-badge pass">5.1:1 — PASS AA</span></div>
+        </div>
+        <div class="contrast-sample" style="background:#f5f5f5; color:#767676;">
+          Gray on Light Gray
+          <div><span class="ratio-badge pass">4.6:1 — PASS AA</span></div>
+        </div>
+        <div class="contrast-sample" style="background:#ffff00; color:#ffffff;">
+          White on Yellow
+          <div><span class="ratio-badge fail">1.07:1 — FAIL</span></div>
+        </div>
+        <div class="contrast-sample" style="background:#cccccc; color:#999999;">
+          Light Gray on Gray
+          <div><span class="ratio-badge fail">1.6:1 — FAIL</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="color-meaning-heading">
+      <h2 class="section-title" id="color-meaning-heading">Don't Use Color Alone</h2>
+      <p>WCAG 1.4.1 requires that color is not the only visual means of conveying information. Add icons, text, or patterns as secondary indicators.</p>
+
+      <div class="demo-box">
+        <h3>Bad example — color only</h3>
+        <div class="color-meaning-demo">
+          <div class="status-item"><span class="dot dot-green" aria-hidden="true"></span><span>Server A</span></div>
+          <div class="status-item"><span class="dot dot-red" aria-hidden="true"></span><span>Server B</span></div>
+          <div class="status-item"><span class="dot dot-amber" aria-hidden="true"></span><span>Server C</span></div>
+        </div>
+        <p class="text-muted" style="font-size:.875rem;">A colorblind user can't distinguish green from red dots.</p>
+
+        <h3 class="mt-3">Good example — color + text</h3>
+        <div class="color-meaning-demo">
+          <div class="status-item"><span class="dot dot-green" aria-hidden="true"></span><strong>Server A</strong> — <span style="color:#16a34a;font-weight:700;">Online</span></div>
+          <div class="status-item"><span class="dot dot-red" aria-hidden="true"></span><strong>Server B</strong> — <span style="color:#dc2626;font-weight:700;">Offline</span></div>
+          <div class="status-item"><span class="dot dot-amber" aria-hidden="true"></span><strong>Server C</strong> — <span style="color:#d97706;font-weight:700;">Degraded</span></div>
+        </div>
+        <p class="text-muted" style="font-size:.875rem;">Status is communicated by both color and text label.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="focus-color-heading">
+      <h2 class="section-title" id="focus-color-heading">Focus Indicator Contrast</h2>
+      <p>WCAG 2.2 SC 2.4.11 requires that focus indicators have sufficient contrast — at least 3:1 against adjacent colors.</p>
+      <div class="demo-box">
+        <h3>Try focusing these buttons</h3>
+        <div class="flex-gap mt-2">
+          <button class="btn btn-primary" style="--focus-outline: 3px solid #ff6b00;">Orange Focus (high contrast)</button>
+          <button class="btn btn-secondary">Default Blue Focus</button>
+        </div>
+        <div class="alert alert-info mt-2" role="note">
+          <strong>Tip:</strong> Never suppress focus outlines without providing an equally visible replacement. <code>outline: none</code> without a substitute violates WCAG 2.4.7.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="dark-mode-heading">
+      <h2 class="section-title" id="dark-mode-heading">Dark Mode Contrast</h2>
+      <p>When implementing dark mode, re-check all contrast ratios. Colors that pass in light mode may fail in dark mode and vice versa. Toggle the theme button in the header to see this site's dark mode.</p>
+      <div class="demo-box">
+        <h3>This site's color system</h3>
+        <div class="swatch-grid mt-2">
+          <div class="swatch" style="background:var(--color-primary); color:#fff;">Primary — Links &amp; buttons</div>
+          <div class="swatch" style="background:var(--color-text); color:var(--color-bg); border: 2px solid var(--color-border);">Body text</div>
+          <div class="swatch" style="background:var(--color-accent); color:#fff;">Accent — Errors</div>
+          <div class="swatch" style="background:var(--color-success); color:#fff;">Success</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tools-heading">
+      <h2 class="section-title" id="tools-heading">Contrast Checking Tools</h2>
+      <div class="card-grid">
+        <div class="card"><h2>WebAIM Contrast Checker</h2><p>Paste foreground and background hex values to instantly calculate contrast ratios.</p></div>
+        <div class="card"><h2>Colour Contrast Analyser</h2><p>Desktop tool by TPGi to pick colors from anywhere on your screen and check ratios.</p></div>
+        <div class="card"><h2>Chrome DevTools</h2><p>Built-in contrast ratio display in the color picker within the Elements inspector.</p></div>
+        <div class="card"><h2>Figma A11y Plugins</h2><p>Contrast and accessibility plugins like A11y Annotation Kit check designs before code.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>A11y Demo — <a href="index.html">Back to Home</a></p>
+  </footer>
+</body>
+</html>

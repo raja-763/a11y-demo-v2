@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A11y Demo – Accessibility Patterns</title>
+  <meta name="description" content="A comprehensive 10-page WCAG 2.1 accessibility demo showcasing best practices for inclusive web development.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo" aria-label="A11y Demo home"><span>A11y</span> Demo</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="keyboard.html">Keyboard</a>
+        <a href="screen-reader.html">Screen Reader</a>
+        <a href="forms.html">Forms</a>
+        <a href="images.html">Images</a>
+        <a href="color-contrast.html">Color</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="dynamic.html">Dynamic</a>
+        <a href="tables.html">Tables</a>
+        <a href="multimedia.html">Multimedia</a>
+      </nav>
+      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-hero">
+      <h1>Web Accessibility Demo</h1>
+      <p>A 10-page reference site demonstrating WCAG 2.1 Level AA accessibility patterns — from keyboard navigation to multimedia captions. Explore each topic and see accessible code in action.</p>
+    </div>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><span aria-current="page">Home</span></li>
+      </ol>
+    </nav>
+
+    <section class="section" aria-labelledby="topics-heading">
+      <h2 class="section-title" id="topics-heading">Accessibility Topics</h2>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">⌨</div>
+          <h2>Keyboard Navigation</h2>
+          <p>Focus management, tab order, keyboard traps, skip links, and all-keyboard operability.</p>
+          <a href="keyboard.html" aria-label="Learn keyboard navigation">Explore →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🔊</div>
+          <h2>Screen Reader Support</h2>
+          <p>ARIA roles, labels, landmarks, live regions, and semantic HTML for assistive technology.</p>
+          <a href="screen-reader.html" aria-label="Learn screen reader support">Explore →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📋</div>
+          <h2>Accessible Forms</h2>
+          <p>Labels, error handling, grouping, autocomplete, and validation feedback patterns.</p>
+          <a href="forms.html" aria-label="Learn accessible forms">Explore →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🖼</div>
+          <h2>Images &amp; Alt Text</h2>
+          <p>Informative, decorative, complex, and functional image descriptions.</p>
+          <a href="images.html" aria-label="Learn image accessibility">Explore →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🎨</div>
+          <h2>Color &amp; Contrast</h2>
+          <p>WCAG contrast ratios, avoiding color-only communication, and focus indicators.</p>
+          <a href="color-contrast.html" aria-label="Learn color and contrast">Explore →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🧭</div>
+          <h2>Navigation Patterns</h2>
+          <p>Breadcrumbs, landmarks, menus, pagination, and site navigation structures.</p>
+          <a href="navigation.html" aria-label="Learn navigation patterns">Explore →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">⚡</div>
+          <h2>Dynamic Content</h2>
+          <p>Modals, toasts, ARIA live regions, loading states, and SPAs.</p>
+          <a href="dynamic.html" aria-label="Learn dynamic content accessibility">Explore →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📊</div>
+          <h2>Accessible Tables</h2>
+          <p>Headers, captions, scope, complex structures, and sortable columns.</p>
+          <a href="tables.html" aria-label="Learn accessible tables">Explore →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🎬</div>
+          <h2>Multimedia</h2>
+          <p>Video captions, audio transcripts, auto-play controls, and media players.</p>
+          <a href="multimedia.html" aria-label="Learn multimedia accessibility">Explore →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="wcag-heading">
+      <h2 class="section-title" id="wcag-heading">WCAG 2.1 Principles</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">👁</div>
+          <h2>Perceivable</h2>
+          <p>Information and UI components must be presentable in ways users can perceive — alt text, captions, contrast.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">🖱</div>
+          <h2>Operable</h2>
+          <p>UI components and navigation must be operable — keyboard access, no seizure triggers, sufficient time.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">💡</div>
+          <h2>Understandable</h2>
+          <p>Information and operation of the UI must be understandable — readable text, predictable behavior, error assistance.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">🏗</div>
+          <h2>Robust</h2>
+          <p>Content must be robust enough for assistive technologies to interpret — valid HTML, name/role/value.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="quickstart-heading">
+      <h2 class="section-title" id="quickstart-heading">Quick Accessibility Checklist</h2>
+      <div class="demo-box">
+        <h3>Essential Checks</h3>
+        <ul style="padding-left:1.5rem; line-height:2;">
+          <li>Every image has descriptive alt text (or <code>alt=""</code> if decorative)</li>
+          <li>Color contrast ratio is at least 4.5:1 for normal text, 3:1 for large text</li>
+          <li>All interactive elements are keyboard accessible</li>
+          <li>Form inputs have visible, associated labels</li>
+          <li>Page has a descriptive <code>&lt;title&gt;</code> and proper heading hierarchy</li>
+          <li>Skip-to-content link is present at the top of each page</li>
+          <li>Error messages are descriptive and linked to the invalid field</li>
+          <li>ARIA roles and attributes are used correctly, not redundantly</li>
+          <li>Videos have captions; audio has transcripts</li>
+          <li>Focus is always visible and never trapped unintentionally</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>A11y Demo — Built with semantic HTML, CSS, and vanilla JS. No frameworks, no dependencies.</p>
+    <p>References: <a href="https://www.w3.org/WAI/WCAG21/quickref/" rel="noopener">WCAG 2.1 Quick Reference</a> · <a href="https://www.w3.org/WAI/ARIA/apg/" rel="noopener">ARIA Authoring Practices</a></p>
+  </footer>
+</body>
+</html>

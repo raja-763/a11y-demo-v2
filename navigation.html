@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigation Patterns – A11y Demo</title>
+  <meta name="description" content="Accessible breadcrumbs, pagination, menus, and landmark navigation patterns.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <style>
+    .dropdown-container { position: relative; display: inline-block; }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      background: var(--color-bg);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius);
+      min-width: 200px;
+      box-shadow: var(--shadow);
+      list-style: none;
+      padding: 0.5rem 0;
+      z-index: 200;
+      display: none;
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-menu li a {
+      display: block;
+      padding: 8px 16px;
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .dropdown-menu li a:hover { background: var(--color-surface); }
+    .pagination { display: flex; gap: 0.25rem; flex-wrap: wrap; align-items: center; list-style: none; }
+    .pagination a, .pagination span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 8px;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius);
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.15s;
+    }
+    .pagination a:hover { background: var(--color-surface); }
+    .pagination [aria-current="page"] { background: var(--color-primary); color: #fff; border-color: var(--color-primary); font-weight: 700; }
+    .pagination [aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo"><span>A11y</span> Demo</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="keyboard.html">Keyboard</a>
+        <a href="screen-reader.html">Screen Reader</a>
+        <a href="forms.html">Forms</a>
+        <a href="images.html">Images</a>
+        <a href="color-contrast.html">Color</a>
+        <a href="navigation.html" aria-current="page">Navigation</a>
+        <a href="dynamic.html">Dynamic</a>
+        <a href="tables.html">Tables</a>
+        <a href="multimedia.html">Multimedia</a>
+      </nav>
+      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-hero">
+      <h1>Navigation Patterns</h1>
+      <p>Menus, breadcrumbs, pagination, and landmarks all need specific ARIA markup to be navigable by keyboard users and screen readers.</p>
+    </div>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Navigation Patterns</span></li>
+      </ol>
+    </nav>
+
+    <section class="section" aria-labelledby="breadcrumb-heading">
+      <h2 class="section-title" id="breadcrumb-heading">Breadcrumb Navigation</h2>
+      <p>Use an <code>&lt;ol&gt;</code> inside a <code>&lt;nav aria-label="Breadcrumb"&gt;</code>. Mark the current page with <code>aria-current="page"</code>.</p>
+      <div class="demo-box">
+        <h3>Breadcrumb example</h3>
+        <nav aria-label="Example breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">Electronics</a></li>
+            <li><span aria-current="page">Headphones</span></li>
+          </ol>
+        </nav>
+        <div class="code-block mt-2">
+&lt;nav aria-label="Breadcrumb"&gt;
+  &lt;ol class="breadcrumb"&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/products"&gt;Products&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span aria-current="page"&gt;Headphones&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="dropdown-heading">
+      <h2 class="section-title" id="dropdown-heading">Accessible Dropdown Menu</h2>
+      <p>Use <code>aria-haspopup="true"</code>, <code>aria-expanded</code>, and keyboard support (Arrow keys, Escape). Implement the ARIA menu button pattern for complex menus.</p>
+      <div class="demo-box">
+        <h3>Dropdown demo</h3>
+        <div class="dropdown-container" id="dd-container">
+          <button class="btn btn-primary" id="dd-btn" aria-haspopup="true" aria-expanded="false" aria-controls="dd-menu">
+            Products ▾
+          </button>
+          <ul id="dd-menu" class="dropdown-menu" role="menu" aria-label="Products submenu">
+            <li role="menuitem"><a href="#dropdown-heading">Laptops</a></li>
+            <li role="menuitem"><a href="#dropdown-heading">Tablets</a></li>
+            <li role="menuitem"><a href="#dropdown-heading">Phones</a></li>
+            <li role="menuitem"><a href="#dropdown-heading">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="code-block mt-2">
+&lt;button aria-haspopup="true" aria-expanded="false" aria-controls="menu-id"&gt;
+  Products ▾
+&lt;/button&gt;
+&lt;ul id="menu-id" role="menu"&gt;
+  &lt;li role="menuitem"&gt;&lt;a href="..."&gt;Laptops&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pagination-heading">
+      <h2 class="section-title" id="pagination-heading">Pagination</h2>
+      <p>Wrap pagination in a <code>&lt;nav aria-label="Pagination"&gt;</code>. Use <code>aria-current="page"</code> for the active page, and <code>aria-label</code> to disambiguate numbered links.</p>
+      <div class="demo-box">
+        <h3>Pagination demo</h3>
+        <nav aria-label="Search results pagination">
+          <ul class="pagination">
+            <li><a href="#pagination-heading" aria-label="Previous page" aria-disabled="true">← Prev</a></li>
+            <li><a href="#pagination-heading" aria-label="Page 1" aria-current="page">1</a></li>
+            <li><a href="#pagination-heading" aria-label="Page 2">2</a></li>
+            <li><a href="#pagination-heading" aria-label="Page 3">3</a></li>
+            <li><span aria-hidden="true">…</span></li>
+            <li><a href="#pagination-heading" aria-label="Page 12">12</a></li>
+            <li><a href="#pagination-heading" aria-label="Next page">Next →</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tabs-nav-heading">
+      <h2 class="section-title" id="tabs-nav-heading">Tab Component</h2>
+      <p>Tabs use <code>role="tablist"</code>, <code>role="tab"</code>, <code>role="tabpanel"</code>, <code>aria-selected</code>, and <code>aria-controls</code>. Arrow keys navigate between tabs.</p>
+      <div class="demo-box">
+        <div role="tablist" class="tab-list" aria-label="Coding language examples">
+          <button role="tab" class="tab-btn" aria-selected="true" aria-controls="tab-html" id="tab-html-btn" tabindex="0">HTML</button>
+          <button role="tab" class="tab-btn" aria-selected="false" aria-controls="tab-css" id="tab-css-btn" tabindex="-1">CSS</button>
+          <button role="tab" class="tab-btn" aria-selected="false" aria-controls="tab-js" id="tab-js-btn" tabindex="-1">JavaScript</button>
+        </div>
+        <div id="tab-html" role="tabpanel" aria-labelledby="tab-html-btn" class="tab-panel active">
+          <div class="code-block">&lt;button aria-selected="true"&gt;Tab 1&lt;/button&gt;</div>
+        </div>
+        <div id="tab-css" role="tabpanel" aria-labelledby="tab-css-btn" class="tab-panel">
+          <div class="code-block">[role="tab"][aria-selected="true"] { border-bottom: 3px solid blue; }</div>
+        </div>
+        <div id="tab-js" role="tabpanel" aria-labelledby="tab-js-btn" class="tab-panel">
+          <div class="code-block">tab.setAttribute('aria-selected', 'true');</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="landmark-nav-heading">
+      <h2 class="section-title" id="landmark-nav-heading">Multiple Navigation Landmarks</h2>
+      <p>When a page has multiple <code>&lt;nav&gt;</code> elements, label each one with <code>aria-label</code> or <code>aria-labelledby</code> so screen reader users can distinguish them.</p>
+      <div class="demo-box">
+        <div class="code-block">
+&lt;nav aria-label="Main navigation"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Breadcrumb"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Pagination"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Related articles"&gt;...&lt;/nav&gt;
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>A11y Demo — <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script>
+    const ddBtn = document.getElementById('dd-btn');
+    const ddMenu = document.getElementById('dd-menu');
+    if (ddBtn && ddMenu) {
+      ddBtn.addEventListener('click', () => {
+        const open = ddMenu.classList.toggle('open');
+        ddBtn.setAttribute('aria-expanded', String(open));
+        if (open) { const first = ddMenu.querySelector('a'); if (first) first.focus(); }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && ddMenu.classList.contains('open')) {
+          ddMenu.classList.remove('open');
+          ddBtn.setAttribute('aria-expanded', 'false');
+          ddBtn.focus();
+        }
+      });
+      document.addEventListener('click', e => {
+        if (!document.getElementById('dd-container').contains(e.target)) {
+          ddMenu.classList.remove('open');
+          ddBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

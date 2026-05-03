@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Reader Support – A11y Demo</title>
+  <meta name="description" content="ARIA roles, labels, landmarks, and semantic HTML for screen reader users.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo"><span>A11y</span> Demo</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="keyboard.html">Keyboard</a>
+        <a href="screen-reader.html" aria-current="page">Screen Reader</a>
+        <a href="forms.html">Forms</a>
+        <a href="images.html">Images</a>
+        <a href="color-contrast.html">Color</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="dynamic.html">Dynamic</a>
+        <a href="tables.html">Tables</a>
+        <a href="multimedia.html">Multimedia</a>
+      </nav>
+      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-hero">
+      <h1>Screen Reader Support</h1>
+      <p>Screen readers convert content to speech or Braille. Semantic HTML and ARIA ensure they convey the right meaning and interactive state to users who can't see the screen.</p>
+    </div>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Screen Reader Support</span></li>
+      </ol>
+    </nav>
+
+    <section class="section" aria-labelledby="landmarks-heading">
+      <h2 class="section-title" id="landmarks-heading">Landmark Regions</h2>
+      <p>HTML5 landmark elements and ARIA landmark roles let screen reader users jump between sections of a page instantly.</p>
+      <div class="demo-box">
+        <h3>Landmark elements used on this page</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>HTML landmarks and their ARIA equivalents</caption>
+            <thead><tr><th scope="col">HTML Element</th><th scope="col">ARIA Role</th><th scope="col">Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>&lt;header&gt;</code></td><td><code>banner</code></td><td>Site-wide header (top-level only)</td></tr>
+              <tr><td><code>&lt;nav&gt;</code></td><td><code>navigation</code></td><td>Navigation block — label with aria-label</td></tr>
+              <tr><td><code>&lt;main&gt;</code></td><td><code>main</code></td><td>Primary content, one per page</td></tr>
+              <tr><td><code>&lt;aside&gt;</code></td><td><code>complementary</code></td><td>Related, supplementary content</td></tr>
+              <tr><td><code>&lt;footer&gt;</code></td><td><code>contentinfo</code></td><td>Site-wide footer (top-level only)</td></tr>
+              <tr><td><code>&lt;section&gt;</code></td><td><code>region</code></td><td>Named section, use aria-labelledby</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="headings-heading">
+      <h2 class="section-title" id="headings-heading">Heading Hierarchy</h2>
+      <p>Screen reader users navigate pages by headings. A logical hierarchy (h1 → h2 → h3) helps them understand structure and scan content efficiently.</p>
+      <div class="demo-box">
+        <h3>Good heading structure</h3>
+        <div class="code-block">
+&lt;h1&gt;Page Title&lt;/h1&gt;
+  &lt;h2&gt;Section A&lt;/h2&gt;
+    &lt;h3&gt;Sub-topic 1&lt;/h3&gt;
+    &lt;h3&gt;Sub-topic 2&lt;/h3&gt;
+  &lt;h2&gt;Section B&lt;/h2&gt;
+        </div>
+        <div class="alert alert-warning mt-2" role="note">
+          <strong>Avoid:</strong> Skipping levels (h1 → h3) or using headings purely for visual styling. Use CSS for sizing.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="aria-labels-heading">
+      <h2 class="section-title" id="aria-labels-heading">ARIA Labels &amp; Descriptions</h2>
+      <div class="demo-box">
+        <h3>Icon buttons need labels</h3>
+        <p class="text-muted mb-2">Sighted users see icons; screen readers need text alternatives.</p>
+        <div class="flex-gap">
+          <button class="btn btn-secondary" aria-label="Search">🔍</button>
+          <button class="btn btn-secondary" aria-label="Close dialog">✕</button>
+          <button class="btn btn-secondary" aria-label="Share this page">⬆</button>
+          <button class="btn btn-secondary" aria-label="Settings">⚙</button>
+        </div>
+        <div class="code-block mt-2">
+&lt;!-- Bad --&gt;
+&lt;button&gt;🔍&lt;/button&gt;
+
+&lt;!-- Good --&gt;
+&lt;button aria-label="Search"&gt;🔍&lt;/button&gt;
+        </div>
+      </div>
+
+      <div class="demo-box mt-2">
+        <h3>aria-describedby adds extra context</h3>
+        <p id="pw-desc" class="form-hint">Must be at least 8 characters with one number.</p>
+        <input type="password" class="form-control mt-1" style="max-width:320px;" aria-label="New password" aria-describedby="pw-desc" placeholder="New password">
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="states-heading">
+      <h2 class="section-title" id="states-heading">Communicating States with ARIA</h2>
+      <div class="demo-box">
+        <h3>Interactive states</h3>
+        <div class="flex-gap mt-2">
+          <button class="btn btn-secondary" id="toggle-btn" aria-pressed="false">Mute Audio</button>
+          <button class="btn btn-secondary" id="expand-btn" aria-expanded="false" aria-controls="expandable-section">Show Details</button>
+        </div>
+        <div id="expandable-section" hidden style="margin-top:1rem; padding:1rem; background:var(--color-surface); border-radius:var(--radius);">
+          <p>These extra details are now visible. Screen readers will announce the expanded state.</p>
+        </div>
+        <div class="code-block mt-2">
+&lt;button aria-pressed="false"&gt;Mute Audio&lt;/button&gt;
+&lt;button aria-expanded="false" aria-controls="section-id"&gt;Show Details&lt;/button&gt;
+&lt;div id="section-id" hidden&gt;...&lt;/div&gt;
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="visually-hidden-heading">
+      <h2 class="section-title" id="visually-hidden-heading">Visually Hidden Text</h2>
+      <p>Use the <code>.visually-hidden</code> class to add context for screen readers without affecting visual layout. Never use <code>display:none</code> or <code>visibility:hidden</code> for this purpose, as those hide content from AT too.</p>
+      <div class="demo-box">
+        <h3>Cart button with hidden quantity context</h3>
+        <button class="btn btn-primary">
+          🛒 Cart
+          <span class="visually-hidden">(3 items)</span>
+        </button>
+        <div class="code-block mt-2">
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="semantic-heading">
+      <h2 class="section-title" id="semantic-heading">Semantic HTML Over ARIA</h2>
+      <div class="alert alert-info" role="note">
+        <strong>First rule of ARIA:</strong> Don't use ARIA if a native HTML element exists. Native elements have built-in semantics, keyboard behavior, and AT support.
+      </div>
+      <div class="demo-box mt-2">
+        <h3>Prefer native elements</h3>
+        <div class="code-block">
+&lt;!-- Avoid --&gt;
+&lt;div role="button" tabindex="0" onclick="..."&gt;Click me&lt;/div&gt;
+
+&lt;!-- Prefer --&gt;
+&lt;button type="button" onclick="..."&gt;Click me&lt;/button&gt;
+
+&lt;!-- Avoid --&gt;
+&lt;div role="checkbox" aria-checked="false" tabindex="0"&gt;Option&lt;/div&gt;
+
+&lt;!-- Prefer --&gt;
+&lt;input type="checkbox" id="opt" /&gt;
+&lt;label for="opt"&gt;Option&lt;/label&gt;
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>A11y Demo — <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('toggle-btn').addEventListener('click', function () {
+      const pressed = this.getAttribute('aria-pressed') === 'true';
+      this.setAttribute('aria-pressed', String(!pressed));
+      this.textContent = pressed ? 'Mute Audio' : 'Unmute Audio';
+    });
+    document.getElementById('expand-btn').addEventListener('click', function () {
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!expanded));
+      this.textContent = expanded ? 'Show Details' : 'Hide Details';
+      const section = document.getElementById('expandable-section');
+      if (expanded) section.setAttribute('hidden', ''); else section.removeAttribute('hidden');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Content – A11y Demo</title>
+  <meta name="description" content="Accessible modals, toasts, ARIA live regions, loading states, and single-page app patterns.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <style>
+    .toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--color-text);
+      color: var(--color-bg);
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      pointer-events: all;
+      max-width: 320px;
+      animation: slideIn 0.25s ease;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+    .toast.success { background: #1a7f37; color: #fff; }
+    .toast.error { background: #d63800; color: #fff; }
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .spinner {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--color-surface-2);
+      border-top-color: var(--color-primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-overlay {
+      position: relative;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      background: var(--color-surface);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo"><span>A11y</span> Demo</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="keyboard.html">Keyboard</a>
+        <a href="screen-reader.html">Screen Reader</a>
+        <a href="forms.html">Forms</a>
+        <a href="images.html">Images</a>
+        <a href="color-contrast.html">Color</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="dynamic.html" aria-current="page">Dynamic</a>
+        <a href="tables.html">Tables</a>
+        <a href="multimedia.html">Multimedia</a>
+      </nav>
+      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-hero">
+      <h1>Dynamic Content</h1>
+      <p>JavaScript-driven UI updates need ARIA live regions and focus management to keep screen reader users informed of changes that happen without a page reload.</p>
+    </div>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Dynamic Content</span></li>
+      </ol>
+    </nav>
+
+    <section class="section" aria-labelledby="live-regions-heading">
+      <h2 class="section-title" id="live-regions-heading">ARIA Live Regions</h2>
+      <p>Live regions announce dynamic content changes to screen readers without moving focus. Use <code>aria-live="polite"</code> for non-urgent updates and <code>aria-live="assertive"</code> (or <code>role="alert"</code>) for critical messages.</p>
+      <div class="demo-box">
+        <h3>Polite live region demo</h3>
+        <p class="text-muted mb-2">Click the button — a screen reader will announce the update after the current speech finishes.</p>
+        <div aria-live="polite" aria-atomic="true" id="polite-region" class="live-region mb-2">
+          Waiting for update…
+        </div>
+        <button class="btn btn-primary" onclick="updatePolite()">Update Content</button>
+
+        <h3 class="mt-3">Alert live region demo</h3>
+        <p class="text-muted mb-2">Alerts interrupt immediately. Use sparingly for errors and critical updates.</p>
+        <div role="alert" id="alert-region" class="live-region mb-2" aria-atomic="true">
+          No alerts yet.
+        </div>
+        <div class="flex-gap">
+          <button class="btn btn-success" onclick="triggerAlert('success')">Trigger Success Alert</button>
+          <button class="btn btn-danger" onclick="triggerAlert('error')">Trigger Error Alert</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="modal-heading">
+      <h2 class="section-title" id="modal-heading">Accessible Modal Dialog</h2>
+      <p>Modals require: <code>role="dialog"</code>, <code>aria-modal="true"</code>, <code>aria-labelledby</code>, focus trap, return focus on close, and Escape to dismiss.</p>
+      <div class="demo-box">
+        <button class="btn btn-primary" data-modal-open="demo-modal">Open Modal</button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="toast-heading">
+      <h2 class="section-title" id="toast-heading">Toast Notifications</h2>
+      <p>Toasts use <code>role="status"</code> (polite) or <code>role="alert"</code> (assertive). They should auto-dismiss and not require user interaction to remove.</p>
+      <div class="demo-box">
+        <div class="flex-gap">
+          <button class="btn btn-primary" onclick="showToast('Saved successfully!', 'success')">Show Success Toast</button>
+          <button class="btn btn-danger" onclick="showToast('Something went wrong.', 'error')">Show Error Toast</button>
+          <button class="btn btn-secondary" onclick="showToast('Your session will expire in 5 minutes.')">Show Info Toast</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="loading-heading">
+      <h2 class="section-title" id="loading-heading">Loading States</h2>
+      <p>Use <code>aria-busy="true"</code> on the container being loaded and an accessible spinner description with <code>role="status"</code>.</p>
+      <div class="demo-box">
+        <button class="btn btn-secondary" onclick="triggerLoading()" id="load-btn">Simulate Data Load</button>
+        <div id="load-container" class="mt-2" aria-live="polite" aria-atomic="true">
+          <p class="text-muted">Content will appear here after loading.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="progress-heading">
+      <h2 class="section-title" id="progress-heading">Progress Indicators</h2>
+      <p>Use the HTML <code>&lt;progress&gt;</code> element or a custom element with <code>role="progressbar"</code>, <code>aria-valuenow</code>, <code>aria-valuemin</code>, and <code>aria-valuemax</code>.</p>
+      <div class="demo-box">
+        <h3>File upload progress</h3>
+        <label for="native-progress" class="form-label">Native &lt;progress&gt;</label>
+        <progress id="native-progress" value="65" max="100" style="width:100%;height:20px;margin:0.5rem 0 1rem;">65%</progress>
+
+        <h3>Custom ARIA progressbar</h3>
+        <div class="progress-wrap" style="margin-top:0.5rem;">
+          <div class="progress-bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress" style="width:40%;">40%</div>
+        </div>
+        <button class="btn btn-secondary mt-2" onclick="incrementProgress()">Increment Progress</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="demo-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title-text" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title-text">Confirm Action</h2>
+        <button class="modal-close" aria-label="Close dialog">✕</button>
+      </div>
+      <p>This dialog traps focus inside it. Press <kbd>Tab</kbd> to cycle through the focusable elements, and press <kbd>Escape</kbd> or click outside to close.</p>
+      <p class="text-muted mt-2" style="font-size:.9rem;">When closed, focus returns to the element that opened the dialog.</p>
+      <div class="flex-gap mt-3">
+        <button class="btn btn-primary" data-modal-close>Confirm</button>
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>A11y Demo — <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script>
+    let politeCount = 0;
+    function updatePolite() {
+      politeCount++;
+      document.getElementById('polite-region').textContent = 'Update #' + politeCount + ' — Content refreshed at ' + new Date().toLocaleTimeString();
+    }
+    function triggerAlert(type) {
+      const region = document.getElementById('alert-region');
+      if (type === 'success') region.textContent = 'Success: Your data has been saved.';
+      else region.textContent = 'Error: Failed to save. Please try again.';
+    }
+    function showToast(msg, type) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast' + (type ? ' ' + type : '');
+      toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+    function triggerLoading() {
+      const container = document.getElementById('load-container');
+      const btn = document.getElementById('load-btn');
+      container.innerHTML = '<div class="loading-overlay" aria-busy="true"><div class="spinner" aria-hidden="true"></div><span role="status">Loading data…</span></div>';
+      btn.disabled = true;
+      setTimeout(() => {
+        container.innerHTML = '<div class="alert alert-success">Data loaded: 42 results found.</div>';
+        btn.disabled = false;
+      }, 2200);
+    }
+    let progressVal = 40;
+    function incrementProgress() {
+      progressVal = Math.min(100, progressVal + 15);
+      const bar = document.querySelector('[role="progressbar"]');
+      bar.style.width = progressVal + '%';
+      bar.setAttribute('aria-valuenow', progressVal);
+      bar.textContent = progressVal + '%';
+    }
+  </script>
+</body>
+</html>

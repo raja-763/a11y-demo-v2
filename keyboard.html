@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyboard Navigation – A11y Demo</title>
+  <meta name="description" content="Demos for keyboard navigation, focus management, skip links, and tab order.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <style>
+    .focus-demo-item {
+      padding: 10px 16px;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-size: 1rem;
+      display: block;
+      width: 100%;
+      text-align: left;
+    }
+    .custom-focus-demo:focus {
+      outline: 4px solid #ff6b00;
+      outline-offset: 4px;
+      background: #fff3e0;
+    }
+    .roving-container { display: flex; gap: 0.5rem; }
+    .roving-btn {
+      padding: 10px 18px;
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-surface);
+      color: var(--color-text);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .roving-btn[tabindex="0"] { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
+    .keyboard-shortcut {
+      display: inline-block;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: monospace;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo"><span>A11y</span> Demo</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="keyboard.html" aria-current="page">Keyboard</a>
+        <a href="screen-reader.html">Screen Reader</a>
+        <a href="forms.html">Forms</a>
+        <a href="images.html">Images</a>
+        <a href="color-contrast.html">Color</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="dynamic.html">Dynamic</a>
+        <a href="tables.html">Tables</a>
+        <a href="multimedia.html">Multimedia</a>
+      </nav>
+      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-hero">
+      <h1>Keyboard Navigation</h1>
+      <p>All interactive elements must be reachable and operable using only a keyboard. Try navigating this page with <span class="keyboard-shortcut">Tab</span>, <span class="keyboard-shortcut">Shift+Tab</span>, <span class="keyboard-shortcut">Enter</span>, and <span class="keyboard-shortcut">Space</span>.</p>
+    </div>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Keyboard Navigation</span></li>
+      </ol>
+    </nav>
+
+    <section class="section" aria-labelledby="skip-link-heading">
+      <h2 class="section-title" id="skip-link-heading">Skip Links</h2>
+      <p>A skip link appears at the very top of the page and is visually hidden until focused. It lets keyboard users jump directly to the main content, bypassing repeated navigation.</p>
+      <div class="demo-box">
+        <h3>How it works</h3>
+        <p>Press <span class="keyboard-shortcut">Tab</span> immediately after loading this page — you'll see the <strong>Skip to main content</strong> link appear at the top. This is the skip link in action.</p>
+        <div class="code-block">
+&lt;a class="skip-link" href="#main-content"&gt;Skip to main content&lt;/a&gt;
+
+/* CSS */
+.skip-link { position: absolute; top: -100%; }
+.skip-link:focus { top: 0; }
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="focus-order-heading">
+      <h2 class="section-title" id="focus-order-heading">Tab Order &amp; Focus Management</h2>
+      <p>The natural tab order follows the DOM order. Avoid using <code>tabindex</code> values greater than 0, which disrupts the natural flow.</p>
+      <div class="demo-box">
+        <h3>Tab through these elements in order</h3>
+        <div class="flex-gap mt-2">
+          <button class="btn btn-primary">First</button>
+          <button class="btn btn-secondary">Second</button>
+          <a href="#focus-order-heading" class="btn btn-secondary">Third (Link)</a>
+          <input type="text" class="form-control" style="width:auto;" placeholder="Fourth (Input)" aria-label="Demo text input">
+          <button class="btn btn-success">Fifth</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="visible-focus-heading">
+      <h2 class="section-title" id="visible-focus-heading">Visible Focus Indicators</h2>
+      <p>WCAG 2.1 SC 2.4.7 requires visible focus indicators. WCAG 2.2 SC 2.4.11 requires a minimum focus appearance.</p>
+      <div class="demo-box">
+        <h3>Default focus (blue outline)</h3>
+        <button class="btn btn-primary" style="margin-right:1rem;">Default Focus Style</button>
+
+        <h3 class="mt-3">Custom focus (orange, thick)</h3>
+        <button class="btn btn-secondary custom-focus-demo">Custom Focus Style</button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="roving-heading">
+      <h2 class="section-title" id="roving-heading">Roving Tabindex</h2>
+      <p>For composite widgets (toolbars, menus, grids), use a roving tabindex: only one element in the group has <code>tabindex="0"</code> at a time. Arrow keys move focus within the group.</p>
+      <div class="demo-box">
+        <h3>Toolbar with roving tabindex</h3>
+        <p class="text-muted mb-2">Use arrow keys to move between buttons. Tab moves focus out of the toolbar.</p>
+        <div class="roving-container" role="toolbar" aria-label="Text formatting toolbar" id="toolbar">
+          <button class="roving-btn" tabindex="0" aria-pressed="false">Bold</button>
+          <button class="roving-btn" tabindex="-1" aria-pressed="false">Italic</button>
+          <button class="roving-btn" tabindex="-1" aria-pressed="false">Underline</button>
+          <button class="roving-btn" tabindex="-1" aria-pressed="false">Strike</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="keyboard-shortcuts-heading">
+      <h2 class="section-title" id="keyboard-shortcuts-heading">Keyboard Shortcut Reference</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Common keyboard interactions for web components</caption>
+          <thead>
+            <tr>
+              <th scope="col">Key</th>
+              <th scope="col">Action</th>
+              <th scope="col">Component</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="keyboard-shortcut">Tab</span></td><td>Move focus to next interactive element</td><td>All</td></tr>
+            <tr><td><span class="keyboard-shortcut">Shift+Tab</span></td><td>Move focus to previous interactive element</td><td>All</td></tr>
+            <tr><td><span class="keyboard-shortcut">Enter</span></td><td>Activate link or button; submit form</td><td>Links, buttons, forms</td></tr>
+            <tr><td><span class="keyboard-shortcut">Space</span></td><td>Activate button; toggle checkbox</td><td>Buttons, checkboxes</td></tr>
+            <tr><td><span class="keyboard-shortcut">↑ ↓</span></td><td>Navigate options</td><td>Select, menu, listbox</td></tr>
+            <tr><td><span class="keyboard-shortcut">← →</span></td><td>Navigate within widget</td><td>Tabs, toolbar, slider</td></tr>
+            <tr><td><span class="keyboard-shortcut">Esc</span></td><td>Close dialog; collapse menu</td><td>Modals, dropdowns</td></tr>
+            <tr><td><span class="keyboard-shortcut">Home / End</span></td><td>First / last item</td><td>Lists, grids, tabs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="no-trap-heading">
+      <h2 class="section-title" id="no-trap-heading">Keyboard Trap (What NOT to Do)</h2>
+      <div class="alert alert-warning" role="note">
+        <strong>WCAG 2.1.2 – No Keyboard Trap:</strong> If keyboard focus moves into a component, it must be possible to move focus away using only the keyboard. The only exception is modals (see the Dynamic Content page for proper focus trapping).
+      </div>
+      <p>Never create scenarios where a user pressing <span class="keyboard-shortcut">Tab</span> cycles indefinitely through the same elements without a way to escape.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>A11y Demo — <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script>
+    // Roving tabindex toolbar
+    const toolbar = document.getElementById('toolbar');
+    if (toolbar) {
+      const btns = Array.from(toolbar.querySelectorAll('.roving-btn'));
+      btns.forEach((btn, i) => {
+        btn.addEventListener('keydown', (e) => {
+          let next = -1;
+          if (e.key === 'ArrowRight') next = (i + 1) % btns.length;
+          if (e.key === 'ArrowLeft') next = (i - 1 + btns.length) % btns.length;
+          if (e.key === 'Home') next = 0;
+          if (e.key === 'End') next = btns.length - 1;
+          if (next !== -1) {
+            e.preventDefault();
+            btns.forEach(b => b.setAttribute('tabindex', '-1'));
+            btns[next].setAttribute('tabindex', '0');
+            btns[next].focus();
+          }
+        });
+        btn.addEventListener('click', () => {
+          const pressed = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!pressed));
+        });
+      });
+    }
+  </script>
+</body>
+</html>
