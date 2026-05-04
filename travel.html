@@ -542,6 +542,370 @@
     .mega-trips-grid { grid-template-columns: 1fr; }
   }
 
+  /* ══════════════════════════════════════════════════════════
+     SEARCH OVERLAY
+  ══════════════════════════════════════════════════════════ */
+  .search-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(0,0,0,0.75);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 80px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .search-overlay.open { opacity: 1; pointer-events: all; }
+  .search-box {
+    background: #fff; border-radius: 12px;
+    width: min(680px, 92vw); padding: 2rem;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+    transform: translateY(-16px);
+    transition: transform 0.25s;
+  }
+  [data-theme="dark"] .search-box { background: #0f1a12; }
+  .search-overlay.open .search-box { transform: translateY(0); }
+  .search-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+  .search-box-header h2 { font-size: 1.15rem; font-weight: 700; color: #111827; }
+  [data-theme="dark"] .search-box-header h2 { color: #f9fafb; }
+  .search-close {
+    background: none; border: none; font-size: 1.4rem; cursor: pointer;
+    color: #6b7280; line-height: 1; padding: 4px; border-radius: 6px;
+  }
+  .search-close:hover { color: #111827; }
+  [data-theme="dark"] .search-close:hover { color: #f9fafb; }
+  .search-field-wrap { position: relative; margin-bottom: 1.25rem; }
+  .search-field-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #9ca3af; pointer-events: none; }
+  .search-field {
+    width: 100%; padding: 13px 14px 13px 44px;
+    border: 2px solid #d1d5db; border-radius: 8px;
+    font-size: 1rem; background: #f9fafb; color: #111827;
+    transition: border-color 0.15s;
+  }
+  [data-theme="dark"] .search-field { background: #1a3320; border-color: #374151; color: #f9fafb; }
+  .search-field:focus { outline: none; border-color: #0a6640; box-shadow: 0 0 0 3px rgba(10,102,64,0.15); }
+  .search-popular { margin-bottom: 0.5rem; }
+  .search-popular p { font-size: 0.8rem; font-weight: 700; color: #9ca3af; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .search-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .search-tag {
+    background: #f0fdf4; border: 1px solid #bbf7d0; color: #0a6640;
+    padding: 5px 14px; border-radius: 20px; font-size: 0.85rem;
+    cursor: pointer; border-radius: 20px; transition: background 0.15s;
+    font-weight: 600;
+  }
+  [data-theme="dark"] .search-tag { background: #1a3320; border-color: #166534; color: #4ade80; }
+  .search-tag:hover { background: #dcfce7; }
+  [data-theme="dark"] .search-tag:hover { background: #14532d; }
+  .search-results { margin-top: 1.25rem; }
+  .search-result-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 10px 8px; border-radius: 8px; cursor: pointer;
+    transition: background 0.12s; text-decoration: none;
+  }
+  .search-result-item:hover { background: #f0fdf4; }
+  [data-theme="dark"] .search-result-item:hover { background: #1a3320; }
+  .search-result-img { width: 52px; height: 40px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+  .search-result-text strong { display: block; font-size: 0.9rem; color: #111827; }
+  [data-theme="dark"] .search-result-text strong { color: #f9fafb; }
+  .search-result-text span { font-size: 0.8rem; color: #6b7280; }
+  .search-btn-icon {
+    background: none; border: 1.5px solid #d1d5db; border-radius: 8px;
+    padding: 7px 12px; cursor: pointer; color: #374151;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.85rem; font-weight: 600; transition: border-color 0.15s;
+  }
+  [data-theme="dark"] .search-btn-icon { border-color: #374151; color: #d1d5db; }
+  .search-btn-icon:hover { border-color: #0a6640; color: #0a6640; }
+  [data-theme="dark"] .search-btn-icon:hover { border-color: #4ade80; color: #4ade80; }
+
+  /* ══════════════════════════════════════════════════════════
+     CONTENT TAB PANEL — "Why Wander & Co"
+  ══════════════════════════════════════════════════════════ */
+  .promise-tabs { border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  [data-theme="dark"] .promise-tabs { border-color: #1f2d22; }
+  .promise-tablist {
+    display: flex; flex-wrap: wrap;
+    border-bottom: 2px solid #e5e7eb; background: #f9fafb;
+    list-style: none;
+  }
+  [data-theme="dark"] .promise-tablist { background: #1a3320; border-color: #1f2d22; }
+  .promise-tab {
+    background: none; border: none; border-bottom: 3px solid transparent;
+    padding: 16px 24px; cursor: pointer; font-size: 0.95rem; font-weight: 600;
+    color: #6b7280; margin-bottom: -2px; white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .promise-tab:hover { color: #0a6640; }
+  .promise-tab[aria-selected="true"] { color: #0a6640; border-bottom-color: #0a6640; background: #fff; }
+  [data-theme="dark"] .promise-tab[aria-selected="true"] { background: #0f1a12; color: #4ade80; border-bottom-color: #4ade80; }
+  .promise-panel { display: none; }
+  .promise-panel.active { display: block; animation: fadeUpIn 0.22s ease; }
+  @keyframes fadeUpIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .promise-panel-inner { padding: 2.5rem; }
+  .promise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  @media (max-width: 700px) { .promise-grid { grid-template-columns: 1fr; } }
+  .promise-grid img { width: 100%; border-radius: 10px; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+  .promise-body h3 { font-size: 1.6rem; font-weight: 800; color: #111827; margin-bottom: 0.75rem; line-height: 1.3; }
+  [data-theme="dark"] .promise-body h3 { color: #f9fafb; }
+  .promise-body p { color: #6b7280; line-height: 1.85; margin-bottom: 1rem; }
+  .promise-body ul { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+  .promise-body li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; color: #374151; font-size: 0.9rem; }
+  [data-theme="dark"] .promise-body li { color: #d1d5db; }
+  .promise-check { color: #0a6640; font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  [data-theme="dark"] .promise-check { color: #4ade80; }
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.25rem; padding: 2.5rem; }
+  .award-card {
+    border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; text-align: center;
+    background: #f9fafb; transition: box-shadow 0.15s;
+  }
+  [data-theme="dark"] .award-card { background: #1a3320; border-color: #1f2d22; }
+  .award-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .award-icon { font-size: 2.25rem; margin-bottom: 0.6rem; }
+  .award-card h4 { font-size: 0.95rem; font-weight: 700; color: #111827; margin-bottom: 0.25rem; }
+  [data-theme="dark"] .award-card h4 { color: #f9fafb; }
+  .award-card p { font-size: 0.8rem; color: #6b7280; line-height: 1.5; }
+  .award-year { display: inline-block; background: #0a6640; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-top: 0.5rem; }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; padding: 2.5rem; }
+  .guide-card { text-align: center; }
+  .guide-card img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin: 0 auto 0.75rem; display: block; border: 3px solid #bbf7d0; }
+  .guide-card h4 { font-size: 0.95rem; font-weight: 700; color: #111827; margin-bottom: 3px; }
+  [data-theme="dark"] .guide-card h4 { color: #f9fafb; }
+  .guide-card .guide-region { font-size: 0.8rem; color: #0a6640; font-weight: 600; }
+  [data-theme="dark"] .guide-card .guide-region { color: #4ade80; }
+  .guide-card p { font-size: 0.8rem; color: #6b7280; margin-top: 4px; line-height: 1.5; }
+
+  /* ══════════════════════════════════════════════════════════
+     MULTI-STEP BOOKING FORM
+  ══════════════════════════════════════════════════════════ */
+  .booking-wrap {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border-radius: 16px; padding: 3rem 2.5rem;
+    border: 1px solid #bbf7d0;
+  }
+  [data-theme="dark"] .booking-wrap { background: linear-gradient(135deg, #0f2d1a, #14532d); border-color: #166534; }
+  .booking-wrap h2 { font-size: clamp(1.5rem, 3vw, 2rem); color: #0a6640; margin-bottom: 0.4rem; }
+  [data-theme="dark"] .booking-wrap h2 { color: #4ade80; }
+  .booking-wrap .booking-sub { color: #374151; margin-bottom: 2rem; }
+  [data-theme="dark"] .booking-wrap .booking-sub { color: #d1d5db; }
+
+  /* Progress bar */
+  .step-progress { margin-bottom: 2.5rem; }
+  .step-track {
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative; margin-bottom: 0.75rem;
+  }
+  .step-track::before {
+    content: ''; position: absolute; top: 50%; left: 0; right: 0;
+    height: 3px; background: #bbf7d0; transform: translateY(-50%); z-index: 0;
+  }
+  [data-theme="dark"] .step-track::before { background: #166534; }
+  .step-connector {
+    position: absolute; top: 50%; left: 0; height: 3px;
+    background: #0a6640; transform: translateY(-50%); z-index: 1;
+    transition: width 0.4s ease;
+  }
+  [data-theme="dark"] .step-connector { background: #4ade80; }
+  .step-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #fff; border: 3px solid #bbf7d0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 800; color: #9ca3af;
+    position: relative; z-index: 2; flex-shrink: 0;
+    transition: background 0.3s, border-color 0.3s, color 0.3s;
+  }
+  [data-theme="dark"] .step-dot { background: #0f2d1a; border-color: #166534; }
+  .step-dot.done { background: #0a6640; border-color: #0a6640; color: #fff; }
+  .step-dot.active { background: #0a6640; border-color: #0a6640; color: #fff; box-shadow: 0 0 0 4px rgba(10,102,64,0.2); }
+  .step-labels { display: flex; justify-content: space-between; }
+  .step-label { font-size: 0.75rem; font-weight: 600; color: #9ca3af; text-align: center; flex: 1; }
+  .step-label.active { color: #0a6640; }
+  [data-theme="dark"] .step-label.active { color: #4ade80; }
+
+  /* Step panels */
+  .step-panel { display: none; animation: fadeUpIn 0.2s ease; }
+  .step-panel.active { display: block; }
+  .step-panel h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; color: #111827; }
+  [data-theme="dark"] .step-panel h3 { color: #f9fafb; }
+  .step-panel .step-hint { font-size: 0.875rem; color: #6b7280; margin-bottom: 1.75rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+  .wc-form-group { margin-bottom: 1.25rem; }
+  .wc-label { display: block; font-size: 0.875rem; font-weight: 700; color: #374151; margin-bottom: 0.4rem; }
+  [data-theme="dark"] .wc-label { color: #d1d5db; }
+  .wc-label .req { color: #dc2626; margin-left: 3px; }
+  .wc-input, .wc-select, .wc-textarea {
+    width: 100%; padding: 11px 14px;
+    border: 2px solid #d1d5db; border-radius: 8px;
+    font-size: 0.95rem; background: #fff; color: #111827;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  [data-theme="dark"] .wc-input,
+  [data-theme="dark"] .wc-select,
+  [data-theme="dark"] .wc-textarea { background: #0f2d1a; border-color: #374151; color: #f9fafb; }
+  .wc-input:focus, .wc-select:focus, .wc-textarea:focus {
+    outline: none; border-color: #0a6640;
+    box-shadow: 0 0 0 3px rgba(10,102,64,0.15);
+  }
+  .wc-input.error { border-color: #dc2626; }
+  .wc-error { font-size: 0.8rem; color: #dc2626; margin-top: 4px; display: none; }
+  .wc-error.show { display: block; }
+
+  /* Style picker tiles */
+  .style-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  @media (max-width: 500px) { .style-tiles { grid-template-columns: repeat(2, 1fr); } }
+  .style-tile {
+    border: 2px solid #d1d5db; border-radius: 10px; padding: 1rem 0.75rem;
+    text-align: center; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    background: #fff;
+  }
+  [data-theme="dark"] .style-tile { background: #0f2d1a; border-color: #374151; }
+  .style-tile:hover { border-color: #0a6640; background: #f0fdf4; }
+  [data-theme="dark"] .style-tile:hover { background: #1a3320; border-color: #4ade80; }
+  .style-tile.selected { border-color: #0a6640; background: #f0fdf4; }
+  [data-theme="dark"] .style-tile.selected { background: #1a3320; border-color: #4ade80; }
+  .style-tile-icon { font-size: 1.5rem; display: block; margin-bottom: 5px; }
+  .style-tile-name { font-size: 0.8rem; font-weight: 700; color: #374151; }
+  [data-theme="dark"] .style-tile-name { color: #d1d5db; }
+  .style-tile input { position: absolute; opacity: 0; pointer-events: none; }
+
+  /* Step review summary */
+  .review-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+  .review-table tr { border-bottom: 1px solid #e5e7eb; }
+  [data-theme="dark"] .review-table tr { border-color: #1f2d22; }
+  .review-table td { padding: 10px 8px; font-size: 0.9rem; }
+  .review-table td:first-child { color: #6b7280; width: 40%; }
+  .review-table td:last-child { font-weight: 600; color: #111827; }
+  [data-theme="dark"] .review-table td:last-child { color: #f9fafb; }
+  .review-price { text-align: right; padding: 1.25rem 0 0; border-top: 2px solid #0a6640; }
+  .review-price .price-label { font-size: 0.85rem; color: #6b7280; }
+  .review-price .price-value { font-size: 2rem; font-weight: 800; color: #0a6640; }
+  [data-theme="dark"] .review-price .price-value { color: #4ade80; }
+  .review-price .price-note { font-size: 0.78rem; color: #9ca3af; }
+
+  /* Nav buttons */
+  .step-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; flex-wrap: wrap; gap: 0.75rem; }
+  .btn-back {
+    background: none; border: 2px solid #d1d5db; border-radius: 8px;
+    padding: 10px 22px; font-size: 0.95rem; font-weight: 700;
+    color: #374151; cursor: pointer; transition: border-color 0.15s;
+  }
+  [data-theme="dark"] .btn-back { border-color: #374151; color: #d1d5db; }
+  .btn-back:hover { border-color: #0a6640; color: #0a6640; }
+  .btn-next {
+    background: #0a6640; color: #fff; border: none;
+    border-radius: 8px; padding: 12px 28px;
+    font-size: 0.95rem; font-weight: 700; cursor: pointer;
+    transition: background 0.15s; display: flex; align-items: center; gap: 6px;
+  }
+  .btn-next:hover { background: #064d30; }
+  .booking-success {
+    text-align: center; padding: 3rem 2rem;
+  }
+  .booking-success .success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+  .booking-success h3 { font-size: 1.6rem; font-weight: 800; color: #0a6640; margin-bottom: 0.75rem; }
+  [data-theme="dark"] .booking-success h3 { color: #4ade80; }
+  .booking-success p { color: #6b7280; line-height: 1.8; max-width: 45ch; margin: 0 auto 1.5rem; }
+
+  /* ══════════════════════════════════════════════════════════
+     CONTACT US
+  ══════════════════════════════════════════════════════════ */
+  .contact-section { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+  @media (max-width: 760px) { .contact-section { grid-template-columns: 1fr; gap: 2rem; } }
+  .contact-info h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.75rem; }
+  .contact-info p { color: #6b7280; line-height: 1.85; margin-bottom: 1.5rem; }
+  .contact-methods { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-method {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.1rem 1.25rem; border-radius: 10px;
+    background: var(--color-surface); border: 1px solid var(--color-surface-2);
+  }
+  .contact-method-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .contact-method-body strong { display: block; font-size: 0.875rem; font-weight: 700; margin-bottom: 2px; }
+  .contact-method-body span { font-size: 0.875rem; color: #6b7280; }
+  .contact-method-body a { color: #0a6640; text-decoration: none; font-weight: 600; }
+  [data-theme="dark"] .contact-method-body a { color: #4ade80; }
+  .contact-form-wrap {
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+    padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  [data-theme="dark"] .contact-form-wrap { background: #0f1a12; border-color: #1f2d22; }
+  .contact-form-wrap h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .contact-honeypot { display: none; }
+
+  /* ══════════════════════════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════════════════════════ */
+  .wc-footer {
+    background: #0a1f14; color: #d1fae5;
+    padding: 4rem 1.5rem 0;
+    margin-top: 5rem;
+  }
+  .wc-footer-inner { max-width: 1280px; margin: 0 auto; }
+  .wc-footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  @media (max-width: 900px) { .wc-footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+  @media (max-width: 500px) { .wc-footer-top { grid-template-columns: 1fr; } }
+  .footer-brand .wc-logo-footer {
+    font-size: 1.4rem; font-weight: 900; color: #4ade80;
+    text-decoration: none; display: block; margin-bottom: 0.75rem; letter-spacing: -0.02em;
+  }
+  .footer-brand p { font-size: 0.875rem; color: #86efac; line-height: 1.75; margin-bottom: 1.25rem; max-width: 28ch; }
+  .footer-socials { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .footer-social {
+    width: 38px; height: 38px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: #d1fae5; text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .footer-social:hover { background: rgba(74,222,128,0.15); border-color: #4ade80; }
+  .footer-certifications { margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .footer-cert {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; color: #86efac; font-weight: 600;
+  }
+  .footer-col h4 {
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #4ade80; margin-bottom: 1.1rem;
+  }
+  .footer-col ul { list-style: none; padding: 0; margin: 0; }
+  .footer-col li { margin-bottom: 0.5rem; }
+  .footer-col a { color: #86efac; text-decoration: none; font-size: 0.875rem; transition: color 0.12s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-newsletter { margin-top: 1.5rem; }
+  .footer-newsletter p { font-size: 0.8rem; color: #86efac; margin-bottom: 0.6rem; }
+  .newsletter-form { display: flex; gap: 0; border-radius: 8px; overflow: hidden; }
+  .newsletter-form input {
+    flex: 1; padding: 10px 14px; font-size: 0.875rem;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    border-right: none; color: #fff; outline: none;
+  }
+  .newsletter-form input::placeholder { color: #6b7280; }
+  .newsletter-form input:focus { border-color: #4ade80; }
+  .newsletter-form button {
+    background: #0a6640; color: #fff; border: none;
+    padding: 10px 16px; font-size: 0.875rem; font-weight: 700; cursor: pointer;
+    transition: background 0.15s; white-space: nowrap;
+  }
+  .newsletter-form button:hover { background: #064d30; }
+  .wc-footer-bottom {
+    padding: 1.5rem 0;
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    justify-content: space-between; align-items: center;
+    font-size: 0.8rem; color: #6b7280;
+  }
+  .footer-bottom-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  .footer-bottom-links a { color: #6b7280; text-decoration: none; transition: color 0.12s; }
+  .footer-bottom-links a:hover { color: #86efac; }
+  .footer-payment { display: flex; gap: 0.5rem; align-items: center; }
+  .payment-badge {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px; padding: 3px 8px; font-size: 0.7rem; color: #86efac; font-weight: 700;
+  }
+
   </style>
 </head>
 <body>
@@ -777,8 +1141,12 @@
 
       <!-- Right-side actions -->
       <div class="wc-actions">
+        <button class="search-btn-icon" id="search-open-btn" aria-label="Open search" aria-haspopup="dialog">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><line x1="13" y1="13" x2="18" y2="18"/></svg>
+          Search
+        </button>
         <button class="wc-theme-btn" id="wc-theme-btn" aria-label="Switch to dark mode">☾ Dark</button>
-        <a href="#hero-heading" class="wc-book-btn">Book a Trip</a>
+        <a href="#book-heading" class="wc-book-btn">Book a Trip</a>
         <button class="wc-hamburger" id="wc-hamburger" aria-expanded="false" aria-controls="wc-nav" aria-label="Open navigation menu">
           <span class="wc-bar"></span>
           <span class="wc-bar"></span>
@@ -789,8 +1157,40 @@
     </div>
   </header>
 
-  <!-- Backdrop overlay (desktop) -->
+  <!-- Backdrop overlay (desktop mega menu) -->
   <div class="wc-backdrop" id="wc-backdrop" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════
+       SEARCH OVERLAY
+  ══════════════════════════════ -->
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search destinations" hidden>
+    <div class="search-box">
+      <div class="search-box-header">
+        <h2>Search Destinations</h2>
+        <button class="search-close" id="search-close-btn" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-field-wrap">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><line x1="13" y1="13" x2="18" y2="18"/></svg>
+        <input type="search" id="search-input" class="search-field" placeholder="Try 'Kyoto', 'safari', 'beach'…" autocomplete="off" aria-describedby="search-results-label">
+      </div>
+      <div class="search-popular" id="search-default-view">
+        <p>Popular searches</p>
+        <div class="search-tags" role="list">
+          <button class="search-tag" role="listitem" data-query="Bali">Bali</button>
+          <button class="search-tag" role="listitem" data-query="Safari">Safari</button>
+          <button class="search-tag" role="listitem" data-query="Japan">Japan</button>
+          <button class="search-tag" role="listitem" data-query="Patagonia">Patagonia</button>
+          <button class="search-tag" role="listitem" data-query="Iceland">Iceland</button>
+          <button class="search-tag" role="listitem" data-query="Morocco">Morocco</button>
+          <button class="search-tag" role="listitem" data-query="Adventure">Adventure</button>
+          <button class="search-tag" role="listitem" data-query="Beach">Beach</button>
+        </div>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite" aria-label="Search results" aria-atomic="false">
+        <p id="search-results-label" class="visually-hidden">Search results will appear here</p>
+      </div>
+    </div>
+  </div>
 
   <main id="main-content">
 
@@ -1292,13 +1692,662 @@
         </div>
 
       </div>
+    </section><!-- /faq -->
+
+    <!-- ══════════════════════════════
+         CONTENT TAB PANEL
+    ══════════════════════════════ -->
+    <section class="section" aria-labelledby="promise-heading">
+      <h2 class="section-title" id="promise-heading">Why Wander &amp; Co</h2>
+      <div class="promise-tabs">
+        <div role="tablist" class="promise-tablist" aria-label="About Wander and Co" id="promise-tablist">
+          <button role="tab" class="promise-tab" id="ptab-promise" aria-selected="true"  aria-controls="pp-promise"  tabindex="0">Our Promise</button>
+          <button role="tab" class="promise-tab" id="ptab-sustain" aria-selected="false" aria-controls="pp-sustain"  tabindex="-1">Sustainability</button>
+          <button role="tab" class="promise-tab" id="ptab-guides"  aria-selected="false" aria-controls="pp-guides"   tabindex="-1">Our Guides</button>
+          <button role="tab" class="promise-tab" id="ptab-awards"  aria-selected="false" aria-controls="pp-awards"   tabindex="-1">Awards</button>
+        </div>
+
+        <!-- Our Promise -->
+        <div id="pp-promise" role="tabpanel" aria-labelledby="ptab-promise" class="promise-panel active" tabindex="0">
+          <div class="promise-panel-inner">
+            <div class="promise-grid">
+              <figure>
+                <img src="https://picsum.photos/seed/promise/700/525" alt="A Wander and Co guide sharing a map with a small group of travellers at a mountain trailhead at sunrise">
+                <figcaption class="visually-hidden">Local guide sharing a trail map with travellers at sunrise.</figcaption>
+              </figure>
+              <div class="promise-body">
+                <h3>We Promise Every Trip Changes Something</h3>
+                <p>Fourteen years ago we started Wander &amp; Co because we believed travel could be a force for good — for travellers, for local communities, and for the planet. That belief hasn't changed. Every single trip we run is built around three promises.</p>
+                <ul>
+                  <li><span class="promise-check" aria-hidden="true">✓</span><span><strong>Genuine access.</strong> We take you places mass tourism doesn't reach, with people who actually live there.</span></li>
+                  <li><span class="promise-check" aria-hidden="true">✓</span><span><strong>Responsible travel.</strong> 3% of every booking goes back into the communities you visit.</span></li>
+                  <li><span class="promise-check" aria-hidden="true">✓</span><span><strong>Small groups.</strong> Never more than 12 people — small enough to be spontaneous, big enough to share.</span></li>
+                  <li><span class="promise-check" aria-hidden="true">✓</span><span><strong>No hidden costs.</strong> Flights, accommodation, guides, meals, and entrance fees — all included.</span></li>
+                  <li><span class="promise-check" aria-hidden="true">✓</span><span><strong>24/7 support.</strong> A real person answers the phone at any hour of your trip, anywhere in the world.</span></li>
+                </ul>
+                <a href="#book-heading" class="btn btn-primary" style="background:#0a6640;border:none;">Book Your Trip →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sustainability -->
+        <div id="pp-sustain" role="tabpanel" aria-labelledby="ptab-sustain" class="promise-panel" tabindex="0">
+          <div class="promise-panel-inner">
+            <div class="promise-grid">
+              <figure>
+                <img src="https://picsum.photos/seed/sustain/700/525" alt="A traveller planting a tree sapling in a community reforestation project in Costa Rica">
+                <figcaption class="visually-hidden">Traveller helping plant trees in a Costa Rican reforestation project.</figcaption>
+              </figure>
+              <div class="promise-body">
+                <h3>Travel That Gives More Than It Takes</h3>
+                <p>We've been carbon-neutral since 2020. Every flight on a Wander &amp; Co trip is offset through verified Gold Standard projects — reforestation in Costa Rica, clean cookstoves in Kenya, and methane capture in Indonesia.</p>
+                <p>But offsetting is only part of the story. Our Community Fund — funded by 3% of every booking — has built 12 schools, supported 60 women-led cooperatives, and funded three marine conservation programmes since 2015.</p>
+                <ul>
+                  <li><span class="promise-check" aria-hidden="true">✓</span><span>Carbon-neutral since 2020, verified Gold Standard</span></li>
+                  <li><span class="promise-check" aria-hidden="true">✓</span><span>80,000 trees planted through the Community Fund</span></li>
+                  <li><span class="promise-check" aria-hidden="true">✓</span><span>GSTC certified — Global Sustainable Tourism Council</span></li>
+                  <li><span class="promise-check" aria-hidden="true">✓</span><span>All accommodation partners vetted for sustainability</span></li>
+                  <li><span class="promise-check" aria-hidden="true">✓</span><span>B Corp certified since 2022</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Our Guides -->
+        <div id="pp-guides" role="tabpanel" aria-labelledby="ptab-guides" class="promise-panel" tabindex="0">
+          <div class="guide-grid">
+            <article class="guide-card">
+              <img src="https://picsum.photos/seed/guideA/200/200" alt="Portrait of Kenji Mori, Japan expert guide">
+              <h4>Kenji Mori</h4>
+              <p class="guide-region">Japan &amp; South Korea</p>
+              <p>Former chef turned guide. Kenji knows every ramen shop in Sapporo and can get you a seat at a 300-year-old sake brewery that isn't in any guidebook.</p>
+            </article>
+            <article class="guide-card">
+              <img src="https://picsum.photos/seed/guideB/200/200" alt="Portrait of Amara Diallo, East Africa safari guide">
+              <h4>Amara Diallo</h4>
+              <p class="guide-region">East Africa</p>
+              <p>Maasai tracker with 18 years in the Masai Mara. Amara can identify 400 bird species by call and tracks lions at dawn like it's a morning stroll.</p>
+            </article>
+            <article class="guide-card">
+              <img src="https://picsum.photos/seed/guideC/200/200" alt="Portrait of Lucia Torres, Patagonia trekking guide">
+              <h4>Lucía Torres</h4>
+              <p class="guide-region">Patagonia &amp; Andes</p>
+              <p>Raised in Puerto Natales. Lucía has summited Torres del Paine 40+ times and knows every weather window and wild campsite in Patagonia's backcountry.</p>
+            </article>
+            <article class="guide-card">
+              <img src="https://picsum.photos/seed/guideD/200/200" alt="Portrait of Priya Nair, India cultural guide">
+              <h4>Priya Nair</h4>
+              <p class="guide-region">India &amp; Sri Lanka</p>
+              <p>Art historian and former museum curator. Priya turns the Golden Triangle from a photo checklist into a living, breathing civilisation you'll never forget.</p>
+            </article>
+            <article class="guide-card">
+              <img src="https://picsum.photos/seed/guideE/200/200" alt="Portrait of Marco Ferretti, Italy guide">
+              <h4>Marco Ferretti</h4>
+              <p class="guide-region">Italy &amp; Mediterranean</p>
+              <p>Sommelier, cook, and raconteur. Marco was born in Naples and can argue convincingly that his grandmother's pizza margherita is the definitive version.</p>
+            </article>
+            <article class="guide-card">
+              <img src="https://picsum.photos/seed/guideF/200/200" alt="Portrait of Yuna Park, Southeast Asia guide">
+              <h4>Yuna Park</h4>
+              <p class="guide-region">Vietnam &amp; Thailand</p>
+              <p>Grew up in Hội An's lantern-lit old town. Yuna introduced us to the tailor who's been making ao dài for three generations on Trần Phú Street.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Awards -->
+        <div id="pp-awards" role="tabpanel" aria-labelledby="ptab-awards" class="promise-panel" tabindex="0">
+          <div class="awards-grid">
+            <div class="award-card">
+              <div class="award-icon" aria-hidden="true">🏆</div>
+              <h4>Best Small-Group Tour Operator</h4>
+              <p>Guardian Travel Awards — 7 consecutive wins. Voted by readers of The Guardian.</p>
+              <span class="award-year">2018–2024</span>
+            </div>
+            <div class="award-card">
+              <div class="award-icon" aria-hidden="true">🌿</div>
+              <h4>Responsible Tourism Gold Award</h4>
+              <p>World Responsible Tourism Awards for outstanding community investment and carbon strategy.</p>
+              <span class="award-year">2023</span>
+            </div>
+            <div class="award-card">
+              <div class="award-icon" aria-hidden="true">⭐</div>
+              <h4>Platinum Trusted Service Award</h4>
+              <p>Feefo Platinum award — 4.9★ from over 12,000 verified customer reviews.</p>
+              <span class="award-year">2022, 2023, 2024</span>
+            </div>
+            <div class="award-card">
+              <div class="award-icon" aria-hidden="true">🌍</div>
+              <h4>GSTC Certified Operator</h4>
+              <p>Global Sustainable Tourism Council certification — the international standard for sustainable travel.</p>
+              <span class="award-year">Since 2020</span>
+            </div>
+            <div class="award-card">
+              <div class="award-icon" aria-hidden="true">🅱</div>
+              <h4>B Corp Certified</h4>
+              <p>Meeting the highest standards of social and environmental performance, transparency, and accountability.</p>
+              <span class="award-year">Since 2022</span>
+            </div>
+            <div class="award-card">
+              <div class="award-icon" aria-hidden="true">♿</div>
+              <h4>Inclusive Tourism Award</h4>
+              <p>VisitEngland recognition for accessibility initiatives and inclusive trip design across the portfolio.</p>
+              <span class="award-year">2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════
+         MULTI-STEP BOOKING FORM
+    ══════════════════════════════ -->
+    <section class="section" aria-labelledby="book-heading">
+      <h2 class="section-title" id="book-heading">Book Your Trip</h2>
+      <div class="booking-wrap">
+        <h2 style="margin-bottom:0.35rem;">Start Your Journey</h2>
+        <p class="booking-sub">Fill in a few details and we'll send you a personalised itinerary within 24 hours. No obligation, no payment yet.</p>
+
+        <!-- Step progress -->
+        <div class="step-progress" aria-label="Booking form progress" role="group">
+          <div class="step-track">
+            <div class="step-connector" id="step-connector" style="width:0%"></div>
+            <div class="step-dot active" id="sdot-1" aria-label="Step 1: Destination — current step">1</div>
+            <div class="step-dot" id="sdot-2" aria-label="Step 2: Your Style — not yet reached">2</div>
+            <div class="step-dot" id="sdot-3" aria-label="Step 3: Your Details — not yet reached">3</div>
+            <div class="step-dot" id="sdot-4" aria-label="Step 4: Review — not yet reached">4</div>
+          </div>
+          <div class="step-labels" aria-hidden="true">
+            <span class="step-label active" id="slbl-1">Destination</span>
+            <span class="step-label" id="slbl-2">Your Style</span>
+            <span class="step-label" id="slbl-3">Details</span>
+            <span class="step-label" id="slbl-4">Review</span>
+          </div>
+        </div>
+
+        <form id="booking-form" novalidate aria-label="Trip booking form">
+
+          <!-- Step 1: Destination & Dates -->
+          <div class="step-panel active" id="step-1" role="group" aria-labelledby="s1-heading">
+            <h3 id="s1-heading">Where &amp; When?</h3>
+            <p class="step-hint">Choose your dream destination and when you'd like to travel.</p>
+            <div class="form-row">
+              <div class="wc-form-group">
+                <label class="wc-label" for="dest-pick">Destination <span class="req" aria-hidden="true">*</span></label>
+                <select id="dest-pick" class="wc-select" required aria-required="true">
+                  <option value="">— Choose a destination —</option>
+                  <optgroup label="Europe">
+                    <option>Santorini, Greece</option>
+                    <option>Amalfi Coast, Italy</option>
+                    <option>Norwegian Fjords</option>
+                    <option>Scottish Highlands</option>
+                    <option>Prague &amp; Central Europe</option>
+                  </optgroup>
+                  <optgroup label="Asia">
+                    <option>Bali, Indonesia</option>
+                    <option>Kyoto, Japan</option>
+                    <option>Vietnam</option>
+                    <option>Thailand</option>
+                    <option>Nepal Trekking</option>
+                    <option>India Golden Triangle</option>
+                  </optgroup>
+                  <optgroup label="Americas">
+                    <option>Patagonia</option>
+                    <option>Peru &amp; Machu Picchu</option>
+                    <option>Cuba</option>
+                    <option>Canadian Rockies</option>
+                    <option>Galápagos Islands</option>
+                  </optgroup>
+                  <optgroup label="Africa">
+                    <option>Kenya Safari</option>
+                    <option>Tanzania &amp; Zanzibar</option>
+                    <option>Morocco</option>
+                    <option>South Africa</option>
+                    <option>Egypt</option>
+                  </optgroup>
+                  <optgroup label="Oceania">
+                    <option>New Zealand</option>
+                    <option>Australia</option>
+                    <option>Fiji</option>
+                    <option>French Polynesia</option>
+                  </optgroup>
+                </select>
+                <span class="wc-error" id="dest-pick-err" role="alert">Please choose a destination.</span>
+              </div>
+              <div class="wc-form-group">
+                <label class="wc-label" for="depart-city">Departing From <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="depart-city" class="wc-input" required aria-required="true" placeholder="e.g. London, New York" autocomplete="address-level2">
+                <span class="wc-error" id="depart-city-err" role="alert">Please enter your departure city.</span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="wc-form-group">
+                <label class="wc-label" for="travel-month">Preferred Month <span class="req" aria-hidden="true">*</span></label>
+                <select id="travel-month" class="wc-select" required aria-required="true">
+                  <option value="">— Any month —</option>
+                  <option>January</option><option>February</option><option>March</option>
+                  <option>April</option><option>May</option><option>June</option>
+                  <option>July</option><option>August</option><option>September</option>
+                  <option>October</option><option>November</option><option>December</option>
+                  <option>Flexible — surprise me</option>
+                </select>
+                <span class="wc-error" id="travel-month-err" role="alert">Please select a month.</span>
+              </div>
+              <div class="wc-form-group">
+                <label class="wc-label" for="trip-duration">Trip Duration</label>
+                <select id="trip-duration" class="wc-select">
+                  <option value="">— Any length —</option>
+                  <option>7–9 nights</option>
+                  <option>10–12 nights</option>
+                  <option>13–16 nights</option>
+                  <option>17–21 nights</option>
+                  <option>22+ nights</option>
+                </select>
+              </div>
+            </div>
+            <div class="step-nav">
+              <span></span>
+              <button type="button" class="btn-next" id="next-1">Next: Your Style <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <!-- Step 2: Trip Style & Preferences -->
+          <div class="step-panel" id="step-2" role="group" aria-labelledby="s2-heading">
+            <h3 id="s2-heading">What's Your Travel Style?</h3>
+            <p class="step-hint">Pick the trip type that best describes what you're after. You can choose more than one.</p>
+            <div class="wc-form-group">
+              <fieldset style="border:none;padding:0;">
+                <legend class="wc-label">Trip style <span class="req" aria-hidden="true">*</span></legend>
+                <div class="style-tiles" role="group">
+                  <label class="style-tile" id="tile-adventure">
+                    <input type="checkbox" name="style" value="Adventure" aria-labelledby="tile-adventure">
+                    <span class="style-tile-icon" aria-hidden="true">🏔</span>
+                    <span class="style-tile-name">Adventure</span>
+                  </label>
+                  <label class="style-tile" id="tile-cultural">
+                    <input type="checkbox" name="style" value="Cultural" aria-labelledby="tile-cultural">
+                    <span class="style-tile-icon" aria-hidden="true">🏛</span>
+                    <span class="style-tile-name">Cultural</span>
+                  </label>
+                  <label class="style-tile" id="tile-beach">
+                    <input type="checkbox" name="style" value="Beach" aria-labelledby="tile-beach">
+                    <span class="style-tile-icon" aria-hidden="true">🏖</span>
+                    <span class="style-tile-name">Beach</span>
+                  </label>
+                  <label class="style-tile" id="tile-wildlife">
+                    <input type="checkbox" name="style" value="Wildlife" aria-labelledby="tile-wildlife">
+                    <span class="style-tile-icon" aria-hidden="true">🦁</span>
+                    <span class="style-tile-name">Wildlife</span>
+                  </label>
+                  <label class="style-tile" id="tile-city">
+                    <input type="checkbox" name="style" value="City" aria-labelledby="tile-city">
+                    <span class="style-tile-icon" aria-hidden="true">🌆</span>
+                    <span class="style-tile-name">City Breaks</span>
+                  </label>
+                  <label class="style-tile" id="tile-winter">
+                    <input type="checkbox" name="style" value="Winter" aria-labelledby="tile-winter">
+                    <span class="style-tile-icon" aria-hidden="true">❄</span>
+                    <span class="style-tile-name">Winter</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="form-row">
+              <div class="wc-form-group">
+                <label class="wc-label" for="group-size">Group size <span class="req" aria-hidden="true">*</span></label>
+                <select id="group-size" class="wc-select" required aria-required="true">
+                  <option value="">— How many travellers? —</option>
+                  <option>Solo (just me)</option>
+                  <option>2 people</option>
+                  <option>3–4 people</option>
+                  <option>5–8 people</option>
+                  <option>9–12 people</option>
+                </select>
+                <span class="wc-error" id="group-size-err" role="alert">Please select your group size.</span>
+              </div>
+              <div class="wc-form-group">
+                <label class="wc-label" for="budget">Budget per person (approx.)</label>
+                <select id="budget" class="wc-select">
+                  <option value="">— Choose a range —</option>
+                  <option>Under £1,500</option>
+                  <option>£1,500 – £2,500</option>
+                  <option>£2,500 – £4,000</option>
+                  <option>£4,000 – £6,000</option>
+                  <option>£6,000+</option>
+                  <option>No budget limit</option>
+                </select>
+              </div>
+            </div>
+            <div class="step-nav">
+              <button type="button" class="btn-back" id="back-2">← Back</button>
+              <button type="button" class="btn-next" id="next-2">Next: Your Details <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <!-- Step 3: Traveller Details -->
+          <div class="step-panel" id="step-3" role="group" aria-labelledby="s3-heading">
+            <h3 id="s3-heading">Your Details</h3>
+            <p class="step-hint">We'll use these to send your personalised itinerary and confirm your booking enquiry.</p>
+            <div class="form-row">
+              <div class="wc-form-group">
+                <label class="wc-label" for="t-fname">First name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="t-fname" class="wc-input" required aria-required="true" autocomplete="given-name" placeholder="Your first name">
+                <span class="wc-error" id="t-fname-err" role="alert">Please enter your first name.</span>
+              </div>
+              <div class="wc-form-group">
+                <label class="wc-label" for="t-lname">Last name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="t-lname" class="wc-input" required aria-required="true" autocomplete="family-name" placeholder="Your last name">
+                <span class="wc-error" id="t-lname-err" role="alert">Please enter your last name.</span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="wc-form-group">
+                <label class="wc-label" for="t-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="t-email" class="wc-input" required aria-required="true" autocomplete="email" placeholder="you@example.com">
+                <span class="wc-error" id="t-email-err" role="alert">Please enter a valid email address.</span>
+              </div>
+              <div class="wc-form-group">
+                <label class="wc-label" for="t-phone">Phone number</label>
+                <input type="tel" id="t-phone" class="wc-input" autocomplete="tel" placeholder="+44 7700 000000">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="wc-form-group">
+                <label class="wc-label" for="t-country">Country of residence <span class="req" aria-hidden="true">*</span></label>
+                <select id="t-country" class="wc-select" required aria-required="true" autocomplete="country-name">
+                  <option value="">— Select country —</option>
+                  <option>United Kingdom</option>
+                  <option>United States</option>
+                  <option>Australia</option>
+                  <option>Canada</option>
+                  <option>Germany</option>
+                  <option>France</option>
+                  <option>Netherlands</option>
+                  <option>New Zealand</option>
+                  <option>Other</option>
+                </select>
+                <span class="wc-error" id="t-country-err" role="alert">Please select your country.</span>
+              </div>
+              <div class="wc-form-group">
+                <label class="wc-label" for="t-heard">How did you hear about us?</label>
+                <select id="t-heard" class="wc-select">
+                  <option value="">— Select —</option>
+                  <option>Google search</option>
+                  <option>Friend or family</option>
+                  <option>Instagram / social media</option>
+                  <option>Travel magazine</option>
+                  <option>Previous trip</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="wc-form-group">
+              <label class="wc-label" for="t-notes">Special requirements or questions</label>
+              <textarea id="t-notes" class="wc-textarea" rows="3" placeholder="Dietary needs, accessibility requirements, anything else we should know…"></textarea>
+            </div>
+            <div class="step-nav">
+              <button type="button" class="btn-back" id="back-3">← Back</button>
+              <button type="button" class="btn-next" id="next-3">Review My Enquiry <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <!-- Step 4: Review & Submit -->
+          <div class="step-panel" id="step-4" role="group" aria-labelledby="s4-heading">
+            <h3 id="s4-heading">Review Your Enquiry</h3>
+            <p class="step-hint">Check everything looks right, then send your enquiry. No payment is taken at this stage.</p>
+            <table class="review-table" aria-label="Booking enquiry summary">
+              <tbody>
+                <tr><td>Destination</td><td id="rv-dest">—</td></tr>
+                <tr><td>Departing from</td><td id="rv-city">—</td></tr>
+                <tr><td>Month</td><td id="rv-month">—</td></tr>
+                <tr><td>Duration</td><td id="rv-duration">—</td></tr>
+                <tr><td>Trip style</td><td id="rv-style">—</td></tr>
+                <tr><td>Group size</td><td id="rv-group">—</td></tr>
+                <tr><td>Budget p.p.</td><td id="rv-budget">—</td></tr>
+                <tr><td>Name</td><td id="rv-name">—</td></tr>
+                <tr><td>Email</td><td id="rv-email">—</td></tr>
+                <tr><td>Country</td><td id="rv-country">—</td></tr>
+              </tbody>
+            </table>
+            <div class="review-price">
+              <p class="price-label">Estimated starting price</p>
+              <p class="price-value" id="rv-price">£1,650</p>
+              <p class="price-note">Includes flights, accommodation, guide, meals & entrance fees. Final price confirmed after consultation.</p>
+            </div>
+            <div class="wc-form-group" style="margin-top:1.5rem;">
+              <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.9rem;color:var(--color-text-muted);">
+                <input type="checkbox" id="t-terms" required aria-required="true" aria-describedby="terms-err" style="margin-top:3px;flex-shrink:0;">
+                <span>I agree to Wander &amp; Co's <a href="#faq-heading" style="color:#0a6640;">privacy policy</a> and consent to being contacted about my enquiry. <span class="req" aria-hidden="true">*</span></span>
+              </label>
+              <span class="wc-error" id="terms-err" role="alert">Please accept the privacy policy to continue.</span>
+            </div>
+            <div class="step-nav">
+              <button type="button" class="btn-back" id="back-4">← Back</button>
+              <button type="submit" class="btn-next">Send My Enquiry ✓</button>
+            </div>
+          </div>
+
+          <!-- Success state -->
+          <div id="booking-success" class="booking-success" hidden>
+            <div class="success-icon" aria-hidden="true">✈</div>
+            <h3>Enquiry Received!</h3>
+            <p>Thank you — one of our trip specialists will email you a personalised itinerary within 24 hours. Keep an eye on your inbox (and check your spam folder, just in case).</p>
+            <a href="#popular-heading" class="btn-next" style="display:inline-flex;text-decoration:none;">Browse More Trips →</a>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════
+         CONTACT US
+    ══════════════════════════════ -->
+    <section class="section" aria-labelledby="contact-heading" id="contact-section">
+      <h2 class="section-title" id="contact-heading">Contact Us</h2>
+      <div class="contact-section">
+
+        <div class="contact-info">
+          <h2>We're Here to Help</h2>
+          <p>Whether you have a question about a specific destination, need help choosing a trip, or want to build a completely bespoke private journey — our team of travel specialists are ready to talk.</p>
+          <p>We respond to all enquiries within 4 hours during UK business hours, and within 24 hours at any other time.</p>
+          <div class="contact-methods">
+            <div class="contact-method">
+              <span class="contact-method-icon" aria-hidden="true">📞</span>
+              <div class="contact-method-body">
+                <strong>Call us</strong>
+                <span><a href="tel:+442071234567">+44 207 123 4567</a></span>
+                <span style="display:block;font-size:0.8rem;color:#9ca3af;margin-top:2px;">Mon–Fri 9am–7pm, Sat 10am–4pm (GMT)</span>
+              </div>
+            </div>
+            <div class="contact-method">
+              <span class="contact-method-icon" aria-hidden="true">📧</span>
+              <div class="contact-method-body">
+                <strong>Email us</strong>
+                <span><a href="mailto:hello@wanderandco.com">hello@wanderandco.com</a></span>
+                <span style="display:block;font-size:0.8rem;color:#9ca3af;margin-top:2px;">We reply within 4 hours on working days</span>
+              </div>
+            </div>
+            <div class="contact-method">
+              <span class="contact-method-icon" aria-hidden="true">📍</span>
+              <div class="contact-method-body">
+                <strong>Visit us</strong>
+                <span>14 Explore Street, Shoreditch, London EC2A 4RT</span>
+                <span style="display:block;font-size:0.8rem;color:#9ca3af;margin-top:2px;">Open by appointment — book a free consultation</span>
+              </div>
+            </div>
+            <div class="contact-method">
+              <span class="contact-method-icon" aria-hidden="true">💬</span>
+              <div class="contact-method-body">
+                <strong>Live chat</strong>
+                <span>Available on this page Mon–Fri, 9am–6pm GMT</span>
+                <span style="display:block;margin-top:6px;"><a href="#contact-section" style="color:#0a6640;font-weight:700;">Start a chat →</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <h3>Send a Message</h3>
+          <!-- Honeypot for bots -->
+          <div class="contact-honeypot" aria-hidden="true">
+            <label for="hp-field">Leave this blank</label>
+            <input type="text" id="hp-field" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <form id="contact-form" novalidate aria-label="Contact form" onsubmit="handleContactSubmit(event)">
+            <div class="form-row">
+              <div class="wc-form-group">
+                <label class="wc-label" for="c-fname">First name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="c-fname" class="wc-input" required autocomplete="given-name" placeholder="Your first name">
+              </div>
+              <div class="wc-form-group">
+                <label class="wc-label" for="c-lname">Last name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="c-lname" class="wc-input" required autocomplete="family-name" placeholder="Your last name">
+              </div>
+            </div>
+            <div class="wc-form-group">
+              <label class="wc-label" for="c-email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="c-email" class="wc-input" required autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="wc-form-group">
+              <label class="wc-label" for="c-topic">Topic</label>
+              <select id="c-topic" class="wc-select">
+                <option value="">— What can we help with? —</option>
+                <option>Trip enquiry</option>
+                <option>Booking support</option>
+                <option>Private / bespoke trip</option>
+                <option>Cancellation or change</option>
+                <option>Accessibility needs</option>
+                <option>General question</option>
+              </select>
+            </div>
+            <div class="wc-form-group">
+              <label class="wc-label" for="c-message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="c-message" class="wc-textarea" rows="4" required placeholder="Tell us how we can help…"></textarea>
+            </div>
+            <button type="submit" class="btn-next" style="width:100%;justify-content:center;">Send Message</button>
+            <div id="contact-success" class="alert alert-success mt-2" role="status" style="margin-top:1rem;padding:12px 16px;background:#dcfce7;border-left:4px solid #0a6640;border-radius:6px;display:none;">
+              ✓ Message sent! We'll be in touch within 4 hours.
+            </div>
+          </form>
+        </div>
+
+      </div>
     </section>
 
   </main>
 
-  <footer class="site-footer" role="contentinfo">
-    <p><strong>Wander & Co</strong> — This is a demo travel site built to showcase accessible UI patterns.</p>
-    <p style="margin-top:0.4rem;"><a href="index.html">Back to A11y Demo Home</a></p>
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer class="wc-footer" role="contentinfo">
+    <div class="wc-footer-inner">
+      <div class="wc-footer-top">
+
+        <!-- Brand col -->
+        <div class="footer-brand">
+          <a href="travel.html" class="wc-logo-footer">Wander&amp;Co</a>
+          <p>Handpicked small-group journeys to the places that make life unforgettable. 14 years, 120 destinations, 48,000 happy travellers.</p>
+          <div class="footer-socials" aria-label="Social media links">
+            <a href="#faq-heading" class="footer-social" aria-label="Instagram">📸</a>
+            <a href="#faq-heading" class="footer-social" aria-label="Facebook">👥</a>
+            <a href="#faq-heading" class="footer-social" aria-label="Twitter / X">✖</a>
+            <a href="#faq-heading" class="footer-social" aria-label="YouTube">▶</a>
+            <a href="#faq-heading" class="footer-social" aria-label="Pinterest">📌</a>
+          </div>
+          <div class="footer-certifications" aria-label="Certifications">
+            <span class="footer-cert">GSTC Certified</span>
+            <span class="footer-cert">B Corp</span>
+            <span class="footer-cert">ABTA Member</span>
+            <span class="footer-cert">ATOL Protected</span>
+          </div>
+          <div class="footer-newsletter" aria-label="Newsletter signup">
+            <p>Get trip inspiration delivered to your inbox.</p>
+            <form class="newsletter-form" aria-label="Newsletter signup form" onsubmit="event.preventDefault();this.querySelector('input').value='';this.insertAdjacentHTML('afterend','<p style=\'color:#4ade80;font-size:.8rem;margin-top:6px;\'>✓ Subscribed!</p>')">
+              <label for="nl-email" class="visually-hidden">Email address</label>
+              <input type="email" id="nl-email" placeholder="your@email.com" required>
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Destinations col -->
+        <div class="footer-col">
+          <h4>Destinations</h4>
+          <ul>
+            <li><a href="#rp-europe">Europe</a></li>
+            <li><a href="#rp-asia">Asia</a></li>
+            <li><a href="#rp-americas">Americas</a></li>
+            <li><a href="#rp-africa">Africa</a></li>
+            <li><a href="#rp-oceania">Oceania</a></li>
+            <li><a href="#popular-heading">New trips</a></li>
+            <li><a href="#popular-heading">Last-minute deals</a></li>
+          </ul>
+        </div>
+
+        <!-- Trips col -->
+        <div class="footer-col">
+          <h4>Trip Styles</h4>
+          <ul>
+            <li><a href="#popular-heading">Adventure</a></li>
+            <li><a href="#popular-heading">Cultural</a></li>
+            <li><a href="#popular-heading">Beach &amp; Islands</a></li>
+            <li><a href="#popular-heading">Wildlife &amp; Safari</a></li>
+            <li><a href="#popular-heading">City Breaks</a></li>
+            <li><a href="#popular-heading">Winter Escapes</a></li>
+            <li><a href="#popular-heading">Private Journeys</a></li>
+          </ul>
+        </div>
+
+        <!-- Company col -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#promise-heading">Our story</a></li>
+            <li><a href="#promise-heading">The team</a></li>
+            <li><a href="#promise-heading">Sustainability</a></li>
+            <li><a href="#promise-heading">Awards</a></li>
+            <li><a href="#promise-heading">Press &amp; media</a></li>
+            <li><a href="#promise-heading">Careers</a></li>
+            <li><a href="#promise-heading">Journal</a></li>
+          </ul>
+        </div>
+
+        <!-- Support col -->
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#contact-section">Contact us</a></li>
+            <li><a href="#faq-heading">FAQs</a></li>
+            <li><a href="#faq-heading">Booking conditions</a></li>
+            <li><a href="#faq-heading">Travel insurance</a></li>
+            <li><a href="#faq-heading">Visa information</a></li>
+            <li><a href="index.html">Accessibility</a></li>
+            <li><a href="#faq-heading">Sitemap</a></li>
+          </ul>
+        </div>
+
+      </div><!-- /footer-top -->
+
+      <!-- Footer bottom bar -->
+      <div class="wc-footer-bottom">
+        <p>© 2025 Wander &amp; Co Ltd. Registered in England &amp; Wales. ATOL 12345. ABTA Y1234.</p>
+        <nav class="footer-bottom-links" aria-label="Legal links">
+          <a href="#faq-heading">Privacy Policy</a>
+          <a href="#faq-heading">Terms &amp; Conditions</a>
+          <a href="#faq-heading">Cookie Settings</a>
+          <a href="index.html">Accessibility Statement</a>
+        </nav>
+        <div class="footer-payment" aria-label="Accepted payment methods">
+          <span class="payment-badge">VISA</span>
+          <span class="payment-badge">MC</span>
+          <span class="payment-badge">AMEX</span>
+          <span class="payment-badge">PayPal</span>
+          <span class="payment-badge">BACS</span>
+        </div>
+      </div>
+    </div>
   </footer>
 
   <script>
@@ -1370,6 +2419,249 @@
       });
     });
   })();
+
+  // ══════════════════════════════════════════════════════════
+  //  SEARCH OVERLAY
+  // ══════════════════════════════════════════════════════════
+  (function () {
+    const overlay   = document.getElementById('search-overlay');
+    const openBtn   = document.getElementById('search-open-btn');
+    const closeBtn  = document.getElementById('search-close-btn');
+    const input     = document.getElementById('search-input');
+    const results   = document.getElementById('search-results');
+    const defaultV  = document.getElementById('search-default-view');
+
+    const destinations = [
+      { name: 'Bali, Indonesia',        region: 'Asia',     img: 'https://picsum.photos/seed/bali/100/75',      price: 'From £1,890' },
+      { name: 'Kyoto, Japan',           region: 'Asia',     img: 'https://picsum.photos/seed/kyoto/100/75',     price: 'From £2,780' },
+      { name: 'Santorini, Greece',      region: 'Europe',   img: 'https://picsum.photos/seed/santorini/100/75', price: 'From £2,100' },
+      { name: 'Patagonia',              region: 'Americas', img: 'https://picsum.photos/seed/patagonia/100/75', price: 'From £3,200' },
+      { name: 'Morocco',                region: 'Africa',   img: 'https://picsum.photos/seed/morocco/100/75',   price: 'From £1,650' },
+      { name: 'Amalfi Coast, Italy',    region: 'Europe',   img: 'https://picsum.photos/seed/amalfi/100/75',   price: 'From £2,340' },
+      { name: 'Iceland',                region: 'Europe',   img: 'https://picsum.photos/seed/iceland/100/75',   price: 'From £2,560' },
+      { name: 'Vietnam',                region: 'Asia',     img: 'https://picsum.photos/seed/vietnam/100/75',   price: 'From £1,740' },
+      { name: 'Kenya Safari',           region: 'Africa',   img: 'https://picsum.photos/seed/kenya/100/75',     price: 'From £4,200' },
+      { name: 'New Zealand',            region: 'Oceania',  img: 'https://picsum.photos/seed/newzealand/100/75',price: 'From £3,100' },
+      { name: 'Peru & Machu Picchu',    region: 'Americas', img: 'https://picsum.photos/seed/peru/100/75',      price: 'From £2,890' },
+      { name: 'Norway Fjords',          region: 'Europe',   img: 'https://picsum.photos/seed/norway/100/75',    price: 'From £2,450' },
+      { name: 'Thailand',               region: 'Asia',     img: 'https://picsum.photos/seed/thailand/100/75',  price: 'From £1,590' },
+      { name: 'Fiji',                   region: 'Oceania',  img: 'https://picsum.photos/seed/fiji/100/75',      price: 'From £2,700' },
+      { name: 'India Golden Triangle',  region: 'Asia',     img: 'https://picsum.photos/seed/india/100/75',     price: 'From £1,860' },
+    ];
+
+    function openSearch() {
+      overlay.removeAttribute('hidden');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => input.focus(), 50);
+    }
+    function closeSearch() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+      input.value = '';
+      results.innerHTML = '<p id="search-results-label" class="visually-hidden">Search results will appear here</p>';
+      defaultV.style.display = '';
+      openBtn.focus();
+    }
+
+    function renderResults(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) { defaultV.style.display = ''; results.innerHTML = '<p id="search-results-label" class="visually-hidden">Search results will appear here</p>'; return; }
+      defaultV.style.display = 'none';
+      const matches = destinations.filter(d =>
+        d.name.toLowerCase().includes(q) || d.region.toLowerCase().includes(q)
+      );
+      if (!matches.length) {
+        results.innerHTML = '<p style="color:#6b7280;font-size:.9rem;padding:8px;">No destinations found for "<strong>' + query + '</strong>".</p>';
+        return;
+      }
+      results.innerHTML = '<p id="search-results-label" class="visually-hidden">' + matches.length + ' results for ' + query + '</p>' +
+        matches.map(d =>
+          '<a href="#popular-heading" class="search-result-item">' +
+          '<img src="' + d.img + '" alt="' + d.name + '" class="search-result-img">' +
+          '<div class="search-result-text"><strong>' + d.name + '</strong><span>' + d.region + ' · ' + d.price + '</span></div>' +
+          '</a>'
+        ).join('');
+    }
+
+    openBtn.addEventListener('click', openSearch);
+    closeBtn.addEventListener('click', closeSearch);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeSearch(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.hasAttribute('hidden')) closeSearch(); });
+    input.addEventListener('input', () => renderResults(input.value));
+
+    // Popular tag buttons
+    document.querySelectorAll('.search-tag').forEach(tag => {
+      tag.addEventListener('click', () => { input.value = tag.dataset.query; renderResults(tag.dataset.query); input.focus(); });
+    });
+
+    // Trap focus inside overlay
+    overlay.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const focusable = Array.from(overlay.querySelectorAll('button,a,[href],input,[tabindex]:not([tabindex="-1"])'));
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
+      else            { if (document.activeElement === last)  { e.preventDefault(); first.focus(); } }
+    });
+  })();
+
+  // ══════════════════════════════════════════════════════════
+  //  PROMISE / CONTENT TAB PANEL
+  // ══════════════════════════════════════════════════════════
+  (function () {
+    const list = document.getElementById('promise-tablist');
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    let fi = 0;
+    function activate(tab) {
+      tabs.forEach(t => { t.setAttribute('aria-selected','false'); t.setAttribute('tabindex','-1'); });
+      tab.setAttribute('aria-selected','true'); tab.setAttribute('tabindex','0');
+      document.querySelectorAll('.promise-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { fi = i; activate(tab); });
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(tab); return; }
+        let ni = fi;
+        if (e.key === 'ArrowRight') ni = (fi + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') ni = (fi - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') ni = 0;
+        else if (e.key === 'End') ni = tabs.length - 1;
+        else return;
+        e.preventDefault(); fi = ni;
+        tabs.forEach(t => t.setAttribute('tabindex','-1'));
+        tabs[fi].setAttribute('tabindex','0'); tabs[fi].focus();
+      });
+    });
+  })();
+
+  // ══════════════════════════════════════════════════════════
+  //  MULTI-STEP BOOKING FORM
+  // ══════════════════════════════════════════════════════════
+  (function () {
+    let current = 1;
+    const totalSteps = 4;
+    const connector = document.getElementById('step-connector');
+
+    function showStep(n) {
+      for (let i = 1; i <= totalSteps; i++) {
+        const panel = document.getElementById('step-' + i);
+        const dot   = document.getElementById('sdot-' + i);
+        const lbl   = document.getElementById('slbl-' + i);
+        if (!panel) continue;
+        panel.classList.toggle('active', i === n);
+        dot.classList.remove('active', 'done');
+        lbl.classList.remove('active');
+        if (i < n)  { dot.classList.add('done');   dot.textContent = '✓'; }
+        if (i === n){ dot.classList.add('active');  dot.textContent = i; lbl.classList.add('active'); }
+        if (i > n)  { dot.textContent = i; }
+      }
+      const pct = ((n - 1) / (totalSteps - 1)) * 100;
+      connector.style.width = pct + '%';
+      current = n;
+      // Move focus to the step heading for screen readers
+      const heading = document.getElementById('s' + n + '-heading');
+      if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
+    }
+
+    function validateStep1() {
+      const dest  = document.getElementById('dest-pick');
+      const city  = document.getElementById('depart-city');
+      const month = document.getElementById('travel-month');
+      let ok = true;
+      [{ el: dest, err: 'dest-pick-err' }, { el: city, err: 'depart-city-err' }, { el: month, err: 'travel-month-err' }]
+        .forEach(({ el, err }) => {
+          const empty = !el.value.trim();
+          el.classList.toggle('error', empty);
+          el.setAttribute('aria-invalid', String(empty));
+          document.getElementById(err).classList.toggle('show', empty);
+          if (empty) { ok = false; }
+        });
+      if (!ok) document.querySelector('#step-1 .error')?.focus();
+      return ok;
+    }
+    function validateStep2() {
+      const gs = document.getElementById('group-size');
+      const empty = !gs.value.trim();
+      gs.classList.toggle('error', empty);
+      gs.setAttribute('aria-invalid', String(empty));
+      document.getElementById('group-size-err').classList.toggle('show', empty);
+      if (empty) gs.focus();
+      return !empty;
+    }
+    function validateStep3() {
+      const fields = [
+        { id: 't-fname', err: 't-fname-err', check: v => v.trim().length > 0 },
+        { id: 't-lname', err: 't-lname-err', check: v => v.trim().length > 0 },
+        { id: 't-email', err: 't-email-err', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+        { id: 't-country', err: 't-country-err', check: v => v.trim().length > 0 },
+      ];
+      let ok = true;
+      fields.forEach(({ id, err, check }) => {
+        const el = document.getElementById(id);
+        const fail = !check(el.value);
+        el.classList.toggle('error', fail);
+        el.setAttribute('aria-invalid', String(fail));
+        document.getElementById(err).classList.toggle('show', fail);
+        if (fail && ok) { ok = false; el.focus(); }
+      });
+      return ok;
+    }
+    function populateReview() {
+      const styles = Array.from(document.querySelectorAll('input[name="style"]:checked')).map(c => c.value).join(', ') || '—';
+      document.getElementById('rv-dest').textContent     = document.getElementById('dest-pick').value    || '—';
+      document.getElementById('rv-city').textContent     = document.getElementById('depart-city').value  || '—';
+      document.getElementById('rv-month').textContent    = document.getElementById('travel-month').value || '—';
+      document.getElementById('rv-duration').textContent = document.getElementById('trip-duration').value|| '—';
+      document.getElementById('rv-style').textContent    = styles;
+      document.getElementById('rv-group').textContent    = document.getElementById('group-size').value   || '—';
+      document.getElementById('rv-budget').textContent   = document.getElementById('budget').value       || '—';
+      document.getElementById('rv-name').textContent     = (document.getElementById('t-fname').value + ' ' + document.getElementById('t-lname').value).trim() || '—';
+      document.getElementById('rv-email').textContent    = document.getElementById('t-email').value      || '—';
+      document.getElementById('rv-country').textContent  = document.getElementById('t-country').value    || '—';
+    }
+
+    document.getElementById('next-1').addEventListener('click', () => { if (validateStep1()) showStep(2); });
+    document.getElementById('next-2').addEventListener('click', () => { if (validateStep2()) showStep(3); });
+    document.getElementById('next-3').addEventListener('click', () => { if (validateStep3()) { populateReview(); showStep(4); } });
+    document.getElementById('back-2').addEventListener('click', () => showStep(1));
+    document.getElementById('back-3').addEventListener('click', () => showStep(2));
+    document.getElementById('back-4').addEventListener('click', () => showStep(3));
+
+    // Style tile toggle
+    document.querySelectorAll('.style-tile').forEach(tile => {
+      tile.addEventListener('click', () => tile.classList.toggle('selected'));
+    });
+
+    // Form submit
+    document.getElementById('booking-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const terms = document.getElementById('t-terms');
+      if (!terms.checked) {
+        document.getElementById('terms-err').classList.add('show');
+        terms.focus(); return;
+      }
+      document.getElementById('terms-err').classList.remove('show');
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('booking-success').removeAttribute('hidden');
+      document.getElementById('booking-success').focus();
+    });
+  })();
+
+  // ══════════════════════════════════════════════════════════
+  //  CONTACT FORM
+  // ══════════════════════════════════════════════════════════
+  function handleContactSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const success = document.getElementById('contact-success');
+    // Honeypot check
+    if (document.getElementById('hp-field').value) return;
+    success.style.display = 'block';
+    form.reset();
+    success.focus();
+  }
 
   // ── FAQ Accordion ──────────────────────────────────────────
   document.querySelectorAll('#faq-travel .acc-btn').forEach(btn => {
