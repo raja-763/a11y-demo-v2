@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wander & Co – Curated Travel Experiences</title>
+  <meta name="description" content="Discover handpicked destinations across Europe, Asia, the Americas, Africa, and Oceania with Wander & Co.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <style>
+    /* ── Page-specific overrides ── */
+    body { --color-primary: #0a6640; --color-primary-hover: #064d30; --color-focus-ring: #0a6640; }
+    [data-theme="dark"] body,
+    [data-theme="dark"] { --color-primary: #4ade80; --color-primary-hover: #86efac; --color-focus-ring: #4ade80; }
+
+    /* ── Hero ── */
+    .travel-hero {
+      position: relative;
+      height: 520px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: flex-end;
+    }
+    .travel-hero img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .travel-hero-overlay {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 60%);
+      width: 100%;
+      padding: 2.5rem;
+    }
+    .travel-hero h1 { font-size: clamp(2rem,5vw,3.5rem); color: #fff; margin-bottom: 0.5rem; }
+    .travel-hero p  { font-size: 1.15rem; color: rgba(255,255,255,0.9); max-width: 55ch; margin-bottom: 1.25rem; }
+    .search-bar {
+      display: flex; gap: 0; max-width: 520px;
+      background: #fff; border-radius: var(--radius); overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+    .search-bar input {
+      flex: 1; border: none; padding: 14px 18px;
+      font-size: 1rem; outline: none; color: #1a1a1a;
+      background: transparent;
+    }
+    .search-bar button {
+      background: var(--color-primary); color: #fff;
+      border: none; padding: 14px 22px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: background 0.15s; white-space: nowrap;
+    }
+    .search-bar button:hover { background: var(--color-primary-hover); }
+    .search-bar button:focus-visible { outline: var(--focus-outline); outline-offset: -3px; }
+
+    /* ── Destination Carousel ── */
+    .dest-carousel { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .dest-track { display: flex; transition: transform 0.45s cubic-bezier(0.4,0,0.2,1); }
+    .dest-slide {
+      min-width: 100%; position: relative;
+      aspect-ratio: 16/7;
+    }
+    .dest-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dest-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+      padding: 2rem 2rem 1.5rem;
+      color: #fff;
+    }
+    .dest-caption h3 { font-size: clamp(1.2rem,3vw,1.8rem); margin-bottom: 0.3rem; }
+    .dest-caption p  { font-size: 0.95rem; opacity: 0.9; max-width: 50ch; }
+    .dest-meta { display: flex; gap: 1rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .dest-tag {
+      background: rgba(255,255,255,0.2); color: #fff;
+      padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+    .car-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.18); color: #fff;
+      border: 2px solid rgba(255,255,255,0.4); border-radius: 50%;
+      width: 48px; height: 48px; cursor: pointer; font-size: 1.3rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s; backdrop-filter: blur(6px); z-index: 5;
+    }
+    .car-btn:hover { background: rgba(0,0,0,0.5); }
+    .car-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .car-prev { left: 1rem; }
+    .car-next { right: 1rem; }
+    .car-dots { display: flex; justify-content: center; gap: 0.5rem; padding: 0.75rem 0 0.25rem; }
+    .car-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--color-surface-2); border: 2px solid var(--color-border);
+      cursor: pointer; padding: 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .car-dot[aria-current="true"] { background: var(--color-primary); border-color: var(--color-primary); }
+    .car-controls { display: flex; align-items: center; justify-content: space-between; padding: 0 0 0.25rem; }
+    .car-counter { font-size: 0.875rem; color: var(--color-text-muted); }
+    .car-play {
+      background: none; border: 1px solid var(--color-border); border-radius: var(--radius);
+      padding: 4px 12px; font-size: 0.8rem; color: var(--color-text-muted); cursor: pointer;
+    }
+    .car-play:hover { background: var(--color-surface); }
+
+    /* ── Content sections ── */
+    .content-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+    .content-split.flip { direction: rtl; }
+    .content-split.flip > * { direction: ltr; }
+    @media (max-width: 700px) {
+      .content-split, .content-split.flip { grid-template-columns: 1fr; direction: ltr; }
+    }
+    .content-split img {
+      width: 100%; border-radius: var(--radius);
+      box-shadow: var(--shadow); display: block;
+      aspect-ratio: 4/3; object-fit: cover;
+    }
+    .content-split h2 { font-size: clamp(1.5rem,3vw,2rem); margin-bottom: 0.75rem; line-height: 1.3; }
+    .content-split p  { color: var(--color-text-muted); line-height: 1.85; margin-bottom: 1rem; }
+    .content-split ul { color: var(--color-text-muted); padding-left: 1.4rem; line-height: 2.2; margin-bottom: 1rem; }
+    .eyebrow {
+      display: inline-block; color: var(--color-primary);
+      font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+
+    /* ── Destination Cards ── */
+    .dest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1.5rem; }
+    .dest-card {
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); background: var(--color-surface);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .dest-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+    .dest-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+    .dest-card-body { padding: 1.25rem; }
+    .dest-card-body h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .dest-card-body p  { font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 0.75rem; }
+    .dest-price { font-weight: 800; color: var(--color-primary); font-size: 1rem; }
+    .dest-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
+    .star-rating { color: #f59e0b; font-size: 0.9rem; }
+
+    /* ── Accordion ── */
+    .faq-accordion { max-width: 760px; }
+    .acc-item { border: 1px solid var(--color-surface-2); border-radius: var(--radius); margin-bottom: 0.5rem; overflow: hidden; }
+    .acc-btn {
+      width: 100%; background: var(--color-surface); border: none;
+      padding: 1.1rem 1.4rem; text-align: left; font-size: 1rem; font-weight: 600;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      color: var(--color-text); transition: background 0.15s; gap: 1rem;
+    }
+    .acc-btn:hover, .acc-btn[aria-expanded="true"] { background: var(--color-surface-2); }
+    .acc-btn[aria-expanded="true"] { color: var(--color-primary); }
+    .acc-chevron { flex-shrink: 0; transition: transform 0.25s; }
+    .acc-btn[aria-expanded="true"] .acc-chevron { transform: rotate(180deg); }
+    .acc-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .acc-inner {
+      padding: 1.1rem 1.4rem 1.4rem;
+      border-top: 1px solid var(--color-surface-2);
+      color: var(--color-text-muted); line-height: 1.85;
+    }
+    .acc-inner p + p { margin-top: 0.75rem; }
+    .acc-inner ul { padding-left: 1.4rem; line-height: 2.2; }
+
+    /* ── Region Tabs ── */
+    .region-tabs { border: 1px solid var(--color-surface-2); border-radius: var(--radius); overflow: hidden; }
+    .region-tablist {
+      display: flex; flex-wrap: wrap; list-style: none;
+      border-bottom: 2px solid var(--color-surface-2); background: var(--color-surface);
+    }
+    .region-tab {
+      background: none; border: none; border-bottom: 3px solid transparent;
+      padding: 14px 20px; cursor: pointer; font-size: 0.95rem; font-weight: 600;
+      color: var(--color-text-muted); margin-bottom: -2px;
+      transition: color 0.15s, border-color 0.15s; white-space: nowrap;
+    }
+    .region-tab:hover { color: var(--color-text); }
+    .region-tab[aria-selected="true"] { color: var(--color-primary); border-bottom-color: var(--color-primary); background: var(--color-bg); }
+    .region-panel { display: none; padding: 2rem; }
+    .region-panel.active { display: block; animation: fadeUp 0.2s ease; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+    .region-panel h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .region-panel .region-intro { color: var(--color-text-muted); margin-bottom: 1.5rem; line-height: 1.8; }
+
+    /* ── Testimonial ── */
+    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 1.5rem; }
+    .testimonial-card {
+      background: var(--color-surface); border-radius: var(--radius);
+      padding: 1.5rem; border: 1px solid var(--color-surface-2); box-shadow: var(--shadow);
+    }
+    .testimonial-stars { color: #f59e0b; font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .testimonial-text { color: var(--color-text-muted); line-height: 1.8; font-style: italic; margin-bottom: 1rem; font-size: 0.95rem; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .testimonial-avatar {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      background: var(--color-surface-2); flex-shrink: 0; overflow: hidden;
+    }
+    .testimonial-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .testimonial-name { font-weight: 700; font-size: 0.95rem; }
+    .testimonial-meta { font-size: 0.8rem; color: var(--color-text-muted); }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+      gap: 0; background: var(--color-primary);
+      border-radius: var(--radius); overflow: hidden; margin: 2rem 0;
+    }
+    .stat-item { padding: 1.75rem 1.5rem; text-align: center; }
+    .stat-item + .stat-item { border-left: 1px solid rgba(255,255,255,0.2); }
+    @media (max-width: 600px) { .stat-item + .stat-item { border-left: none; border-top: 1px solid rgba(255,255,255,0.2); } }
+    .stat-num { font-size: 2.2rem; font-weight: 800; color: #fff; line-height: 1; }
+    .stat-lbl { font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-top: 0.3rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo"><span>A11y</span> Demo</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="keyboard.html">Keyboard</a>
+        <a href="screen-reader.html">Screen Reader</a>
+        <a href="forms.html">Forms</a>
+        <a href="images.html">Images</a>
+        <a href="color-contrast.html">Color</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="dynamic.html">Dynamic</a>
+        <a href="tables.html">Tables</a>
+        <a href="multimedia.html">Multimedia</a>
+        <a href="components.html">Components</a>
+        <a href="travel.html" aria-current="page">Travel</a>
+        <a href="portfolio.html">Portfolio</a>
+      </nav>
+      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ── HERO ── -->
+    <section aria-labelledby="hero-heading">
+      <div class="travel-hero">
+        <img src="https://picsum.photos/seed/mountains/1400/600" alt="Aerial view of misty green mountains and valleys at dawn">
+        <div class="travel-hero-overlay">
+          <h1 id="hero-heading">The World Is Waiting</h1>
+          <p>Handpicked journeys to the places that make life unforgettable — remote villages, ancient cities, and coastlines that take your breath away.</p>
+          <div class="search-bar" role="search">
+            <label for="dest-search" class="visually-hidden">Search destinations</label>
+            <input type="search" id="dest-search" placeholder="Where do you want to go?" autocomplete="off">
+            <button type="button">Search</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STATS ── -->
+    <div class="stats-bar" aria-label="Wander & Co at a glance">
+      <div class="stat-item"><div class="stat-num">120+</div><div class="stat-lbl">Destinations</div></div>
+      <div class="stat-item"><div class="stat-num">48,000</div><div class="stat-lbl">Happy travellers</div></div>
+      <div class="stat-item"><div class="stat-num">14</div><div class="stat-lbl">Years of expertise</div></div>
+      <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-lbl">Average rating</div></div>
+    </div>
+
+    <!-- ── FEATURED DESTINATIONS CAROUSEL ── -->
+    <section class="section" aria-labelledby="featured-heading">
+      <h2 class="section-title" id="featured-heading">Featured Destinations</h2>
+      <div role="region" aria-label="Featured destinations slideshow" aria-roledescription="carousel">
+        <div id="clive-live" aria-live="polite" aria-atomic="true" class="visually-hidden"></div>
+        <div class="dest-carousel">
+          <div class="dest-track" id="dest-track">
+
+            <div class="dest-slide" role="group" aria-label="Slide 1 of 5: Bali, Indonesia" aria-roledescription="slide">
+              <img src="https://picsum.photos/seed/bali/1200/530" alt="Lush rice terraces in Ubud, Bali, with palm trees and a traditional Balinese temple in the distance">
+              <div class="dest-caption">
+                <h3>Bali, Indonesia</h3>
+                <p>Where ancient temples meet emerald rice terraces and surf-carved shorelines. Bali moves at its own sacred pace.</p>
+                <div class="dest-meta">
+                  <span class="dest-tag">⏱ 10 nights</span>
+                  <span class="dest-tag">✈ From $1,890</span>
+                  <span class="dest-tag">🌤 Best: Apr – Oct</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dest-slide" role="group" aria-label="Slide 2 of 5: Amalfi Coast, Italy" aria-roledescription="slide">
+              <img src="https://picsum.photos/seed/amalfi/1200/530" alt="Colourful hillside houses cascading down to the turquoise Amalfi Coast in southern Italy">
+              <div class="dest-caption">
+                <h3>Amalfi Coast, Italy</h3>
+                <p>Clifftop villages, limoncello groves, and cerulean water that seems too blue to be real. La dolce vita at its finest.</p>
+                <div class="dest-meta">
+                  <span class="dest-tag">⏱ 8 nights</span>
+                  <span class="dest-tag">✈ From $2,340</span>
+                  <span class="dest-tag">🌤 Best: May – Sep</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dest-slide" role="group" aria-label="Slide 3 of 5: Kyoto, Japan" aria-roledescription="slide">
+              <img src="https://picsum.photos/seed/kyoto/1200/530" alt="Rows of orange torii gates lining a forested path at Fushimi Inari shrine in Kyoto, Japan">
+              <div class="dest-caption">
+                <h3>Kyoto, Japan</h3>
+                <p>A thousand torii gates, geisha districts, and gardens where raked gravel expresses the philosophy of a civilization.</p>
+                <div class="dest-meta">
+                  <span class="dest-tag">⏱ 12 nights</span>
+                  <span class="dest-tag">✈ From $2,780</span>
+                  <span class="dest-tag">🌤 Best: Mar – May</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dest-slide" role="group" aria-label="Slide 4 of 5: Patagonia, Argentina" aria-roledescription="slide">
+              <img src="https://picsum.photos/seed/patagonia/1200/530" alt="Dramatic granite peaks of Torres del Paine rising above a glacial lake in Patagonia">
+              <div class="dest-caption">
+                <h3>Patagonia, Argentina & Chile</h3>
+                <p>At the bottom of the world, glaciers groan, condors circle granite spires, and silence is measured in days.</p>
+                <div class="dest-meta">
+                  <span class="dest-tag">⏱ 14 nights</span>
+                  <span class="dest-tag">✈ From $3,200</span>
+                  <span class="dest-tag">🌤 Best: Nov – Mar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dest-slide" role="group" aria-label="Slide 5 of 5: Morocco" aria-roledescription="slide">
+              <img src="https://picsum.photos/seed/morocco/1200/530" alt="A winding blue-painted alley in the medina of Chefchaouen, Morocco, with pots of flowers on doorsteps">
+              <div class="dest-caption">
+                <h3>Morocco</h3>
+                <p>Spice-scented souks, rose-pink desert dunes, and a medina maze that rewards the wanderer who gets happily lost.</p>
+                <div class="dest-meta">
+                  <span class="dest-tag">⏱ 9 nights</span>
+                  <span class="dest-tag">✈ From $1,650</span>
+                  <span class="dest-tag">🌤 Best: Mar – May</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <button class="car-btn car-prev" id="dprev" aria-label="Previous destination">&#8249;</button>
+          <button class="car-btn car-next" id="dnext" aria-label="Next destination">&#8250;</button>
+        </div>
+        <div class="car-controls">
+          <ul class="car-dots" role="list" aria-label="Destination indicators" id="ddots">
+            <li><button class="car-dot" aria-label="Bali" aria-current="true" data-idx="0"></button></li>
+            <li><button class="car-dot" aria-label="Amalfi Coast" aria-current="false" data-idx="1"></button></li>
+            <li><button class="car-dot" aria-label="Kyoto" aria-current="false" data-idx="2"></button></li>
+            <li><button class="car-dot" aria-label="Patagonia" aria-current="false" data-idx="3"></button></li>
+            <li><button class="car-dot" aria-label="Morocco" aria-current="false" data-idx="4"></button></li>
+          </ul>
+          <span class="car-counter" id="dcounter" aria-live="polite">1 of 5</span>
+          <button class="car-play" id="dplay" aria-pressed="true" aria-label="Pause slideshow">⏸ Pause</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTENT SECTIONS ── -->
+    <section class="section" aria-labelledby="why-heading">
+      <h2 class="section-title" id="why-heading">Why Travel With Us</h2>
+
+      <div class="content-split">
+        <figure>
+          <img src="https://picsum.photos/seed/guide/700/525" alt="A local guide in traditional dress leading a small group of travellers through a vibrant street market in Southeast Asia">
+          <figcaption class="visually-hidden">Local expert guide leading a group through a Southeast Asian market.</figcaption>
+        </figure>
+        <div>
+          <span class="eyebrow">Local Expertise</span>
+          <h2>Guided by People Who Actually Live There</h2>
+          <p>Every Wander & Co itinerary is built with a network of local experts — guides who grew up in the destination, speak the language, know the best family-run restaurant three streets off the tourist drag, and can get you access no guidebook ever could.</p>
+          <p>We've spent 14 years building those relationships, one handshake at a time. The result is travel that feels genuine, not staged.</p>
+          <ul>
+            <li>500+ vetted local guides across 120 destinations</li>
+            <li>Hidden gems unavailable on mass-market tours</li>
+            <li>Cultural immersion, not observation</li>
+          </ul>
+          <a href="#region-tabs" class="btn btn-primary mt-2">Browse by Region →</a>
+        </div>
+      </div>
+
+      <div class="content-split flip">
+        <figure>
+          <img src="https://picsum.photos/seed/smallgroup/700/525" alt="A small group of six travellers laughing together while eating at an outdoor table in a sunny Mediterranean courtyard">
+          <figcaption class="visually-hidden">Small group of travellers sharing a meal at a Mediterranean outdoor restaurant.</figcaption>
+        </figure>
+        <div>
+          <span class="eyebrow">Small Groups</span>
+          <h2>Never More Than 12 People Per Journey</h2>
+          <p>Large tour buses can't pull over on a whim, can't change plans when the locals tell you about a festival starting tonight, and can't give everyone a window seat. Our groups cap at 12 travellers — small enough to feel personal, big enough to share the adventure.</p>
+          <p>You'll make friends you keep for life. Many of our guests come back and book again together.</p>
+          <ul>
+            <li>Maximum 12 travellers per departure</li>
+            <li>Flexible, spontaneous itineraries</li>
+            <li>Solo-friendly — 60% of our guests travel alone</li>
+          </ul>
+          <a href="#faq-travel" class="btn btn-secondary mt-2">Read the FAQs →</a>
+        </div>
+      </div>
+
+      <div class="content-split">
+        <figure>
+          <img src="https://picsum.photos/seed/sustainable/700/525" alt="A traveller planting a mangrove sapling on a beach as part of a community conservation project">
+          <figcaption class="visually-hidden">Traveller volunteering to plant mangrove saplings during a sustainable travel programme.</figcaption>
+        </figure>
+        <div>
+          <span class="eyebrow">Responsible Travel</span>
+          <h2>Every Trip Gives More Than It Takes</h2>
+          <p>We are proud members of the Global Sustainable Tourism Council. 3% of every booking goes directly into the communities you visit — funding schools, supporting women-led cooperatives, and protecting the ecosystems that make these destinations worth visiting in the first place.</p>
+          <p>We've planted 80,000 trees, funded 12 schools, and offset 100% of our flight emissions since 2018.</p>
+          <ul>
+            <li>Carbon-offset flights included in every booking</li>
+            <li>Community investment: 3% of revenue</li>
+            <li>Certified sustainable accommodation partners</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── POPULAR RIGHT NOW ── -->
+    <section class="section" aria-labelledby="popular-heading">
+      <h2 class="section-title" id="popular-heading">Popular Right Now</h2>
+      <div class="dest-grid">
+
+        <article class="dest-card">
+          <img src="https://picsum.photos/seed/santorini/600/375" alt="White-domed church against a deep blue sky and Aegean Sea in Santorini, Greece">
+          <div class="dest-card-body">
+            <h3>Santorini, Greece</h3>
+            <p>Volcanic caldera views, whitewashed villages, and sunsets that stop conversations mid-sentence.</p>
+            <div class="dest-card-footer">
+              <div><span class="dest-price">From $2,100</span><br><span style="font-size:0.8rem;color:var(--color-text-muted);">7 nights, flights incl.</span></div>
+              <div class="star-rating" aria-label="Rating: 4.9 out of 5 stars">★★★★★</div>
+            </div>
+            <a href="#popular-heading" class="btn btn-primary" style="margin-top:1rem;width:100%;justify-content:center;">View Trip</a>
+          </div>
+        </article>
+
+        <article class="dest-card">
+          <img src="https://picsum.photos/seed/iceland/600/375" alt="Vivid green and purple northern lights dancing above a snow-covered Icelandic landscape at night">
+          <div class="dest-card-body">
+            <h3>Iceland</h3>
+            <p>Geysers, glaciers, black sand beaches, and the aurora borealis shimmering above it all.</p>
+            <div class="dest-card-footer">
+              <div><span class="dest-price">From $2,560</span><br><span style="font-size:0.8rem;color:var(--color-text-muted);">8 nights, flights incl.</span></div>
+              <div class="star-rating" aria-label="Rating: 4.8 out of 5 stars">★★★★★</div>
+            </div>
+            <a href="#popular-heading" class="btn btn-primary" style="margin-top:1rem;width:100%;justify-content:center;">View Trip</a>
+          </div>
+        </article>
+
+        <article class="dest-card">
+          <img src="https://picsum.photos/seed/peru/600/375" alt="The ancient Inca citadel of Machu Picchu emerging from cloud-shrouded mountains in Peru">
+          <div class="dest-card-body">
+            <h3>Peru & Machu Picchu</h3>
+            <p>Inca ruins floating in clouds, Amazon headwaters, and Lima's world-class food scene.</p>
+            <div class="dest-card-footer">
+              <div><span class="dest-price">From $2,890</span><br><span style="font-size:0.8rem;color:var(--color-text-muted);">12 nights, flights incl.</span></div>
+              <div class="star-rating" aria-label="Rating: 4.9 out of 5 stars">★★★★★</div>
+            </div>
+            <a href="#popular-heading" class="btn btn-primary" style="margin-top:1rem;width:100%;justify-content:center;">View Trip</a>
+          </div>
+        </article>
+
+        <article class="dest-card">
+          <img src="https://picsum.photos/seed/vietnam/600/375" alt="A wooden fishing boat on the emerald waters of Ha Long Bay, Vietnam, surrounded by limestone karsts">
+          <div class="dest-card-body">
+            <h3>Vietnam</h3>
+            <p>Ha Long Bay by night, Hội An lantern streets, rice paddy cycling, and pho at 6am in Hanoi.</p>
+            <div class="dest-card-footer">
+              <div><span class="dest-price">From $1,740</span><br><span style="font-size:0.8rem;color:var(--color-text-muted);">14 nights, flights incl.</span></div>
+              <div class="star-rating" aria-label="Rating: 4.8 out of 5 stars">★★★★★</div>
+            </div>
+            <a href="#popular-heading" class="btn btn-primary" style="margin-top:1rem;width:100%;justify-content:center;">View Trip</a>
+          </div>
+        </article>
+
+        <article class="dest-card">
+          <img src="https://picsum.photos/seed/newzealand/600/375" alt="A dramatic fjord in Milford Sound, New Zealand, with waterfalls cascading down sheer rock faces into dark green water">
+          <div class="dest-card-body">
+            <h3>New Zealand</h3>
+            <p>Fiords, hobbit holes, volcanic plateaus, Māori culture, and bungee jumping if you dare.</p>
+            <div class="dest-card-footer">
+              <div><span class="dest-price">From $3,100</span><br><span style="font-size:0.8rem;color:var(--color-text-muted);">16 nights, flights incl.</span></div>
+              <div class="star-rating" aria-label="Rating: 4.9 out of 5 stars">★★★★★</div>
+            </div>
+            <a href="#popular-heading" class="btn btn-primary" style="margin-top:1rem;width:100%;justify-content:center;">View Trip</a>
+          </div>
+        </article>
+
+        <article class="dest-card">
+          <img src="https://picsum.photos/seed/kenya/600/375" alt="A herd of elephants walking across the golden savanna of the Masai Mara, Kenya, at sunset">
+          <div class="dest-card-body">
+            <h3>Kenya Safari</h3>
+            <p>The Great Migration, Big Five, hot-air balloon sunrises, and staying in camps run by local Maasai guides.</p>
+            <div class="dest-card-footer">
+              <div><span class="dest-price">From $4,200</span><br><span style="font-size:0.8rem;color:var(--color-text-muted);">10 nights, flights incl.</span></div>
+              <div class="star-rating" aria-label="Rating: 5.0 out of 5 stars">★★★★★</div>
+            </div>
+            <a href="#popular-heading" class="btn btn-primary" style="margin-top:1rem;width:100%;justify-content:center;">View Trip</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── REGION TABS ── -->
+    <section class="section" aria-labelledby="regions-heading">
+      <h2 class="section-title" id="regions-heading">Explore by Region</h2>
+      <p class="mb-2">Use arrow keys to move between regions, then press <kbd>Enter</kbd> or <kbd>Space</kbd> to open that panel.</p>
+      <div class="region-tabs" id="region-tabs">
+        <div role="tablist" class="region-tablist" aria-label="World regions" id="rtablist">
+          <button role="tab" class="region-tab" aria-selected="true"  aria-controls="rp-europe"  id="rt-europe"  tabindex="0">🇪🇺 Europe</button>
+          <button role="tab" class="region-tab" aria-selected="false" aria-controls="rp-asia"    id="rt-asia"    tabindex="-1">🌏 Asia</button>
+          <button role="tab" class="region-tab" aria-selected="false" aria-controls="rp-americas" id="rt-americas" tabindex="-1">🌎 Americas</button>
+          <button role="tab" class="region-tab" aria-selected="false" aria-controls="rp-africa"  id="rt-africa"  tabindex="-1">🌍 Africa</button>
+          <button role="tab" class="region-tab" aria-selected="false" aria-controls="rp-oceania" id="rt-oceania" tabindex="-1">🌊 Oceania</button>
+        </div>
+
+        <div id="rp-europe" role="tabpanel" aria-labelledby="rt-europe" class="region-panel active" tabindex="0">
+          <h3>Europe</h3>
+          <p class="region-intro">From the Arctic fjords of Norway to the whitewashed villages of Andalusia, Europe packs a lifetime of experiences into a compact, train-connected continent. We offer 40+ European itineraries, from city breaks to multi-country odysseys.</p>
+          <div class="dest-grid">
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/norway/600/375" alt="A traditional red wooden rorbu cabin reflected in the still waters of a Norwegian fjord at dusk">
+              <div class="dest-card-body"><h3>Norwegian Fjords</h3><p>Geirangerfjord, the Flåm Railway, and whale watching in the Lofoten Islands.</p><span class="dest-price">From $2,450</span></div>
+            </article>
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/prague/600/375" alt="The red-roofed Old Town of Prague seen from above, with the Charles Bridge crossing the Vltava River">
+              <div class="dest-card-body"><h3>Prague & Central Europe</h3><p>Prague's fairy-tale old town, Budapest's thermal baths, and Vienna's coffee houses.</p><span class="dest-price">From $1,820</span></div>
+            </article>
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/scotland/600/375" alt="A misty highland glen in Scotland with a lone stone castle ruin beside a dark loch">
+              <div class="dest-card-body"><h3>Scottish Highlands</h3><p>Glencoe, Skye, whisky distilleries, and the Hogwarts-bound Jacobite steam train.</p><span class="dest-price">From $1,980</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div id="rp-asia" role="tabpanel" aria-labelledby="rt-asia" class="region-panel" tabindex="0">
+          <h3>Asia</h3>
+          <p class="region-intro">Asia is the world's largest continent and its most diverse — ancient silk road cities, tropical archipelagos, neon megacities, and Himalayan kingdoms, all within a few hours' flight of each other. We run 50+ itineraries across 18 Asian countries.</p>
+          <div class="dest-grid">
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/thailand/600/375" alt="A golden Buddhist temple at sunset reflected in a still canal in Chiang Mai, Thailand">
+              <div class="dest-card-body"><h3>Thailand</h3><p>Chiang Mai temples, Railay beach, Bangkok street food, and elephant sanctuaries.</p><span class="dest-price">From $1,590</span></div>
+            </article>
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/india/600/375" alt="The Taj Mahal gleaming white at sunrise, reflected in the long ornamental pool leading to it">
+              <div class="dest-card-body"><h3>India's Golden Triangle</h3><p>The Taj Mahal, Jaipur's pink palaces, Delhi's spice markets, and tiger reserves.</p><span class="dest-price">From $1,860</span></div>
+            </article>
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/nepal/600/375" alt="Trekkers on a high mountain ridge with Annapurna's snow-capped peaks filling the horizon">
+              <div class="dest-card-body"><h3>Nepal & Everest Base Camp</h3><p>Trekking through Sherpa villages to the foot of the world's highest mountain.</p><span class="dest-price">From $2,200</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div id="rp-americas" role="tabpanel" aria-labelledby="rt-americas" class="region-panel" tabindex="0">
+          <h3>Americas</h3>
+          <p class="region-intro">From the Arctic tundra of Alaska to the glaciers of Tierra del Fuego, the Americas span every climate and ecosystem on earth. Road trips, rainforest lodges, city culture, and wilderness that still feels truly wild.</p>
+          <div class="dest-grid">
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/cuba/600/375" alt="Colourful 1950s American cars parked on a sun-baked street in Havana, Cuba, with colonial architecture behind">
+              <div class="dest-card-body"><h3>Cuba</h3><p>Classic cars, salsa rhythms, tobacco farms, and Havana's crumbling colonial grandeur.</p><span class="dest-price">From $1,740</span></div>
+            </article>
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/canada/600/375" alt="Turquoise glacial Lake Louise in Banff National Park, Canada, framed by pine forests and snow-capped peaks">
+              <div class="dest-card-body"><h3>Canadian Rockies</h3><p>Banff, Jasper, Lake Louise, and grizzly bears fishing for salmon in the rivers.</p><span class="dest-price">From $2,680</span></div>
+            </article>
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/galapagos/600/375" alt="A Galápagos giant tortoise walking slowly across a volcanic landscape, with the Pacific Ocean in the background">
+              <div class="dest-card-body"><h3>Galápagos Islands</h3><p>Giant tortoises, blue-footed boobies, and snorkelling with sea lions that have never feared humans.</p><span class="dest-price">From $4,100</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div id="rp-africa" role="tabpanel" aria-labelledby="rt-africa" class="region-panel" tabindex="0">
+          <h3>Africa</h3>
+          <p class="region-intro">Safari sunrises, ancient pyramids, Saharan nights under ten billion stars, and the turbulent beauty of Victoria Falls. Africa is vast, varied, and utterly unlike anywhere else on earth.</p>
+          <div class="dest-grid">
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/tanzania/600/375" alt="A lone acacia tree silhouetted against a fiery orange sunset over the Serengeti plains in Tanzania">
+              <div class="dest-card-body"><h3>Tanzania & Zanzibar</h3><p>Serengeti migration, Ngorongoro crater, and a recovery week on Zanzibar's spice island beaches.</p><span class="dest-price">From $3,800</span></div>
+            </article>
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/southafrica/600/375" alt="Vineyard rows stretching to distant mountains in the Cape Winelands of South Africa at golden hour">
+              <div class="dest-card-body"><h3>South Africa</h3><p>Cape Town, the Garden Route, Kruger National Park, and the Cape Winelands.</p><span class="dest-price">From $2,950</span></div>
+            </article>
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/egypt/600/375" alt="The Great Pyramid of Giza rising from the desert sand at dusk, with the Sphinx visible in the foreground">
+              <div class="dest-card-body"><h3>Egypt</h3><p>The pyramids, the Nile by felucca, Luxor's Valley of the Kings, and diving in the Red Sea.</p><span class="dest-price">From $1,920</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div id="rp-oceania" role="tabpanel" aria-labelledby="rt-oceania" class="region-panel" tabindex="0">
+          <h3>Oceania</h3>
+          <p class="region-intro">The Pacific's island nations, Australia's red desert heart, and New Zealand's dramatic landscapes make Oceania one of the world's great long-haul destinations. Go far, stay long, and make it count.</p>
+          <div class="dest-grid">
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/australia/600/375" alt="Uluru, the sacred sandstone monolith, glowing deep orange red at sunset in the Australian outback">
+              <div class="dest-card-body"><h3>Australia</h3><p>The Great Barrier Reef, the Daintree Rainforest, Uluru, and the Kimberley coast.</p><span class="dest-price">From $3,400</span></div>
+            </article>
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/fiji/600/375" alt="Crystal-clear shallow water over a coral reef in Fiji, with a thatched overwater bungalow visible in the background">
+              <div class="dest-card-body"><h3>Fiji</h3><p>14 days island-hopping between bures, coral reefs, and kava ceremonies with welcoming villages.</p><span class="dest-price">From $2,700</span></div>
+            </article>
+            <article class="dest-card">
+              <img src="https://picsum.photos/seed/tahiti/600/375" alt="An overwater bungalow on stilts above the vivid turquoise lagoon of Bora Bora, French Polynesia">
+              <div class="dest-card-body"><h3>French Polynesia</h3><p>Bora Bora's overwater bungalows, black-pearl diving in Rangiroa, and vanilla from Taha'a.</p><span class="dest-price">From $3,900</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ── -->
+    <section class="section" aria-labelledby="reviews-heading">
+      <h2 class="section-title" id="reviews-heading">What Our Travellers Say</h2>
+      <div class="testimonial-grid">
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-text">"Fourteen days in Japan with Wander & Co completely changed how I think about travel. Our guide Kenji took us to a 300-year-old sake brewery that isn't in any guidebook. I've already booked Vietnam for next year."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="https://picsum.photos/seed/reviewerA/88/88" alt="Profile photo of Sarah M."></div>
+            <div><div class="testimonial-name">Sarah M.</div><div class="testimonial-meta">Kyoto & Tokyo, 2024</div></div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-text">"I was nervous travelling solo in my 60s, but the group of 11 strangers became close friends within two days. The Patagonia trek was the hardest — and most beautiful — thing I've ever done."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="https://picsum.photos/seed/reviewerB/88/88" alt="Profile photo of David K."></div>
+            <div><div class="testimonial-name">David K.</div><div class="testimonial-meta">Patagonia, 2024</div></div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="testimonial-text">"The Masai Mara at dawn with a guide who's tracked lions for 20 years — there are no words. Wander & Co clearly vet their local partners carefully. Everything was seamless and deeply respectful of the community."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="https://picsum.photos/seed/reviewerC/88/88" alt="Profile photo of Priya L."></div>
+            <div><div class="testimonial-name">Priya L.</div><div class="testimonial-meta">Kenya Safari, 2023</div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── FAQ ACCORDION ── -->
+    <section class="section" aria-labelledby="faq-heading">
+      <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-accordion" id="faq-travel">
+
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="faq1" id="faq1-btn">
+            What's included in the trip price?
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="faq1" class="acc-panel" role="region" aria-labelledby="faq1-btn">
+            <div class="acc-inner">
+              <p>Every Wander & Co trip price includes: return international flights from your departure city, all accommodation (from boutique guesthouses to small lodges), daily breakfast and most evening meals, all ground transport during the trip, your expert local guide's fees, and all entrance fees to attractions on the itinerary.</p>
+              <p>Not included: travel insurance (required), optional activities, personal spending, lunches on free-exploration days, and gratuities (entirely at your discretion).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="faq2" id="faq2-btn">
+            Do I need a visa? How does Wander & Co help?
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="faq2" class="acc-panel" role="region" aria-labelledby="faq2-btn">
+            <div class="acc-inner">
+              <p>Visa requirements vary by destination and by your passport. When you book, we send you a detailed visa guide for your specific trip and nationality. For destinations that require pre-arranged visas, our team provides letter templates, document checklists, and embassy contact details.</p>
+              <p>For e-visa destinations (e.g. India, Kenya, Sri Lanka), we provide step-by-step guides. We cannot apply on your behalf, but we've helped thousands of travellers navigate the process without a hitch.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="faq3" id="faq3-btn">
+            What level of fitness do I need?
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="faq3" class="acc-panel" role="region" aria-labelledby="faq3-btn">
+            <div class="acc-inner">
+              <p>Each trip has a clearly marked activity level from 1 (relaxed — suitable for anyone who can walk comfortably for an hour) to 5 (strenuous — multi-day treks with elevation gain, requiring regular hiking fitness).</p>
+              <ul>
+                <li><strong>Level 1–2:</strong> Cultural tours, island holidays, city breaks. No special fitness needed.</li>
+                <li><strong>Level 3:</strong> Active days with 3–5 hours walking on varied terrain.</li>
+                <li><strong>Level 4:</strong> Full hiking days, some altitude. Good fitness required.</li>
+                <li><strong>Level 5:</strong> Patagonia, Everest Base Camp, Kilimanjaro. Training plan provided on booking.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="faq4" id="faq4-btn">
+            Can I customise a trip or travel privately?
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="faq4" class="acc-panel" role="region" aria-labelledby="faq4-btn">
+            <div class="acc-inner">
+              <p>Absolutely. Our Private Journeys team builds completely bespoke itineraries for couples, families, and groups of friends. We've designed everything from a two-week Tokyo-to-Osaka cycle tour to a four-family Christmas safari in Botswana.</p>
+              <p>Private trips have the same local expertise and ethical standards as our group tours, with complete flexibility on dates, pace, accommodation tier, and activities. Email private@wanderandco.com or call us to start the conversation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="faq5" id="faq5-btn">
+            What is your cancellation and refund policy?
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="faq5" class="acc-panel" role="region" aria-labelledby="faq5-btn">
+            <div class="acc-inner">
+              <p>We understand that plans change. Our policy is designed to be as fair as possible:</p>
+              <ul>
+                <li><strong>90+ days before departure:</strong> Full refund minus a £150 administration fee.</li>
+                <li><strong>60–89 days:</strong> 75% refund.</li>
+                <li><strong>30–59 days:</strong> 50% refund.</li>
+                <li><strong>Under 30 days:</strong> No cash refund, but 100% credit valid for 24 months.</li>
+              </ul>
+              <p>We strongly recommend comprehensive travel insurance with cancellation cover. We partner with TravelSafe and can provide quotes on request.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="faq6" id="faq6-btn">
+            Are your trips accessible for travellers with disabilities?
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="faq6" class="acc-panel" role="region" aria-labelledby="faq6-btn">
+            <div class="acc-inner">
+              <p>We work hard to make travel possible for everyone. Every trip listing includes detailed accessibility information — terrain types, step counts, accommodation access, toilet facilities, and transport boarding requirements.</p>
+              <p>Many of our Level 1–2 tours are fully wheelchair accessible. Contact our Access Team before booking and we'll be honest about what is and isn't achievable for your specific needs — and we'll do everything possible to adapt the experience.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p><strong>Wander & Co</strong> — This is a demo travel site built to showcase accessible UI patterns.</p>
+    <p style="margin-top:0.4rem;"><a href="index.html">Back to A11y Demo Home</a></p>
+  </footer>
+
+  <script>
+  // ── Destination Carousel ───────────────────────────────────
+  (function () {
+    const track = document.getElementById('dest-track');
+    const dots  = Array.from(document.querySelectorAll('.car-dot'));
+    const live  = document.getElementById('clive-live');
+    const counter = document.getElementById('dcounter');
+    const playBtn = document.getElementById('dplay');
+    const labels = ['Bali','Amalfi Coast','Kyoto','Patagonia','Morocco'];
+    let cur = 0, playing = true, iv;
+
+    function goTo(n, announce) {
+      cur = (n + 5) % 5;
+      track.style.transform = 'translateX(-' + cur * 100 + '%)';
+      dots.forEach((d, i) => d.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+      counter.textContent = (cur + 1) + ' of 5';
+      if (announce) live.textContent = labels[cur] + ', slide ' + (cur + 1) + ' of 5';
+    }
+    document.getElementById('dprev').addEventListener('click', () => goTo(cur - 1, true));
+    document.getElementById('dnext').addEventListener('click', () => goTo(cur + 1, true));
+    dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.idx, true)));
+
+    const start = () => { iv = setInterval(() => goTo(cur + 1, true), 5500); };
+    const stop  = () => clearInterval(iv);
+
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.setAttribute('aria-pressed', String(playing));
+      playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+      playBtn.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Resume slideshow');
+      playing ? start() : stop();
+    });
+    const wrap = document.querySelector('.dest-carousel');
+    wrap.addEventListener('mouseenter', stop);
+    wrap.addEventListener('mouseleave', () => { if (playing) start(); });
+    wrap.addEventListener('focusin', stop);
+    wrap.addEventListener('focusout', () => { if (playing) start(); });
+    start();
+  })();
+
+  // ── Region Tabs (manual activation) ───────────────────────
+  (function () {
+    const list = document.getElementById('rtablist');
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    let fi = 0;
+
+    function activate(tab) {
+      tabs.forEach(t => { t.setAttribute('aria-selected','false'); t.setAttribute('tabindex','-1'); });
+      tab.setAttribute('aria-selected','true'); tab.setAttribute('tabindex','0');
+      document.querySelectorAll('.region-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { fi = i; activate(tab); });
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(tab); return; }
+        let ni = fi;
+        if (e.key === 'ArrowRight') ni = (fi + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') ni = (fi - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') ni = 0;
+        else if (e.key === 'End') ni = tabs.length - 1;
+        else return;
+        e.preventDefault(); fi = ni;
+        tabs.forEach(t => t.setAttribute('tabindex','-1'));
+        tabs[fi].setAttribute('tabindex','0'); tabs[fi].focus();
+      });
+    });
+  })();
+
+  // ── FAQ Accordion ──────────────────────────────────────────
+  document.querySelectorAll('#faq-travel .acc-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      panel.style.maxHeight = !open ? panel.scrollHeight + 'px' : '0';
+    });
+  });
+  </script>
+</body>
+</html>

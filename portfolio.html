@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mara Osei – Product Designer & Frontend Developer</title>
+  <meta name="description" content="Portfolio of Mara Osei — product designer and frontend developer crafting accessible, beautiful digital experiences.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <style>
+    /* ── Brand colours ── */
+    :root { --color-primary:#6d28d9; --color-primary-hover:#5b21b6; --color-focus-ring:#6d28d9; }
+    [data-theme="dark"] { --color-primary:#c4b5fd; --color-primary-hover:#ddd6fe; --color-focus-ring:#c4b5fd; }
+
+    /* ── Hero ── */
+    .pf-hero {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: center; padding: 3rem 0 4rem;
+    }
+    @media (max-width: 700px) { .pf-hero { grid-template-columns: 1fr; } }
+    .pf-hero-text .kicker {
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-primary); margin-bottom: 0.75rem;
+    }
+    .pf-hero-text h1 { font-size: clamp(2rem,5vw,3.25rem); line-height: 1.15; margin-bottom: 1rem; }
+    .pf-hero-text h1 span { color: var(--color-primary); }
+    .pf-hero-text p { color: var(--color-text-muted); line-height: 1.85; font-size: 1.1rem; max-width: 50ch; margin-bottom: 1.5rem; }
+    .hero-ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .pf-hero-image { position: relative; }
+    .pf-hero-image img {
+      width: 100%; border-radius: var(--radius);
+      box-shadow: 0 12px 48px rgba(109,40,217,0.18); display: block;
+      aspect-ratio: 4/5; object-fit: cover;
+    }
+    .hero-badge {
+      position: absolute; bottom: -1rem; left: -1rem;
+      background: var(--color-bg); border: 2px solid var(--color-surface-2);
+      border-radius: var(--radius); padding: 0.75rem 1.25rem;
+      box-shadow: var(--shadow); font-size: 0.9rem;
+    }
+    .hero-badge strong { display: block; font-size: 1.3rem; color: var(--color-primary); }
+    .availability-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+      background: #16a34a; margin-right: 6px; vertical-align: middle;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* ── Services ── */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 1.5rem; }
+    .service-card {
+      background: var(--color-surface); border: 1px solid var(--color-surface-2);
+      border-radius: var(--radius); padding: 1.75rem;
+      box-shadow: var(--shadow); border-top: 4px solid var(--color-primary);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(109,40,217,0.15); }
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .service-card p  { font-size: 0.9rem; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 1rem; }
+    .service-list { list-style: none; padding: 0; }
+    .service-list li { font-size: 0.875rem; color: var(--color-text-muted); padding: 3px 0; }
+    .service-list li::before { content: '✓ '; color: var(--color-primary); font-weight: 700; }
+
+    /* ── Content sections ── */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 4rem; }
+    .split.flip { direction: rtl; }
+    .split.flip > * { direction: ltr; }
+    @media (max-width: 700px) { .split, .split.flip { grid-template-columns: 1fr; direction: ltr; } }
+    .split img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); display: block; aspect-ratio: 4/3; object-fit: cover; }
+    .split h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.75rem; line-height: 1.3; }
+    .split p   { color: var(--color-text-muted); line-height: 1.85; margin-bottom: 1rem; }
+    .split ul  { color: var(--color-text-muted); padding-left: 1.4rem; line-height: 2.2; }
+    .kicker-sm {
+      display: inline-block; color: var(--color-primary); font-weight: 700;
+      font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+
+    /* ── Project Carousel ── */
+    .proj-carousel { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--color-surface); }
+    .proj-track { display: flex; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+    .proj-slide { min-width: 100%; }
+    .proj-slide-inner {
+      display: grid; grid-template-columns: 3fr 2fr;
+    }
+    @media (max-width: 700px) { .proj-slide-inner { grid-template-columns: 1fr; } }
+    .proj-img { aspect-ratio: 16/10; overflow: hidden; }
+    .proj-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+    .proj-img img:hover { transform: scale(1.03); }
+    .proj-info { padding: 2rem 2rem 2rem; display: flex; flex-direction: column; justify-content: center; }
+    .proj-info .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .proj-tag { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: var(--color-surface-2); color: var(--color-text-muted); }
+    .proj-info h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .proj-info .proj-client { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem; }
+    .proj-info p { font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.8; margin-bottom: 1.25rem; }
+    .proj-info .proj-outcomes { list-style: none; padding: 0; margin-bottom: 1.25rem; }
+    .proj-info .proj-outcomes li { font-size: 0.875rem; padding: 4px 0; color: var(--color-text-muted); }
+    .proj-info .proj-outcomes li::before { content: '→ '; color: var(--color-primary); font-weight: 700; }
+    .proj-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.75rem 1.25rem; border-top: 1px solid var(--color-surface-2);
+      background: var(--color-surface);
+    }
+    .proj-nav-btn {
+      background: none; border: 2px solid var(--color-border); border-radius: var(--radius);
+      padding: 6px 14px; cursor: pointer; font-size: 0.95rem; color: var(--color-text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .proj-nav-btn:hover { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+    .proj-dots { display: flex; gap: 0.4rem; }
+    .proj-dot { width: 10px; height: 10px; border-radius: 50%; padding:0; background: var(--color-surface-2); border: 2px solid var(--color-border); cursor: pointer; transition: background 0.2s; }
+    .proj-dot[aria-current="true"] { background: var(--color-primary); border-color: var(--color-primary); }
+
+    /* ── Team ── */
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1.5rem; }
+    .team-card { background: var(--color-surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--color-surface-2); text-align: center; }
+    .team-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+    .team-card-body { padding: 1.25rem; }
+    .team-card-body h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+    .team-card-body .team-role { font-size: 0.85rem; color: var(--color-primary); font-weight: 600; margin-bottom: 0.5rem; }
+    .team-card-body .team-bio { font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.6; }
+
+    /* ── Process tabs ── */
+    .process-tabs { border: 1px solid var(--color-surface-2); border-radius: var(--radius); overflow: hidden; }
+    .process-tablist {
+      display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--color-surface-2);
+      background: var(--color-surface); list-style: none;
+    }
+    .proc-tab {
+      background: none; border: none; border-bottom: 3px solid transparent;
+      padding: 14px 22px; cursor: pointer; font-size: 0.9rem; font-weight: 600;
+      color: var(--color-text-muted); margin-bottom: -2px;
+      transition: color 0.15s, border-color 0.15s; white-space: nowrap;
+    }
+    .proc-tab:hover { color: var(--color-text); }
+    .proc-tab[aria-selected="true"] { color: var(--color-primary); border-bottom-color: var(--color-primary); background: var(--color-bg); }
+    .proc-panel { display: none; padding: 2rem; }
+    .proc-panel.active { display: block; animation: panelIn 0.2s ease; }
+    @keyframes panelIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} }
+    .proc-panel h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .proc-panel .proc-intro { color: var(--color-text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .proc-steps { display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); gap: 1.25rem; }
+    .proc-step { background: var(--color-surface); border: 1px solid var(--color-surface-2); border-radius: var(--radius); padding: 1.25rem; }
+    .proc-step-num { font-size: 2rem; font-weight: 800; color: var(--color-primary); line-height: 1; margin-bottom: 0.5rem; }
+    .proc-step h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .proc-step p { font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.7; }
+    .tools-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .tool-chip { background: var(--color-surface-2); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; color: var(--color-text); }
+    .skill-row { margin-bottom: 0.75rem; }
+    .skill-lbl { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; font-weight: 600; }
+    .skill-track { background: var(--color-surface-2); border-radius: 20px; height: 10px; }
+    .skill-fill { height: 100%; border-radius: 20px; background: var(--color-primary); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 1.5rem; }
+    .pricing-card { background: var(--color-surface); border: 2px solid var(--color-surface-2); border-radius: var(--radius); padding: 2rem; }
+    .pricing-card.featured { border-color: var(--color-primary); position: relative; }
+    .pricing-card.featured::before { content: 'Most popular'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--color-primary); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 3px 14px; border-radius: 20px; white-space: nowrap; }
+    .pricing-card h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+    .pricing-card .price { font-size: 2.5rem; font-weight: 800; color: var(--color-primary); line-height: 1; margin: 0.75rem 0; }
+    .pricing-card .price span { font-size: 1rem; font-weight: 400; color: var(--color-text-muted); }
+    .pricing-card ul { list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
+    .pricing-card li { font-size: 0.9rem; padding: 5px 0; color: var(--color-text-muted); border-bottom: 1px solid var(--color-surface-2); }
+    .pricing-card li::before { content: '✓ '; color: var(--color-primary); font-weight: 700; }
+
+    /* ── Accordion ── */
+    .pf-accordion { max-width: 760px; }
+    .pfa-item { border: 1px solid var(--color-surface-2); border-radius: var(--radius); margin-bottom: 0.5rem; overflow: hidden; }
+    .pfa-btn {
+      width: 100%; background: var(--color-surface); border: none;
+      padding: 1.1rem 1.4rem; text-align: left; font-size: 1rem; font-weight: 600;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      color: var(--color-text); gap: 1rem; transition: background 0.15s;
+    }
+    .pfa-btn:hover, .pfa-btn[aria-expanded="true"] { background: var(--color-surface-2); }
+    .pfa-btn[aria-expanded="true"] { color: var(--color-primary); }
+    .pfa-chevron { flex-shrink: 0; transition: transform 0.25s; }
+    .pfa-btn[aria-expanded="true"] .pfa-chevron { transform: rotate(180deg); }
+    .pfa-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .pfa-inner { padding: 1.1rem 1.4rem 1.4rem; border-top: 1px solid var(--color-surface-2); color: var(--color-text-muted); line-height: 1.85; }
+    .pfa-inner p + p { margin-top: 0.75rem; }
+    .pfa-inner ul { padding-left: 1.4rem; line-height: 2.2; }
+
+    /* ── Awards / logos ── */
+    .logos-strip { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: center; padding: 1.5rem 2rem; background: var(--color-surface); border-radius: var(--radius); border: 1px solid var(--color-surface-2); }
+    .logo-item { font-size: 0.9rem; font-weight: 700; color: var(--color-text-muted); opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo"><span>A11y</span> Demo</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="keyboard.html">Keyboard</a>
+        <a href="screen-reader.html">Screen Reader</a>
+        <a href="forms.html">Forms</a>
+        <a href="images.html">Images</a>
+        <a href="color-contrast.html">Color</a>
+        <a href="navigation.html">Navigation</a>
+        <a href="dynamic.html">Dynamic</a>
+        <a href="tables.html">Tables</a>
+        <a href="multimedia.html">Multimedia</a>
+        <a href="components.html">Components</a>
+        <a href="travel.html">Travel</a>
+        <a href="portfolio.html" aria-current="page">Portfolio</a>
+      </nav>
+      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ── HERO ── -->
+    <section aria-labelledby="pf-hero-heading" style="padding: 0 0 2rem;">
+      <div class="pf-hero">
+        <div class="pf-hero-text">
+          <p class="kicker">Available for freelance — Q3 2025</p>
+          <h1 id="pf-hero-heading">Hi, I'm <span>Mara Osei</span>.<br>I design things people love to use.</h1>
+          <p>Product designer and frontend developer with 9 years of experience turning messy problems into clean, accessible, fast digital products. I've shipped for fintech, health-tech, and consumer apps used by millions.</p>
+          <div class="hero-ctas">
+            <a href="#work-tabs" class="btn btn-primary">View My Work</a>
+            <a href="#contact-pf" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+        <div class="pf-hero-image">
+          <img src="https://picsum.photos/seed/designer/600/750" alt="Mara Osei, product designer, sitting at a desk with dual monitors showing UI design work, in a bright modern studio">
+          <div class="hero-badge" aria-label="Availability status">
+            <span class="availability-dot" aria-hidden="true"></span>
+            <span>Open to work</span>
+            <strong>Q3 2025</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logos -->
+      <div class="logos-strip" aria-label="Previously worked with">
+        <span class="logo-item">Previously worked with:</span>
+        <span class="logo-item">Monzo</span>
+        <span class="logo-item">NHS Digital</span>
+        <span class="logo-item">Spotify</span>
+        <span class="logo-item">Deliveroo</span>
+        <span class="logo-item">Babylon Health</span>
+        <span class="logo-item">BBC</span>
+      </div>
+    </section>
+
+    <!-- ── SERVICES ── -->
+    <section class="section" aria-labelledby="services-heading">
+      <h2 class="section-title" id="services-heading">What I Do</h2>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">🎨</div>
+          <h3>Product Design</h3>
+          <p>End-to-end UX/UI design from discovery and wireframes to polished high-fidelity screens and developer handoff.</p>
+          <ul class="service-list">
+            <li>User research & interviews</li>
+            <li>Wireframing & prototyping</li>
+            <li>Design systems & Figma libraries</li>
+            <li>Usability testing</li>
+          </ul>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">💻</div>
+          <h3>Frontend Development</h3>
+          <p>Pixel-perfect, performant, accessible implementation of designs in React and vanilla HTML/CSS/JS.</p>
+          <ul class="service-list">
+            <li>React & Next.js</li>
+            <li>TypeScript, CSS Modules</li>
+            <li>WCAG 2.1 AA compliance</li>
+            <li>Component libraries & Storybook</li>
+          </ul>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">♿</div>
+          <h3>Accessibility Audits</h3>
+          <p>Comprehensive WCAG 2.1 AA audits with a written report, severity scoring, and a prioritised fix roadmap.</p>
+          <ul class="service-list">
+            <li>Automated + manual testing</li>
+            <li>Screen reader testing (NVDA, VoiceOver)</li>
+            <li>Keyboard & colour audit</li>
+            <li>Remediation support</li>
+          </ul>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">🚀</div>
+          <h3>Design Sprints</h3>
+          <p>Facilitated 5-day design sprints that take a product challenge from question to tested prototype.</p>
+          <ul class="service-list">
+            <li>Remote & in-person facilitation</li>
+            <li>Stakeholder workshops</li>
+            <li>Rapid prototyping</li>
+            <li>Validated concepts in a week</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── ABOUT: content + image sections ── -->
+    <section class="section" aria-labelledby="about-heading">
+      <h2 class="section-title" id="about-heading">A Bit About Me</h2>
+
+      <div class="split">
+        <figure>
+          <img src="https://picsum.photos/seed/workspace/700/525" alt="A tidy designer's workspace with a Wacom tablet, sketchbook, and sticky notes covered in UX flow diagrams on a white desk">
+          <figcaption class="visually-hidden">Designer's workspace with a drawing tablet, sketches, and sticky note diagrams.</figcaption>
+        </figure>
+        <div>
+          <span class="kicker-sm">My Background</span>
+          <h2>9 Years Designing Digital Products People Actually Use</h2>
+          <p>I started out as a graphic designer and fell into UX when a startup asked me to design their first app — with no budget, no brief, and three weeks to launch. I've been solving those kinds of problems ever since.</p>
+          <p>After three years agency-side, I went in-house at Monzo, where I led the redesign of the card management and savings features used by 8 million customers. That taught me what it really means to design for scale, for edge cases, and for people who don't look like you.</p>
+          <ul>
+            <li>9 years in product design & frontend</li>
+            <li>Led teams of up to 6 designers</li>
+            <li>Products used by 10M+ users</li>
+            <li>Speaker at UX London, Figma Config</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split flip">
+        <figure>
+          <img src="https://picsum.photos/seed/workshop/700/525" alt="A group of people around a large table covered with printed wireframes and sticky notes during a design workshop">
+          <figcaption class="visually-hidden">Design workshop in progress with printed wireframes and sticky notes on a table.</figcaption>
+        </figure>
+        <div>
+          <span class="kicker-sm">How I Work</span>
+          <h2>Collaborative by Default, Independent When Needed</h2>
+          <p>I do my best work when I'm close to the problem — talking to users, sitting in support calls, and interrogating the data. But I know how to move fast and make clear decisions when deadlines are tight.</p>
+          <p>I'm comfortable leading a team or slotting in as an IC. I write detailed documentation and leave codebases and Figma files in better shape than I found them.</p>
+          <ul>
+            <li>Figma, FigJam, Framer, Webflow</li>
+            <li>React, Next.js, TypeScript, Tailwind</li>
+            <li>Maze, UserTesting.com, Hotjar</li>
+            <li>Linear, Notion, GitHub</li>
+          </ul>
+          <a href="#work-tabs" class="btn btn-primary mt-2">See My Projects →</a>
+        </div>
+      </div>
+
+      <div class="split">
+        <figure>
+          <img src="https://picsum.photos/seed/speaking/700/525" alt="Mara Osei presenting on a conference stage to an audience, with a large slide showing a mobile UI behind her">
+          <figcaption class="visually-hidden">Conference presentation of mobile UI design to an audience.</figcaption>
+        </figure>
+        <div>
+          <span class="kicker-sm">Beyond Client Work</span>
+          <h2>Teaching, Speaking & Open Source</h2>
+          <p>I mentor three junior designers through the ADPList platform and run a free monthly accessibility workshop for early-career developers — because the skills that got me here should be shared, not hoarded.</p>
+          <p>I contribute to react-aria and axe-core, and I write about design and accessibility at medium.com/maradesigns. I've spoken at UX London, Figma Config, and inclusive.design conference in 2023 and 2024.</p>
+          <ul>
+            <li>ADPList mentor, 4.9★ rating</li>
+            <li>Open-source contributor (react-aria, axe-core)</li>
+            <li>Monthly free a11y workshops</li>
+            <li>120k+ reads on Medium this year</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROJECT CAROUSEL ── -->
+    <section class="section" aria-labelledby="projects-heading">
+      <h2 class="section-title" id="projects-heading">Selected Projects</h2>
+      <div role="region" aria-label="Selected projects slideshow" aria-roledescription="carousel">
+        <div id="proj-live" aria-live="polite" aria-atomic="true" class="visually-hidden"></div>
+        <div class="proj-carousel">
+          <div class="proj-track" id="proj-track">
+
+            <div class="proj-slide" role="group" aria-label="Project 1 of 5: Monzo Card Controls" aria-roledescription="slide">
+              <div class="proj-slide-inner">
+                <div class="proj-img">
+                  <img src="https://picsum.photos/seed/fintech/800/500" alt="Mobile app screens showing a card controls interface with toggle switches for freezing cards, setting spend limits, and blocking categories">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-tags">
+                    <span class="proj-tag">Product Design</span>
+                    <span class="proj-tag">iOS & Android</span>
+                    <span class="proj-tag">Fintech</span>
+                  </div>
+                  <h3>Monzo Card Controls</h3>
+                  <p class="proj-client">Monzo Bank · 2023</p>
+                  <p>A redesign of the card management experience for 8M customers — freeze cards, set per-category spend limits, and manage international payments from a single, intuitive screen.</p>
+                  <ul class="proj-outcomes">
+                    <li>42% reduction in card-related support tickets</li>
+                    <li>WCAG 2.1 AA certified on launch</li>
+                    <li>4.8★ user satisfaction score post-launch</li>
+                  </ul>
+                  <a href="#projects-heading" class="btn btn-primary">View Case Study</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="proj-slide" role="group" aria-label="Project 2 of 5: NHS Appointment Booking" aria-roledescription="slide">
+              <div class="proj-slide-inner">
+                <div class="proj-img">
+                  <img src="https://picsum.photos/seed/health/800/500" alt="Web app screens showing an NHS appointment booking flow with a calendar, GP selection, and confirmation step">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-tags">
+                    <span class="proj-tag">UX Research</span>
+                    <span class="proj-tag">Web App</span>
+                    <span class="proj-tag">Health</span>
+                  </div>
+                  <h3>NHS Appointment Booking</h3>
+                  <p class="proj-client">NHS Digital · 2022</p>
+                  <p>Redesigning the GP appointment booking flow used by 5M patients monthly. The existing system had a 34% abandonment rate — ours reduced that to 11% while meeting the NHS's strict accessibility requirements.</p>
+                  <ul class="proj-outcomes">
+                    <li>Abandonment rate cut from 34% to 11%</li>
+                    <li>Passes with NVDA, JAWS, VoiceOver, TalkBack</li>
+                    <li>Deployed to 6,400 GP practices</li>
+                  </ul>
+                  <a href="#projects-heading" class="btn btn-primary">View Case Study</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="proj-slide" role="group" aria-label="Project 3 of 5: Deliveroo Design System" aria-roledescription="slide">
+              <div class="proj-slide-inner">
+                <div class="proj-img">
+                  <img src="https://picsum.photos/seed/designsystem/800/500" alt="Figma design system library showing a grid of UI components including buttons, form fields, cards, and navigation elements">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-tags">
+                    <span class="proj-tag">Design Systems</span>
+                    <span class="proj-tag">Figma</span>
+                    <span class="proj-tag">React</span>
+                  </div>
+                  <h3>Deliveroo Rosemary Design System</h3>
+                  <p class="proj-client">Deliveroo · 2022</p>
+                  <p>Led the accessibility and component architecture workstream for Deliveroo's in-house design system — 200+ components, tokens, and documentation used by 80 product designers and 120 engineers globally.</p>
+                  <ul class="proj-outcomes">
+                    <li>200+ accessible components shipped</li>
+                    <li>Used by 80 designers, 120 engineers</li>
+                    <li>Reduced design-to-dev time by 35%</li>
+                  </ul>
+                  <a href="#projects-heading" class="btn btn-primary">View Case Study</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="proj-slide" role="group" aria-label="Project 4 of 5: Babylon Health Dashboard" aria-roledescription="slide">
+              <div class="proj-slide-inner">
+                <div class="proj-img">
+                  <img src="https://picsum.photos/seed/dashboard/800/500" alt="A health metrics dashboard with charts showing heart rate, sleep quality, and activity data alongside a symptom checker UI">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-tags">
+                    <span class="proj-tag">Dashboard UX</span>
+                    <span class="proj-tag">Data Viz</span>
+                    <span class="proj-tag">Health Tech</span>
+                  </div>
+                  <h3>Babylon Health Patient Dashboard</h3>
+                  <p class="proj-client">Babylon Health · 2021</p>
+                  <p>A personalised health dashboard giving patients a clear view of their recent consultations, prescriptions, test results, and upcoming appointments — designed to be understood at a glance by non-medical users.</p>
+                  <ul class="proj-outcomes">
+                    <li>23% increase in app session length</li>
+                    <li>System Usability Scale score: 88/100</li>
+                    <li>Launched in UK, Rwanda, and Canada</li>
+                  </ul>
+                  <a href="#projects-heading" class="btn btn-primary">View Case Study</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="proj-slide" role="group" aria-label="Project 5 of 5: BBC News Mobile Redesign" aria-roledescription="slide">
+              <div class="proj-slide-inner">
+                <div class="proj-img">
+                  <img src="https://picsum.photos/seed/news/800/500" alt="Three mobile phone screens showing a redesigned BBC News app with a cleaner article layout, larger headlines, and improved dark mode">
+                </div>
+                <div class="proj-info">
+                  <div class="proj-tags">
+                    <span class="proj-tag">Mobile UX</span>
+                    <span class="proj-tag">Content Design</span>
+                    <span class="proj-tag">Media</span>
+                  </div>
+                  <h3>BBC News Mobile Redesign</h3>
+                  <p class="proj-client">BBC · 2020</p>
+                  <p>A content-first redesign of the BBC News iOS and Android apps to improve readability, article discoverability, and accessibility for the BBC's 100M+ monthly mobile users.</p>
+                  <ul class="proj-outcomes">
+                    <li>Article completion rate up 18%</li>
+                    <li>RNIB accessibility partnership verified</li>
+                    <li>Editor's Choice, Apple App Store 2020</li>
+                  </ul>
+                  <a href="#projects-heading" class="btn btn-primary">View Case Study</a>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /proj-track -->
+
+          <div class="proj-nav">
+            <button class="proj-nav-btn" id="pprev" aria-label="Previous project">← Previous</button>
+            <ul class="proj-dots" role="list" aria-label="Project indicators" id="pdots">
+              <li><button class="proj-dot" aria-label="Monzo Card Controls" aria-current="true" data-idx="0"></button></li>
+              <li><button class="proj-dot" aria-label="NHS Appointment Booking" aria-current="false" data-idx="1"></button></li>
+              <li><button class="proj-dot" aria-label="Deliveroo Design System" aria-current="false" data-idx="2"></button></li>
+              <li><button class="proj-dot" aria-label="Babylon Health Dashboard" aria-current="false" data-idx="3"></button></li>
+              <li><button class="proj-dot" aria-label="BBC News Redesign" aria-current="false" data-idx="4"></button></li>
+            </ul>
+            <button class="proj-nav-btn" id="pnext" aria-label="Next project">Next →</button>
+          </div>
+        </div><!-- /proj-carousel -->
+      </div>
+    </section>
+
+    <!-- ── TEAM ── -->
+    <section class="section" aria-labelledby="team-heading">
+      <h2 class="section-title" id="team-heading">My Collaborators</h2>
+      <p class="mb-2">I work with a trusted network of specialists. When a project needs more than I can give alone, I bring in the right people.</p>
+      <div class="team-grid">
+        <article class="team-card">
+          <img src="https://picsum.photos/seed/teamA/400/400" alt="Portrait of Kwame Asante, frontend developer">
+          <div class="team-card-body">
+            <h3>Kwame Asante</h3>
+            <div class="team-role">Frontend Developer</div>
+            <p class="team-bio">React & accessibility specialist with 8 years building complex, performant web apps.</p>
+          </div>
+        </article>
+        <article class="team-card">
+          <img src="https://picsum.photos/seed/teamB/400/400" alt="Portrait of Yuki Tanaka, UX researcher">
+          <div class="team-card-body">
+            <h3>Yuki Tanaka</h3>
+            <div class="team-role">UX Researcher</div>
+            <p class="team-bio">Qualitative and quantitative research, moderated testing, and insight synthesis.</p>
+          </div>
+        </article>
+        <article class="team-card">
+          <img src="https://picsum.photos/seed/teamC/400/400" alt="Portrait of Elena Rossi, motion designer">
+          <div class="team-card-body">
+            <h3>Elena Rossi</h3>
+            <div class="team-role">Motion & Interaction</div>
+            <p class="team-bio">Microinteractions, after effects, Rive animations — bringing interfaces to life.</p>
+          </div>
+        </article>
+        <article class="team-card">
+          <img src="https://picsum.photos/seed/teamD/400/400" alt="Portrait of Tariq Hassan, brand strategist">
+          <div class="team-card-body">
+            <h3>Tariq Hassan</h3>
+            <div class="team-role">Brand Strategy</div>
+            <p class="team-bio">Positioning, naming, visual identity — making brands mean something.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── PROCESS TABS (Manual Activation) ── -->
+    <section class="section" aria-labelledby="process-heading">
+      <h2 class="section-title" id="process-heading">How I Work</h2>
+      <p class="mb-2">Navigate tabs with arrow keys, then press <kbd>Enter</kbd> or <kbd>Space</kbd> to open that panel.</p>
+      <div class="process-tabs" id="work-tabs">
+        <div role="tablist" class="process-tablist" aria-label="Work process phases" id="proc-tablist">
+          <button role="tab" class="proc-tab" aria-selected="true"  aria-controls="pp-discover" id="pt-discover" tabindex="0">🔍 Discover</button>
+          <button role="tab" class="proc-tab" aria-selected="false" aria-controls="pp-define"   id="pt-define"   tabindex="-1">🎯 Define</button>
+          <button role="tab" class="proc-tab" aria-selected="false" aria-controls="pp-design"   id="pt-design"   tabindex="-1">✏ Design</button>
+          <button role="tab" class="proc-tab" aria-selected="false" aria-controls="pp-develop"  id="pt-develop"  tabindex="-1">💻 Develop</button>
+          <button role="tab" class="proc-tab" aria-selected="false" aria-controls="pp-deliver"  id="pt-deliver"  tabindex="-1">🚀 Deliver</button>
+          <button role="tab" class="proc-tab" aria-selected="false" aria-controls="pp-pricing"  id="pt-pricing"  tabindex="-1">💰 Pricing</button>
+        </div>
+
+        <div id="pp-discover" role="tabpanel" aria-labelledby="pt-discover" class="proc-panel active" tabindex="0">
+          <h3>Discovery Phase</h3>
+          <p class="proc-intro">Every project starts the same way: listening. Before I open Figma I need to understand your users, your business goals, your constraints, and what success actually looks like. I run structured discovery workshops, user interviews, and competitor analysis to make sure we're solving the right problem.</p>
+          <div class="proc-steps">
+            <div class="proc-step"><div class="proc-step-num">01</div><h4>Stakeholder Kickoff</h4><p>Align on goals, success metrics, timeline, and constraints with key stakeholders.</p></div>
+            <div class="proc-step"><div class="proc-step-num">02</div><h4>User Research</h4><p>5–8 moderated interviews + diary studies to understand real behaviours and pain points.</p></div>
+            <div class="proc-step"><div class="proc-step-num">03</div><h4>Competitor Review</h4><p>Heuristic evaluation of 3–5 competitors and analogous products in your space.</p></div>
+            <div class="proc-step"><div class="proc-step-num">04</div><h4>Research Synthesis</h4><p>Affinity mapping, insight prioritisation, and a summary deck shared with the whole team.</p></div>
+          </div>
+          <div class="tools-row">
+            <span class="tool-chip">FigJam</span><span class="tool-chip">Dovetail</span><span class="tool-chip">Maze</span><span class="tool-chip">UserTesting</span><span class="tool-chip">Lookback</span>
+          </div>
+        </div>
+
+        <div id="pp-define" role="tabpanel" aria-labelledby="pt-define" class="proc-panel" tabindex="0">
+          <h3>Define Phase</h3>
+          <p class="proc-intro">With the research done, I synthesise findings into clear user personas, jobs-to-be-done, and a prioritised problem statement. This phase ends with an agreed problem statement that everyone — designers, developers, and stakeholders — signs off on before a pixel is pushed.</p>
+          <div class="proc-steps">
+            <div class="proc-step"><div class="proc-step-num">01</div><h4>User Personas</h4><p>Evidence-based, behaviour-led personas (not demographic stereotypes) grounded in research.</p></div>
+            <div class="proc-step"><div class="proc-step-num">02</div><h4>Jobs to Be Done</h4><p>Frame user needs as jobs: "When I [situation] I want to [motivation] so I can [outcome]."</p></div>
+            <div class="proc-step"><div class="proc-step-num">03</div><h4>Problem Statement</h4><p>One clear, agreed statement of the problem we're solving, signed off by all stakeholders.</p></div>
+            <div class="proc-step"><div class="proc-step-num">04</div><h4>Success Metrics</h4><p>Define measurable outcomes: task completion rate, CSAT, NPS, conversion, retention.</p></div>
+          </div>
+          <div class="tools-row">
+            <span class="tool-chip">Notion</span><span class="tool-chip">Miro</span><span class="tool-chip">FigJam</span>
+          </div>
+        </div>
+
+        <div id="pp-design" role="tabpanel" aria-labelledby="pt-design" class="proc-panel" tabindex="0">
+          <h3>Design Phase</h3>
+          <p class="proc-intro">From rough sketches to high-fidelity prototypes — I move fast, share work early, and iterate based on feedback rather than presenting a big reveal at the end. Accessibility is built in from the first wireframe, not bolted on at the end.</p>
+          <div class="proc-steps">
+            <div class="proc-step"><div class="proc-step-num">01</div><h4>Information Architecture</h4><p>Card sorting and tree testing to validate navigation structure before designing screens.</p></div>
+            <div class="proc-step"><div class="proc-step-num">02</div><h4>Wireframes</h4><p>Low-fidelity sketches and mid-fi wireframes, shared for early feedback from dev and product.</p></div>
+            <div class="proc-step"><div class="proc-step-num">03</div><h4>High-Fidelity UI</h4><p>Pixel-perfect screens in Figma with auto-layout, component variants, and accessibility annotations.</p></div>
+            <div class="proc-step"><div class="proc-step-num">04</div><h4>Prototype & Test</h4><p>Interactive prototype tested with 5+ real users. Insights used to refine before handoff.</p></div>
+          </div>
+          <div class="tools-row">
+            <span class="tool-chip">Figma</span><span class="tool-chip">FigJam</span><span class="tool-chip">Framer</span><span class="tool-chip">Maze</span>
+          </div>
+        </div>
+
+        <div id="pp-develop" role="tabpanel" aria-labelledby="pt-develop" class="proc-panel" tabindex="0">
+          <h3>Develop Phase</h3>
+          <p class="proc-intro">Unlike most designers, I can build what I design. I work in React and Next.js, write semantic HTML, and test with real screen readers. I run WCAG audits using Axe before every PR. Dev handoff includes tokens, specs, and working code — not just a Figma link.</p>
+          <div class="skill-row"><div class="skill-lbl"><span>React / Next.js</span><span>90%</span></div><div class="skill-track"><div class="skill-fill" style="width:90%;" role="img" aria-label="React and Next.js proficiency: 90%"></div></div></div>
+          <div class="skill-row"><div class="skill-lbl"><span>TypeScript</span><span>85%</span></div><div class="skill-track"><div class="skill-fill" style="width:85%;" role="img" aria-label="TypeScript proficiency: 85%"></div></div></div>
+          <div class="skill-row"><div class="skill-lbl"><span>CSS / Tailwind</span><span>95%</span></div><div class="skill-track"><div class="skill-fill" style="width:95%;" role="img" aria-label="CSS and Tailwind proficiency: 95%"></div></div></div>
+          <div class="skill-row"><div class="skill-lbl"><span>Accessibility (WCAG)</span><span>96%</span></div><div class="skill-track"><div class="skill-fill" style="width:96%;" role="img" aria-label="Accessibility WCAG proficiency: 96%"></div></div></div>
+          <div class="skill-row"><div class="skill-lbl"><span>Testing (Jest, Playwright, Axe)</span><span>82%</span></div><div class="skill-track"><div class="skill-fill" style="width:82%;" role="img" aria-label="Testing proficiency: 82%"></div></div></div>
+        </div>
+
+        <div id="pp-deliver" role="tabpanel" aria-labelledby="pt-deliver" class="proc-panel" tabindex="0">
+          <h3>Deliver & Iterate</h3>
+          <p class="proc-intro">Launch is a milestone, not a finish line. I stay involved after go-live to monitor metrics, triage user feedback, and ship fast follow-up iterations. Most clients retain me after the initial project because continuous improvement is where the real value compounds.</p>
+          <div class="proc-steps">
+            <div class="proc-step"><div class="proc-step-num">01</div><h4>Launch Support</h4><p>On-call for 2 weeks post-launch to resolve any critical UX or technical issues quickly.</p></div>
+            <div class="proc-step"><div class="proc-step-num">02</div><h4>Metrics Review</h4><p>4-week post-launch review of agreed success metrics with a written report and recommendations.</p></div>
+            <div class="proc-step"><div class="proc-step-num">03</div><h4>Iteration Sprints</h4><p>Monthly 2-week sprints to address findings, test new hypotheses, and compound improvements.</p></div>
+            <div class="proc-step"><div class="proc-step-num">04</div><h4>Knowledge Transfer</h4><p>Full documentation, design system handoff, and training sessions for your internal team.</p></div>
+          </div>
+        </div>
+
+        <div id="pp-pricing" role="tabpanel" aria-labelledby="pt-pricing" class="proc-panel" tabindex="0">
+          <h3>Pricing</h3>
+          <p class="proc-intro">Transparent, simple pricing. No hidden fees. All rates are in GBP and exclude VAT. Day rates available for ongoing retainers.</p>
+          <div class="pricing-grid">
+            <div class="pricing-card">
+              <h3>Accessibility Audit</h3>
+              <div class="price">£2,400 <span>one-time</span></div>
+              <ul>
+                <li>WCAG 2.1 AA full audit</li>
+                <li>Automated + manual testing</li>
+                <li>Screen reader testing</li>
+                <li>Prioritised report with fixes</li>
+                <li>30-min debrief call</li>
+              </ul>
+              <a href="#contact-pf" class="btn btn-secondary" style="width:100%;justify-content:center;">Get Started</a>
+            </div>
+            <div class="pricing-card featured">
+              <h3>Product Design Sprint</h3>
+              <div class="price">£8,500 <span>5 days</span></div>
+              <ul>
+                <li>Full 5-day design sprint</li>
+                <li>User research & synthesis</li>
+                <li>Prototype + usability test</li>
+                <li>Validated concept on day 5</li>
+                <li>Full Figma file handoff</li>
+              </ul>
+              <a href="#contact-pf" class="btn btn-primary" style="width:100%;justify-content:center;">Book a Sprint</a>
+            </div>
+            <div class="pricing-card">
+              <h3>Ongoing Retainer</h3>
+              <div class="price">£650 <span>/ day</span></div>
+              <ul>
+                <li>Minimum 3 days/week</li>
+                <li>Embedded in your team</li>
+                <li>Design + code delivery</li>
+                <li>Weekly sync + async Slack</li>
+                <li>Monthly strategy review</li>
+              </ul>
+              <a href="#contact-pf" class="btn btn-secondary" style="width:100%;justify-content:center;">Let's Talk</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /process-tabs -->
+    </section>
+
+    <!-- ── FAQ ACCORDION ── -->
+    <section class="section" aria-labelledby="pf-faq-heading">
+      <h2 class="section-title" id="pf-faq-heading">Common Questions</h2>
+      <div class="pf-accordion" id="pf-faq">
+
+        <div class="pfa-item">
+          <button class="pfa-btn" aria-expanded="false" aria-controls="pfq1" id="pfq1-btn">
+            Are you available for full-time employment?
+            <span class="pfa-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="pfq1" class="pfa-panel" role="region" aria-labelledby="pfq1-btn">
+            <div class="pfa-inner">
+              <p>Right now I'm focused on freelance and contract work — it gives me the variety and independence to do my best work. That said, if the role, team, and mission are the right fit, I'm happy to have a conversation. Feel free to reach out and tell me about the opportunity.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pfa-item">
+          <button class="pfa-btn" aria-expanded="false" aria-controls="pfq2" id="pfq2-btn">
+            How quickly can you start a new project?
+            <span class="pfa-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="pfq2" class="pfa-panel" role="region" aria-labelledby="pfq2-btn">
+            <div class="pfa-inner">
+              <p>My current availability is from Q3 2025. For smaller, defined engagements like an accessibility audit I can usually fit work in within 2–3 weeks. For multi-month retainers I typically need 4–6 weeks' notice to wrap up existing commitments properly.</p>
+              <p>If your project is urgent, get in touch anyway — I'll always try to find a way to help, even if it means making an introduction to another designer I trust.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pfa-item">
+          <button class="pfa-btn" aria-expanded="false" aria-controls="pfq3" id="pfq3-btn">
+            Do you work remotely or in-person?
+            <span class="pfa-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="pfq3" class="pfa-panel" role="region" aria-labelledby="pfq3-btn">
+            <div class="pfa-inner">
+              <p>I'm fully remote-first and have worked this way since 2020 with clients in the UK, US, Germany, and Australia. I use Slack, Notion, Figma, and GitHub for async collaboration, and I'm responsive across UK business hours.</p>
+              <p>For design sprints and kickoff workshops, I'm happy to travel to your office — travel time and expenses are billed separately at cost.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pfa-item">
+          <button class="pfa-btn" aria-expanded="false" aria-controls="pfq4" id="pfq4-btn">
+            What do you need from a client to do your best work?
+            <span class="pfa-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="pfq4" class="pfa-panel" role="region" aria-labelledby="pfq4-btn">
+            <div class="pfa-inner">
+              <p>Access to users. Even if it's just 5 people for an hour, user research changes everything. Beyond that: a clear point of contact who can make decisions, an honest brief (including the budget), and trust that I'll push back when something isn't the right call — that's what you're paying me for.</p>
+              <p>I don't need a perfect brief on day one. I need a team that wants to learn alongside the process.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pfa-item">
+          <button class="pfa-btn" aria-expanded="false" aria-controls="pfq5" id="pfq5-btn">
+            Do you sign NDAs?
+            <span class="pfa-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="pfq5" class="pfa-panel" role="region" aria-labelledby="pfq5-btn">
+            <div class="pfa-inner">
+              <p>Yes. I sign NDAs routinely and take client confidentiality seriously. The case studies on this portfolio have all been approved for public display by the respective clients. Some projects I'm proud of can't be shown publicly — that's part of working at the senior level.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section class="section" aria-labelledby="contact-heading" id="contact-pf">
+      <h2 class="section-title" id="contact-heading">Work Together</h2>
+      <div class="content-split" style="margin-bottom:0;">
+        <div>
+          <p style="font-size:1.1rem; line-height:1.85; color:var(--color-text-muted); margin-bottom:1.5rem;">I take on 2–3 projects at a time and I'm selective — I'd rather do fewer things brilliantly than spread myself thin. Tell me about what you're building and I'll tell you honestly whether I can help.</p>
+          <ul style="list-style:none;padding:0;line-height:2.4;">
+            <li>📧 <a href="#contact-pf" style="color:var(--color-primary);">mara@maradesigns.co</a></li>
+            <li>📍 London, UK (remote worldwide)</li>
+            <li>⏰ Responds within 24 hours on weekdays</li>
+            <li>📅 Next availability: Q3 2025</li>
+          </ul>
+        </div>
+        <div>
+          <form aria-label="Contact Mara" style="max-width:480px;" onsubmit="handlePfContact(event)">
+            <div class="form-group">
+              <label class="form-label" for="pf-name">Name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="pf-name" class="form-control" required autocomplete="name" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pf-email">Email <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" id="pf-email" class="form-control" required autocomplete="email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pf-budget">Budget range</label>
+              <select id="pf-budget" class="form-control">
+                <option value="">— Select a range —</option>
+                <option>Under £5,000</option>
+                <option>£5,000 – £15,000</option>
+                <option>£15,000 – £50,000</option>
+                <option>£50,000+</option>
+                <option>Let's discuss</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pf-message">Tell me about your project <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="pf-message" class="form-control" rows="5" required placeholder="What are you building? What's the challenge? What does success look like?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div id="pf-success" class="alert alert-success mt-2" role="status" hidden>Got it — I'll be in touch within 24 hours. Thanks for reaching out!</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p><strong>Mara Osei Portfolio</strong> — This is a demo portfolio built to showcase accessible UI patterns.</p>
+    <p style="margin-top:0.4rem;"><a href="index.html">Back to A11y Demo Home</a></p>
+  </footer>
+
+  <script>
+  // ── Project Carousel ───────────────────────────────────────
+  (function () {
+    const track = document.getElementById('proj-track');
+    const dots  = Array.from(document.querySelectorAll('.proj-dot'));
+    const live  = document.getElementById('proj-live');
+    const total = 5;
+    let cur = 0;
+
+    function goTo(n, announce) {
+      cur = (n + total) % total;
+      track.style.transform = 'translateX(-' + cur * 100 + '%)';
+      dots.forEach((d, i) => d.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+      if (announce) live.textContent = 'Project ' + (cur + 1) + ' of ' + total;
+    }
+    document.getElementById('pprev').addEventListener('click', () => goTo(cur - 1, true));
+    document.getElementById('pnext').addEventListener('click', () => goTo(cur + 1, true));
+    dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.idx, true)));
+  })();
+
+  // ── Process Tabs (manual activation) ──────────────────────
+  (function () {
+    const list = document.getElementById('proc-tablist');
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    let fi = 0;
+
+    function activate(tab) {
+      tabs.forEach(t => { t.setAttribute('aria-selected','false'); t.setAttribute('tabindex','-1'); });
+      tab.setAttribute('aria-selected','true'); tab.setAttribute('tabindex','0');
+      document.querySelectorAll('.proc-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { fi = i; activate(tab); });
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(tab); return; }
+        let ni = fi;
+        if (e.key === 'ArrowRight') ni = (fi + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') ni = (fi - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') ni = 0;
+        else if (e.key === 'End') ni = tabs.length - 1;
+        else return;
+        e.preventDefault(); fi = ni;
+        tabs.forEach(t => t.setAttribute('tabindex','-1'));
+        tabs[fi].setAttribute('tabindex','0'); tabs[fi].focus();
+      });
+    });
+  })();
+
+  // ── Portfolio FAQ Accordion ────────────────────────────────
+  document.querySelectorAll('#pf-faq .pfa-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      panel.style.maxHeight = !open ? panel.scrollHeight + 'px' : '0';
+    });
+  });
+
+  // ── Contact form ───────────────────────────────────────────
+  function handlePfContact(e) {
+    e.preventDefault();
+    document.getElementById('pf-success').removeAttribute('hidden');
+    e.target.reset();
+  }
+  </script>
+</body>
+</html>
