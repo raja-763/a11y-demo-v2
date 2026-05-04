@@ -219,33 +219,578 @@
     @media (max-width: 600px) { .stat-item + .stat-item { border-left: none; border-top: 1px solid rgba(255,255,255,0.2); } }
     .stat-num { font-size: 2.2rem; font-weight: 800; color: #fff; line-height: 1; }
     .stat-lbl { font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-top: 0.3rem; }
+
+
+  /* ══════════════════════════════════════════════════════════
+     MEGA MENU — overrides the shared site-header styles
+  ══════════════════════════════════════════════════════════ */
+
+  /* Header shell */
+  .wc-header {
+    position: sticky; top: 0; z-index: 200;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  }
+  [data-theme="dark"] .wc-header {
+    background: #0f1a12;
+    border-color: #1f2d22;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.35);
+  }
+
+  .wc-header-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 68px;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  /* Logo */
+  .wc-logo {
+    font-size: 1.35rem; font-weight: 900;
+    color: #0a6640; text-decoration: none; flex-shrink: 0;
+    letter-spacing: -0.02em;
+  }
+  [data-theme="dark"] .wc-logo { color: #4ade80; }
+  .wc-logo sup {
+    font-size: 0.6em; font-weight: 700;
+    vertical-align: super; color: #0a6640; opacity: 0.7;
+  }
+
+  /* Right-side actions */
+  .wc-actions {
+    margin-left: auto; display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+  }
+  .wc-theme-btn {
+    background: none; border: 1.5px solid #d1d5db; border-radius: 20px;
+    padding: 5px 13px; font-size: 0.8rem; cursor: pointer; color: #374151;
+    transition: border-color 0.15s, background 0.15s; white-space: nowrap;
+  }
+  [data-theme="dark"] .wc-theme-btn { border-color: #374151; color: #d1d5db; }
+  .wc-theme-btn:hover { border-color: #0a6640; }
+  .wc-book-btn {
+    background: #0a6640; color: #fff; border: none;
+    border-radius: 6px; padding: 8px 18px;
+    font-size: 0.875rem; font-weight: 700; cursor: pointer;
+    white-space: nowrap; transition: background 0.15s;
+    text-decoration: none; display: inline-flex; align-items: center;
+  }
+  .wc-book-btn:hover { background: #064d30; }
+
+  /* ── Hamburger button (mobile) ── */
+  .wc-hamburger {
+    display: none; flex-direction: column; justify-content: center;
+    gap: 5px; background: none; border: none; cursor: pointer;
+    padding: 8px; border-radius: 6px; margin-left: 0.25rem;
+    width: 40px; height: 40px;
+  }
+  .wc-hamburger:focus-visible { outline: 3px solid #0a6640; outline-offset: 2px; }
+  .wc-bar {
+    display: block; width: 22px; height: 2px;
+    background: #374151; border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+    transform-origin: center;
+  }
+  [data-theme="dark"] .wc-bar { background: #d1d5db; }
+
+  /* Animated to X when open */
+  .wc-hamburger[aria-expanded="true"] .wc-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .wc-hamburger[aria-expanded="true"] .wc-bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .wc-hamburger[aria-expanded="true"] .wc-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── Desktop nav list ── */
+  .wc-nav { display: flex; }
+  .wc-nav-list {
+    display: flex; list-style: none; margin: 0; padding: 0; gap: 0;
+  }
+  .wc-nav-item { position: static; }
+
+  /* Trigger buttons & plain links */
+  .wc-nav-trigger, .wc-nav-link {
+    background: none; border: none; cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+    height: 68px; padding: 0 14px;
+    font-size: 0.9rem; font-weight: 600; color: #374151;
+    text-decoration: none; white-space: nowrap;
+    transition: color 0.15s;
+    position: relative;
+  }
+  [data-theme="dark"] .wc-nav-trigger,
+  [data-theme="dark"] .wc-nav-link { color: #d1d5db; }
+  .wc-nav-trigger:hover, .wc-nav-link:hover { color: #0a6640; }
+  [data-theme="dark"] .wc-nav-trigger:hover,
+  [data-theme="dark"] .wc-nav-link:hover { color: #4ade80; }
+
+  /* Active underline indicator */
+  .wc-nav-trigger::after, .wc-nav-link::after {
+    content: ''; position: absolute; bottom: 0; left: 12px; right: 12px;
+    height: 3px; background: #0a6640; border-radius: 3px 3px 0 0;
+    transform: scaleX(0); transition: transform 0.2s;
+  }
+  .wc-nav-trigger[aria-expanded="true"]::after,
+  .wc-nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+  /* Chevron icon */
+  .wc-chevron {
+    display: inline-block; width: 14px; height: 14px;
+    transition: transform 0.25s; flex-shrink: 0;
+    color: #9ca3af;
+  }
+  .wc-nav-trigger[aria-expanded="true"] .wc-chevron { transform: rotate(180deg); }
+
+  /* ── Mega panel ── */
+  .wc-mega {
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: #fff;
+    border-top: 3px solid #0a6640;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+    z-index: 199;
+    /* hidden state */
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    /* max-height for smooth open on mobile */
+  }
+  [data-theme="dark"] .wc-mega {
+    background: #0f1a12;
+    border-color: #4ade80;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .wc-mega.open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+  .wc-mega-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 2rem 2rem 2.5rem;
+    display: grid; gap: 0;
+  }
+
+  /* Destinations: 5-col region grid + featured */
+  .mega-destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr) 280px;
+    gap: 0 1.5rem;
+  }
+  /* Trips: 3-col card grid */
+  .mega-trips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  /* Plan & About: 3-col link lists */
+  .mega-cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 2rem;
+  }
+
+  .mega-section-label {
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #9ca3af;
+    margin-bottom: 0.75rem;
+  }
+  [data-theme="dark"] .mega-section-label { color: #6b7280; }
+
+  .mega-region-col { padding-right: 1rem; }
+  .mega-region-col h3 {
+    font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #0a6640; margin-bottom: 0.6rem;
+  }
+  [data-theme="dark"] .mega-region-col h3 { color: #4ade80; }
+  .mega-region-col ul { list-style: none; padding: 0; margin: 0 0 0.5rem; }
+  .mega-region-col li { margin-bottom: 2px; }
+  .mega-link {
+    display: block; padding: 5px 6px; border-radius: 5px;
+    font-size: 0.875rem; color: #374151; text-decoration: none;
+    transition: background 0.12s, color 0.12s;
+  }
+  [data-theme="dark"] .mega-link { color: #d1d5db; }
+  .mega-link:hover, .mega-link:focus { background: #f0fdf4; color: #0a6640; }
+  [data-theme="dark"] .mega-link:hover,
+  [data-theme="dark"] .mega-link:focus { background: #1a3320; color: #4ade80; }
+  .mega-link-arrow { font-size: 0.78rem; color: #0a6640; text-decoration: none; font-weight: 700; padding: 4px 6px; display: inline-block; }
+
+  /* Featured destination card inside mega panel */
+  .mega-featured {
+    border-radius: 8px; overflow: hidden;
+    position: relative; background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+  }
+  [data-theme="dark"] .mega-featured { background: #1a3320; border-color: #166534; }
+  .mega-featured img { width: 100%; height: 130px; object-fit: cover; display: block; }
+  .mega-featured-body { padding: 0.75rem 1rem; }
+  .mega-featured-label { font-size: 0.7rem; font-weight: 700; color: #0a6640; text-transform: uppercase; letter-spacing: 0.06em; }
+  [data-theme="dark"] .mega-featured-label { color: #4ade80; }
+  .mega-featured-body h4 { font-size: 0.95rem; font-weight: 700; margin: 2px 0 4px; color: #111827; }
+  [data-theme="dark"] .mega-featured-body h4 { color: #f9fafb; }
+  .mega-featured-body p { font-size: 0.8rem; color: #6b7280; line-height: 1.5; margin-bottom: 0.6rem; }
+  .mega-featured-btn {
+    display: inline-block; background: #0a6640; color: #fff;
+    padding: 5px 14px; border-radius: 5px; font-size: 0.8rem; font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Trip-type cards */
+  .mega-trip-card {
+    padding: 1rem 1.1rem; border-radius: 8px;
+    border: 1px solid #e5e7eb; cursor: pointer;
+    text-decoration: none; display: block;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  [data-theme="dark"] .mega-trip-card { border-color: #1f2d22; }
+  .mega-trip-card:hover, .mega-trip-card:focus {
+    border-color: #0a6640; background: #f0fdf4;
+  }
+  [data-theme="dark"] .mega-trip-card:hover,
+  [data-theme="dark"] .mega-trip-card:focus { background: #1a3320; border-color: #4ade80; }
+  .mega-trip-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+  .mega-trip-card h4 { font-size: 0.9rem; font-weight: 700; color: #111827; margin-bottom: 3px; }
+  [data-theme="dark"] .mega-trip-card h4 { color: #f9fafb; }
+  .mega-trip-card p { font-size: 0.8rem; color: #6b7280; line-height: 1.5; }
+
+  /* Plan / About link lists */
+  .mega-col-links { list-style: none; padding: 0; margin: 0; }
+  .mega-col-links a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 8px; border-radius: 6px;
+    font-size: 0.875rem; color: #374151; text-decoration: none;
+    transition: background 0.12s, color 0.12s;
+  }
+  [data-theme="dark"] .mega-col-links a { color: #d1d5db; }
+  .mega-col-links a:hover, .mega-col-links a:focus { background: #f0fdf4; color: #0a6640; }
+  [data-theme="dark"] .mega-col-links a:hover,
+  [data-theme="dark"] .mega-col-links a:focus { background: #1a3320; color: #4ade80; }
+  .mega-col-links .link-icon { font-size: 1rem; width: 22px; text-align: center; flex-shrink: 0; }
+  .mega-col-links .link-text strong { display: block; font-size: 0.875rem; font-weight: 700; }
+  .mega-col-links .link-text span { font-size: 0.78rem; color: #9ca3af; }
+
+  /* Divider between mega columns */
+  .mega-divider { width: 1px; background: #e5e7eb; margin: 0 1.5rem; }
+  [data-theme="dark"] .mega-divider { background: #1f2d22; }
+
+  /* Overlay backdrop */
+  .wc-backdrop {
+    position: fixed; inset: 0; top: 68px;
+    background: rgba(0,0,0,0.3);
+    z-index: 198;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .wc-backdrop.open { opacity: 1; pointer-events: all; }
+
+  /* ── Mobile styles ── */
+  @media (max-width: 900px) {
+    .wc-hamburger { display: flex; }
+    .wc-book-btn { display: none; }
+
+    /* Nav becomes a fixed drawer from the top */
+    .wc-nav {
+      position: fixed;
+      top: 68px; left: 0; right: 0; bottom: 0;
+      background: #fff;
+      overflow-y: auto;
+      z-index: 197;
+      flex-direction: column;
+      padding: 0 0 2rem;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    [data-theme="dark"] .wc-nav { background: #0f1a12; }
+    .wc-nav.mobile-open { transform: translateX(0); }
+
+    .wc-nav-list { flex-direction: column; width: 100%; gap: 0; }
+    .wc-nav-item { border-bottom: 1px solid #e5e7eb; }
+    [data-theme="dark"] .wc-nav-item { border-color: #1f2d22; }
+
+    .wc-nav-trigger, .wc-nav-link {
+      height: auto; padding: 16px 1.5rem; width: 100%;
+      justify-content: space-between;
+    }
+    .wc-nav-trigger::after, .wc-nav-link::after { display: none; }
+
+    /* Mobile mega panels — accordion-style below each trigger */
+    .wc-mega {
+      position: static;
+      transform: none;
+      border-top: none;
+      border-left: 4px solid #0a6640;
+      box-shadow: none;
+      margin: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.2s;
+      opacity: 1;
+    }
+    .wc-mega.open { max-height: 1200px; }
+    .wc-mega-inner { padding: 1rem 1.5rem 1.5rem; }
+
+    .mega-destinations-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .mega-featured { display: none; }
+    .mega-trips-grid { grid-template-columns: 1fr 1fr; }
+    .mega-cols-3 { grid-template-columns: 1fr; }
+    .mega-divider { display: none; }
+  }
+
+  @media (max-width: 500px) {
+    .mega-destinations-grid { grid-template-columns: 1fr; }
+    .mega-trips-grid { grid-template-columns: 1fr; }
+  }
+
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header" role="banner">
-    <div class="header-inner">
-      <a href="index.html" class="site-logo"><span>A11y</span> Demo</a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="keyboard.html">Keyboard</a>
-        <a href="screen-reader.html">Screen Reader</a>
-        <a href="forms.html">Forms</a>
-        <a href="images.html">Images</a>
-        <a href="color-contrast.html">Color</a>
-        <a href="navigation.html">Navigation</a>
-        <a href="dynamic.html">Dynamic</a>
-        <a href="tables.html">Tables</a>
-        <a href="multimedia.html">Multimedia</a>
-        <a href="components.html">Components</a>
-        <a href="travel.html" aria-current="page">Travel</a>
-        <a href="portfolio.html">Portfolio</a>
+  <!-- ══════════════════════════════
+       SITE HEADER + MEGA MENU
+  ══════════════════════════════ -->
+  <header class="wc-header" role="banner">
+    <div class="wc-header-inner">
+
+      <!-- Logo -->
+      <a href="travel.html" class="wc-logo" aria-label="Wander &amp; Co – return to homepage">
+        Wander<sup>&amp;</sup>Co
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="wc-nav" id="wc-nav" aria-label="Main navigation">
+        <ul class="wc-nav-list" role="list">
+
+          <!-- Destinations -->
+          <li class="wc-nav-item">
+            <button class="wc-nav-trigger" aria-expanded="false" aria-controls="mega-dest" id="trigger-dest">
+              Destinations
+              <svg class="wc-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 6 8 10 12 6"/></svg>
+            </button>
+            <div class="wc-mega" id="mega-dest" role="region" aria-label="Destinations menu">
+              <div class="wc-mega-inner">
+                <div class="mega-destinations-grid">
+                  <!-- Europe -->
+                  <div class="mega-region-col">
+                    <h3>Europe</h3>
+                    <ul>
+                      <li><a href="#popular-heading" class="mega-link">Santorini, Greece</a></li>
+                      <li><a href="#popular-heading" class="mega-link">Amalfi Coast, Italy</a></li>
+                      <li><a href="#popular-heading" class="mega-link">Norwegian Fjords</a></li>
+                      <li><a href="#popular-heading" class="mega-link">Prague & Central Europe</a></li>
+                      <li><a href="#popular-heading" class="mega-link">Scottish Highlands</a></li>
+                    </ul>
+                    <a href="#rp-europe" class="mega-link-arrow">All Europe →</a>
+                  </div>
+                  <!-- Asia -->
+                  <div class="mega-region-col">
+                    <h3>Asia</h3>
+                    <ul>
+                      <li><a href="#featured-heading" class="mega-link">Bali, Indonesia</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Kyoto, Japan</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Vietnam</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Thailand</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Nepal Trekking</a></li>
+                    </ul>
+                    <a href="#rp-asia" class="mega-link-arrow">All Asia →</a>
+                  </div>
+                  <!-- Americas -->
+                  <div class="mega-region-col">
+                    <h3>Americas</h3>
+                    <ul>
+                      <li><a href="#featured-heading" class="mega-link">Patagonia</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Peru & Machu Picchu</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Cuba</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Canadian Rockies</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Galápagos Islands</a></li>
+                    </ul>
+                    <a href="#rp-americas" class="mega-link-arrow">All Americas →</a>
+                  </div>
+                  <!-- Africa -->
+                  <div class="mega-region-col">
+                    <h3>Africa</h3>
+                    <ul>
+                      <li><a href="#featured-heading" class="mega-link">Kenya Safari</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Tanzania & Zanzibar</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Morocco</a></li>
+                      <li><a href="#featured-heading" class="mega-link">South Africa</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Egypt</a></li>
+                    </ul>
+                    <a href="#rp-africa" class="mega-link-arrow">All Africa →</a>
+                  </div>
+                  <!-- Oceania -->
+                  <div class="mega-region-col">
+                    <h3>Oceania</h3>
+                    <ul>
+                      <li><a href="#featured-heading" class="mega-link">New Zealand</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Australia</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Fiji</a></li>
+                      <li><a href="#featured-heading" class="mega-link">French Polynesia</a></li>
+                      <li><a href="#featured-heading" class="mega-link">Iceland</a></li>
+                    </ul>
+                    <a href="#rp-oceania" class="mega-link-arrow">All Oceania →</a>
+                  </div>
+                  <!-- Featured -->
+                  <div class="mega-featured">
+                    <img src="https://picsum.photos/seed/kyoto/560/260" alt="Rows of orange torii gates in Kyoto, Japan">
+                    <div class="mega-featured-body">
+                      <p class="mega-featured-label">Featured destination</p>
+                      <h4>Kyoto, Japan</h4>
+                      <p>Cherry blossom season now open — limited spots remaining.</p>
+                      <a href="#featured-heading" class="mega-featured-btn">View Trip →</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Trips -->
+          <li class="wc-nav-item">
+            <button class="wc-nav-trigger" aria-expanded="false" aria-controls="mega-trips" id="trigger-trips">
+              Trips
+              <svg class="wc-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 6 8 10 12 6"/></svg>
+            </button>
+            <div class="wc-mega" id="mega-trips" role="region" aria-label="Trips menu">
+              <div class="wc-mega-inner">
+                <p class="mega-section-label">Browse by trip style</p>
+                <div class="mega-trips-grid">
+                  <a href="#popular-heading" class="mega-trip-card">
+                    <div class="mega-trip-icon" aria-hidden="true">🏔</div>
+                    <h4>Adventure</h4>
+                    <p>Glaciers, summit treks, whitewater, and terrain that tests you.</p>
+                  </a>
+                  <a href="#popular-heading" class="mega-trip-card">
+                    <div class="mega-trip-icon" aria-hidden="true">🏛</div>
+                    <h4>Cultural</h4>
+                    <p>Ancient temples, living traditions, local homes, and street food.</p>
+                  </a>
+                  <a href="#popular-heading" class="mega-trip-card">
+                    <div class="mega-trip-icon" aria-hidden="true">🏖</div>
+                    <h4>Beach & Islands</h4>
+                    <p>Coral reefs, volcanic lagoons, and deserted shorelines.</p>
+                  </a>
+                  <a href="#popular-heading" class="mega-trip-card">
+                    <div class="mega-trip-icon" aria-hidden="true">🦁</div>
+                    <h4>Wildlife</h4>
+                    <p>Safari at dawn, marine encounters, and ethical conservation stays.</p>
+                  </a>
+                  <a href="#popular-heading" class="mega-trip-card">
+                    <div class="mega-trip-icon" aria-hidden="true">🌆</div>
+                    <h4>City Breaks</h4>
+                    <p>48 hours in Tokyo, Istanbul, Lisbon, or Medellín — done properly.</p>
+                  </a>
+                  <a href="#popular-heading" class="mega-trip-card">
+                    <div class="mega-trip-icon" aria-hidden="true">❄</div>
+                    <h4>Winter Escapes</h4>
+                    <p>Northern lights, ski huts, hot springs, and Lapland dog-sledding.</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Plan -->
+          <li class="wc-nav-item">
+            <button class="wc-nav-trigger" aria-expanded="false" aria-controls="mega-plan" id="trigger-plan">
+              Plan
+              <svg class="wc-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 6 8 10 12 6"/></svg>
+            </button>
+            <div class="wc-mega" id="mega-plan" role="region" aria-label="Plan your trip menu">
+              <div class="wc-mega-inner">
+                <div class="mega-cols-3">
+                  <div>
+                    <p class="mega-section-label">Getting started</p>
+                    <ul class="mega-col-links">
+                      <li><a href="#faq-travel"><span class="link-icon" aria-hidden="true">🗺</span><span class="link-text"><strong>How it works</strong><span>Our end-to-end booking process</span></span></a></li>
+                      <li><a href="#faq-travel"><span class="link-icon" aria-hidden="true">🔍</span><span class="link-text"><strong>Trip finder quiz</strong><span>Answer 5 questions, get your match</span></span></a></li>
+                      <li><a href="#faq-travel"><span class="link-icon" aria-hidden="true">🎁</span><span class="link-text"><strong>Gift vouchers</strong><span>Give the gift of adventure</span></span></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="mega-section-label">Practicalities</p>
+                    <ul class="mega-col-links">
+                      <li><a href="#faq-travel"><span class="link-icon" aria-hidden="true">📋</span><span class="link-text"><strong>Visas & entry</strong><span>Requirements by destination</span></span></a></li>
+                      <li><a href="#faq-travel"><span class="link-icon" aria-hidden="true">🛡</span><span class="link-text"><strong>Travel insurance</strong><span>Cover options we recommend</span></span></a></li>
+                      <li><a href="#faq-travel"><span class="link-icon" aria-hidden="true">💉</span><span class="link-text"><strong>Health & vaccinations</strong><span>What to check before you go</span></span></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="mega-section-label">Community</p>
+                    <ul class="mega-col-links">
+                      <li><a href="#reviews-heading"><span class="link-icon" aria-hidden="true">⭐</span><span class="link-text"><strong>Reviews</strong><span>48,000 honest guest reviews</span></span></a></li>
+                      <li><a href="#faq-travel"><span class="link-icon" aria-hidden="true">❓</span><span class="link-text"><strong>FAQs</strong><span>Everything we get asked</span></span></a></li>
+                      <li><a href="#faq-travel"><span class="link-icon" aria-hidden="true">🌿</span><span class="link-text"><strong>Sustainability</strong><span>How we give back</span></span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- About -->
+          <li class="wc-nav-item">
+            <button class="wc-nav-trigger" aria-expanded="false" aria-controls="mega-about" id="trigger-about">
+              About
+              <svg class="wc-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 6 8 10 12 6"/></svg>
+            </button>
+            <div class="wc-mega" id="mega-about" role="region" aria-label="About menu">
+              <div class="wc-mega-inner">
+                <div class="mega-cols-3">
+                  <div>
+                    <p class="mega-section-label">Company</p>
+                    <ul class="mega-col-links">
+                      <li><a href="#why-heading"><span class="link-icon" aria-hidden="true">📖</span><span class="link-text"><strong>Our story</strong><span>14 years, 120 destinations</span></span></a></li>
+                      <li><a href="#why-heading"><span class="link-icon" aria-hidden="true">👥</span><span class="link-text"><strong>The team</strong><span>Meet the people behind the trips</span></span></a></li>
+                      <li><a href="#why-heading"><span class="link-icon" aria-hidden="true">🌱</span><span class="link-text"><strong>Sustainability</strong><span>GSTC certified since 2018</span></span></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="mega-section-label">Media</p>
+                    <ul class="mega-col-links">
+                      <li><a href="#why-heading"><span class="link-icon" aria-hidden="true">📰</span><span class="link-text"><strong>Press & media</strong><span>Download our press kit</span></span></a></li>
+                      <li><a href="#why-heading"><span class="link-icon" aria-hidden="true">✏</span><span class="link-text"><strong>Journal</strong><span>Stories from the road</span></span></a></li>
+                      <li><a href="#why-heading"><span class="link-icon" aria-hidden="true">📸</span><span class="link-text"><strong>Photography</strong><span>Images from our trips</span></span></a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="mega-section-label">Work with us</p>
+                    <ul class="mega-col-links">
+                      <li><a href="#why-heading"><span class="link-icon" aria-hidden="true">💼</span><span class="link-text"><strong>Careers</strong><span>3 roles open right now</span></span></a></li>
+                      <li><a href="#why-heading"><span class="link-icon" aria-hidden="true">🤝</span><span class="link-text"><strong>Guide partnerships</strong><span>Join our local network</span></span></a></li>
+                      <li><a href="#why-heading"><span class="link-icon" aria-hidden="true">🏨</span><span class="link-text"><strong>Accommodation</strong><span>Partner with Wander & Co</span></span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Contact — plain link -->
+          <li class="wc-nav-item">
+            <a href="#faq-travel" class="wc-nav-link">Contact</a>
+          </li>
+
+        </ul>
       </nav>
-      <button class="theme-toggle" aria-label="Switch to dark mode">☾ Dark Mode</button>
+
+      <!-- Right-side actions -->
+      <div class="wc-actions">
+        <button class="wc-theme-btn" id="wc-theme-btn" aria-label="Switch to dark mode">☾ Dark</button>
+        <a href="#hero-heading" class="wc-book-btn">Book a Trip</a>
+        <button class="wc-hamburger" id="wc-hamburger" aria-expanded="false" aria-controls="wc-nav" aria-label="Open navigation menu">
+          <span class="wc-bar"></span>
+          <span class="wc-bar"></span>
+          <span class="wc-bar"></span>
+        </button>
+      </div>
+
     </div>
   </header>
+
+  <!-- Backdrop overlay (desktop) -->
+  <div class="wc-backdrop" id="wc-backdrop" aria-hidden="true"></div>
 
   <main id="main-content">
 
@@ -835,6 +1380,122 @@
       panel.style.maxHeight = !open ? panel.scrollHeight + 'px' : '0';
     });
   });
+
+  // ══════════════════════════════════════════════════════════
+  //  MEGA MENU
+  // ══════════════════════════════════════════════════════════
+  (function () {
+    const triggers  = Array.from(document.querySelectorAll('.wc-nav-trigger'));
+    const backdrop  = document.getElementById('wc-backdrop');
+    const hamburger = document.getElementById('wc-hamburger');
+    const nav       = document.getElementById('wc-nav');
+    const isMobile  = () => window.innerWidth <= 900;
+
+    // ── open / close a single mega panel ──────────────────
+    function openPanel(trigger) {
+      // close any already open panel first
+      triggers.forEach(t => {
+        if (t !== trigger) closePanel(t, false);
+      });
+      const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+      trigger.setAttribute('aria-expanded', 'true');
+      panel.classList.add('open');
+      if (!isMobile()) {
+        backdrop.classList.add('open');
+        backdrop.removeAttribute('aria-hidden');
+      }
+    }
+
+    function closePanel(trigger, returnFocus) {
+      const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+      trigger.setAttribute('aria-expanded', 'false');
+      panel.classList.remove('open');
+      if (returnFocus) trigger.focus();
+    }
+
+    function closeAll(returnFocus) {
+      triggers.forEach(t => closePanel(t, false));
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      if (returnFocus) triggers[0]?.focus();
+    }
+
+    // ── click toggles ──────────────────────────────────────
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const open = trigger.getAttribute('aria-expanded') === 'true';
+        open ? closePanel(trigger, false) : openPanel(trigger);
+      });
+    });
+
+    // ── TAB FOCUS opens panel (key requirement) ────────────
+    // When focus arrives on a trigger via Tab, automatically open its panel
+    triggers.forEach(trigger => {
+      trigger.addEventListener('focus', () => {
+        // Only auto-open on keyboard focus, not programmatic focus from closeAll
+        if (!isMobile()) openPanel(trigger);
+      });
+    });
+
+    // Close when focus leaves the nav entirely (desktop)
+    document.getElementById('wc-nav').addEventListener('focusout', e => {
+      if (isMobile()) return;
+      // e.relatedTarget is where focus is going; if outside the nav, close all
+      if (!document.getElementById('wc-nav').contains(e.relatedTarget)) {
+        closeAll(false);
+      }
+    });
+
+    // ── Keyboard: Escape closes ────────────────────────────
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const openTrigger = triggers.find(t => t.getAttribute('aria-expanded') === 'true');
+      if (openTrigger) { closePanel(openTrigger, true); }
+      if (isMobile() && nav.classList.contains('mobile-open')) closeMobileNav();
+    });
+
+    // ── Backdrop click closes ──────────────────────────────
+    backdrop.addEventListener('click', () => closeAll(false));
+
+    // ── Hamburger ──────────────────────────────────────────
+    function openMobileNav() {
+      nav.classList.add('mobile-open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', 'Close navigation menu');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileNav() {
+      nav.classList.remove('mobile-open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open navigation menu');
+      document.body.style.overflow = '';
+      closeAll(false);
+    }
+    hamburger.addEventListener('click', () => {
+      nav.classList.contains('mobile-open') ? closeMobileNav() : openMobileNav();
+    });
+
+    // Close mobile nav on resize to desktop
+    window.addEventListener('resize', () => {
+      if (!isMobile()) closeMobileNav();
+    });
+
+    // ── Theme toggle (travel page) ─────────────────────────
+    const themeBtn = document.getElementById('wc-theme-btn');
+    const updateThemeBtn = theme => {
+      themeBtn.textContent = theme === 'dark' ? '☀ Light' : '☾ Dark';
+      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    updateThemeBtn(currentTheme);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateThemeBtn(next);
+    });
+
+  })();
   </script>
 </body>
 </html>
